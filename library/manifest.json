@@ -1,52 +1,52 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-23T13:35:32+00:00",
-  "sourceCommit": "6500d5d7ab293232a6c58b47e26df42efb628f27",
+  "generatedAt": "2026-12-02T15:55:02+00:00",
+  "sourceCommit": "89237396d5501a21b7036962cc3ac31c033a671d",
   "pdfs": [
     {
       "slug": "algebra",
       "title": "Algebra",
       "file": "algebra.pdf",
-      "pages": 166,
-      "bytes": 798121,
-      "sha256": "e1e718670c8aa97a642f8261de9f7f62047d4447a052bf840b7f18c17beb4e1b",
-      "builtAt": "2026-11-23T13:35:32+00:00"
+      "pages": 291,
+      "bytes": 1442087,
+      "sha256": "14c216388b1c1b8251de9aaa9f7fa9ae1a4e410eb473158705383fff5441eec1",
+      "builtAt": "2026-12-02T15:54:57+00:00"
     },
     {
       "slug": "analisi",
       "title": "Analisi",
       "file": "analisi.pdf",
       "pages": 465,
-      "bytes": 1996920,
-      "sha256": "501cde602239012e9d712386aba5ea2024211b299cbcc3c15b49169c7812bfa1",
-      "builtAt": "2026-11-23T13:35:32+00:00"
+      "bytes": 1996909,
+      "sha256": "f032da9dfc3e84c1583feb8df83ab6785edc8c0205934a0b3bfb9d4b9d19152c",
+      "builtAt": "2026-12-02T15:54:57+00:00"
     },
     {
       "slug": "calcolo-scientifico",
       "title": "Calcolo Scientifico",
       "file": "calcolo-scientifico.pdf",
       "pages": 152,
-      "bytes": 1292594,
-      "sha256": "127698429f6d91dec5e82281cfe5706d494d67afdd46f12ed6f501008e821ddc",
-      "builtAt": "2026-11-23T13:35:32+00:00"
+      "bytes": 1292581,
+      "sha256": "1d47356605ecd075e433d70db42aad82b6198b4ea3c131a2879cd6e937cf377e",
+      "builtAt": "2026-12-02T15:54:57+00:00"
     },
     {
       "slug": "fisica",
       "title": "Fisica 1",
       "file": "fisica.pdf",
       "pages": 95,
-      "bytes": 581104,
-      "sha256": "ef411488cc01b6568407e9329708e1b06f5b263281511de81c336e8bc2192e03",
-      "builtAt": "2026-11-23T13:35:32+00:00"
+      "bytes": 581098,
+      "sha256": "7deb8bbad994e7010edbee45916e85c6b6d4c6455bfc480a97db28497748fb1e",
+      "builtAt": "2026-12-02T15:54:57+00:00"
     },
     {
       "slug": "geometria",
       "title": "Geometria",
       "file": "geometria.pdf",
       "pages": 103,
-      "bytes": 661070,
-      "sha256": "e4e08aa1ab4ba26f77a64d2a411370b23703edc298e9c87dfab65bdc2ba6f429",
-      "builtAt": "2026-11-23T13:35:32+00:00"
+      "bytes": 661061,
+      "sha256": "760293202ea527797a7ffea1ba0671047485437448d1f95dbfafef3846a3e6d1",
+      "builtAt": "2026-12-02T15:54:57+00:00"
     },
     {
       "slug": "meccanica-razionale",
@@ -54,8 +54,8 @@
       "file": "meccanica-razionale.pdf",
       "pages": 75,
       "bytes": 562023,
-      "sha256": "cd5fab042d9b3986bde4e219d3da96ae95d184a28b7172a6265edb7929c393ac",
-      "builtAt": "2026-11-23T13:35:32+00:00"
+      "sha256": "09d8ecf667a2cfd04d955c67c4ba861e84b5cf7f6143da0bfa99122718a86197",
+      "builtAt": "2026-12-02T15:54:57+00:00"
     }
   ]
 }
