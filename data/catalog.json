@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T16:05:45+00:00",
-  "sourceCommit": "ec88aec02b5f7ba149b8336fcd0857f75a3588d6",
+  "generatedAt": "2026-12-02T16:44:38+00:00",
+  "sourceCommit": "2d93572ddf60f84f5f1e225c77c751ab80359406",
   "courses": [
     {
       "slug": "algebra",
@@ -1742,8 +1742,10 @@
       "page": 66,
       "noAnki": false,
       "fondamentale": true,
-      "body": "%fondamentale\nSia $(A, +, \\cdot)$ un anello. Un sottoinsieme $B \\subseteq A$ si dice \\textbf{sottoanello} di $A$ se $(B, +)$ è un sottogruppo di $(A, +)$ e $B$ è chiuso rispetto al prodotto:\n\\[ a, b \\in B \\implies a - b \\in B \\ \\text{ e } \\ ab \\in B. \\]\nCon le operazioni ristrette, $B$ è a sua volta un anello. Se $A$ è unitario e $1_A \\in B$, $B$ si dice \\textbf{sottoanello unitario}.",
-      "refs": [],
+      "body": "%fondamentale\nSia $(A, +, \\cdot)$ un anello. Un sottoinsieme $B \\subseteq A$ si dice \\textbf{sottoanello} di $A$ se $(B, +)$ è un sottogruppo di $(A, +)$ e $B$ è chiuso rispetto al prodotto:\n\\[ (B, +) \\le (A, +) \\quad \\text{e} \\quad a, b \\in B \\implies ab \\in B. \\]\nCon le operazioni ristrette, $B$ è a sua volta un anello. Se $A$ è unitario e $1_A \\in B$, $B$ si dice \\textbf{sottoanello unitario}.",
+      "refs": [
+        "a1_xca_02_criterio_sottogruppi"
+      ],
       "file": "Algebra/chapters/05_anelli.tex",
       "line": 41
     },
@@ -1760,7 +1762,7 @@
       "body": "Sia $(S, *)$ una struttura algebrica e $R$ una relazione di equivalenza su $S$. Si dice che $R$ è \\textbf{compatibile} con l'operazione $*$ se, per ogni $a, b, \\alpha, \\beta \\in S$:\n\\[ a R \\alpha \\land b R \\beta \\implies (a * b) R (\\alpha * \\beta) .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 52
+      "line": 57
     },
     {
       "course": "algebra",
@@ -1777,7 +1779,7 @@
         "a1_exmp_campo_z2"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 57
+      "line": 62
     },
     {
       "course": "algebra",
@@ -1792,7 +1794,7 @@
       "body": "Sia $(S, *)$ una struttura algebrica e $R$ una relazione di equivalenza compatibile con $*$. Valgono le seguenti proprietà nell'insieme quoziente $S/R$:\n\\begin{enumerate}\n    \\item Se $*$ è commutativa in $S$, l'operazione indotta $*$ è commutativa in $S/R$;\n    \\item Se $*$ è associativa in $S$, l'operazione indotta $*$ è associativa in $S/R$;\n    \\item Se $1_S$ è elemento neutro in $S$, la classe $[1_S]_R$ è elemento neutro in $S/R$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 92
+      "line": 97
     },
     {
       "course": "algebra",
@@ -1807,7 +1809,7 @@
       "body": "La relazione $R$ è una relazione di equivalenza su $\\mathbb{N} \\times \\mathbb{N}$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 117
+      "line": 122
     },
     {
       "course": "algebra",
@@ -1822,7 +1824,7 @@
       "body": "La relazione $R$ è compatibile con l'addizione su $\\mathbb{N} \\times \\mathbb{N}$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 131
+      "line": 136
     },
     {
       "course": "algebra",
@@ -1839,7 +1841,7 @@
         "a1_prop_eredita_quozienti"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 142
+      "line": 147
     },
     {
       "course": "algebra",
@@ -1848,13 +1850,13 @@
       "title": null,
       "label": "a1_prop_gruppo_additivo_interi",
       "number": "5.4",
-      "page": 68,
+      "page": 69,
       "noAnki": false,
       "fondamentale": false,
       "body": "La struttura $(\\mathbb{Z}, +)$ è un gruppo abeliano.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 151
+      "line": 156
     },
     {
       "course": "algebra",
@@ -1869,7 +1871,7 @@
       "body": "Siano $(a,b), (\\alpha, \\beta), (c,d), (\\gamma, \\delta) \\in \\mathbb{N} \\times \\mathbb{N}$. Se $(a,b) R (\\alpha, \\beta)$ e $(c,d) R (\\gamma, \\delta)$, si ha:\n\\[ \\big( (a,b) \\cdot (c,d) \\big) \\ R \\ \\big( (\\alpha, \\beta) \\cdot (\\gamma, \\delta) \\big). \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 167
+      "line": 172
     },
     {
       "course": "algebra",
@@ -1884,7 +1886,7 @@
       "body": "Definendo il prodotto indotto in $\\mathbb{Z}$ come:\n\\[ [(a,b)]_R \\cdot [(c,d)]_R := [(ac+bd, \\ ad+bc)]_R \\]\nla struttura $(\\mathbb{Z}, +, \\cdot)$ costituisce un anello commutativo unitario, detto \\textbf{anello dei numeri interi}, avente elemento neutro moltiplicativo $1_{\\mathbb{Z}} = [(1,0)]_R$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 184
+      "line": 189
     },
     {
       "course": "algebra",
@@ -1899,7 +1901,7 @@
       "body": "L'ordine naturale $\\le$ su $\\mathbb{N}$ è totale:\n\\[ \\forall x,y \\in \\mathbb{N}, \\quad x \\le y \\lor y \\le x .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 192
+      "line": 197
     },
     {
       "course": "algebra",
@@ -1914,7 +1916,7 @@
       "body": "L'applicazione di immersione $j: \\mathbb{N} \\to \\mathbb{Z}$ è definita da:\n\\[ j(x) = [(x,0)]_R \\quad \\forall x \\in \\mathbb{N} .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 207
+      "line": 212
     },
     {
       "course": "algebra",
@@ -1929,7 +1931,7 @@
       "body": "L'applicazione $j$ è un omomorfismo iniettivo di monoidi (rispetto a somma e prodotto):\n\\begin{enumerate}\n    \\item $j(x+y) = j(x) + j(y)$ per ogni $x,y \\in \\mathbb{N}$;\n    \\item $j(x \\cdot y) = j(x) \\cdot j(y)$ per ogni $x,y \\in \\mathbb{N}$;\n    \\item $j$ è iniettiva.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 212
+      "line": 217
     },
     {
       "course": "algebra",
@@ -1944,7 +1946,7 @@
       "body": "Per ogni $z \\in \\mathbb{Z}$, si verifica:\n\\[ z \\in j(\\mathbb{N}) \\quad \\text{oppure} \\quad -z \\in j(\\mathbb{N}) .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 235
+      "line": 240
     },
     {
       "course": "algebra",
@@ -1961,7 +1963,7 @@
         "a1_prop_struttura_segno_interi"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 252
+      "line": 257
     },
     {
       "course": "algebra",
@@ -1976,7 +1978,7 @@
       "body": "L'insieme $G$, munito della moltiplicazione righe per colonne, costituisce un gruppo non abeliano (detto gruppo di Heisenberg discreto).",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 289
+      "line": 294
     },
     {
       "course": "algebra",
@@ -1985,13 +1987,13 @@
       "title": null,
       "label": "a1_prop_isomorfismo_sottogruppi_heisenberg",
       "number": "5.12",
-      "page": 72,
+      "page": 73,
       "noAnki": false,
       "fondamentale": false,
       "body": "I sottogruppi $A$, $B$ e $C$ sono mutuamente isomorfi e isomorfi al gruppo additivo $(\\mathbb{Z}, +)$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 307
+      "line": 312
     },
     {
       "course": "algebra",
@@ -2006,7 +2008,7 @@
       "body": "Sia $(G, \\cdot)$ un gruppo abeliano e siano $A, B \\le G$. Il prodotto:\n\\[ A \\cdot B = \\{ ab \\mid a \\in A, \\ b \\in B \\} \\]\nè un sottogruppo di $G$ contenente sia $A$ che $B$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 327
+      "line": 332
     },
     {
       "course": "algebra",
@@ -2021,7 +2023,7 @@
       "body": "Siano $z_1, z_2 \\in \\mathbb{Z}$. Si definisce la relazione binaria $\\le$ in $\\mathbb{Z}$ ponendo:\n\\[ z_1 \\le z_2 \\iff \\exists x \\in \\mathbb{N} : z_2 = z_1 + j(x) \\quad (\\text{ovvero } z_2 - z_1 \\in j(\\mathbb{N})) .\\]\nSi scrive $z_1 < z_2$ se $z_1 \\le z_2$ e $z_1 \\neq z_2$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 357
+      "line": 362
     },
     {
       "course": "algebra",
@@ -2038,7 +2040,7 @@
         "a1_prop_struttura_segno_interi"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 363
+      "line": 368
     },
     {
       "course": "algebra",
@@ -2053,7 +2055,7 @@
       "body": "L'ordinamento su $\\mathbb{Z}$ estende l'ordinamento naturale su $\\mathbb{N}$. Per ogni $a,b \\in \\mathbb{N}$:\n\\[ a \\le b \\text{ in } \\mathbb{N} \\iff j(a) \\le j(b) \\text{ in } \\mathbb{Z} .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 383
+      "line": 388
     },
     {
       "course": "algebra",
@@ -2068,7 +2070,7 @@
       "body": "L'immagine $j(\\mathbb{N})$ coincide con l'insieme degli interi non negativi:\n\\[ j(\\mathbb{N}) = \\{ z \\in \\mathbb{Z} \\mid 0_{\\mathbb{Z}} \\le z \\}. \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 395
+      "line": 400
     },
     {
       "course": "algebra",
@@ -2083,7 +2085,7 @@
       "body": "Per ogni $z_1, z_2 \\in \\mathbb{Z}$, passando agli opposti si inverte il verso della disuguaglianza:\n\\[ z_1 \\le z_2 \\iff -z_2 \\le -z_1 .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 407
+      "line": 412
     },
     {
       "course": "algebra",
@@ -2092,13 +2094,13 @@
       "title": "Valore Assoluto",
       "label": "a1_defn_valore_assoluto",
       "number": "5.10",
-      "page": 75,
+      "page": 76,
       "noAnki": false,
       "fondamentale": false,
       "body": "La funzione \\textbf{valore assoluto} $|\\cdot| : \\mathbb{Z} \\to \\mathbb{Z}$ è definita ponendo, per ogni $z \\in \\mathbb{Z}$:\n\\[ |z| = \\begin{cases} z & \\text{se } 0_{\\mathbb{Z}} \\le z \\\\ -z & \\text{se } z < 0_{\\mathbb{Z}} \\end{cases} \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 416
+      "line": 421
     },
     {
       "course": "algebra",
@@ -2107,7 +2109,7 @@
       "title": null,
       "label": "a1_prop_valore_assoluto_non_negativo",
       "number": "5.18",
-      "page": 75,
+      "page": 76,
       "noAnki": false,
       "fondamentale": false,
       "body": "Per ogni $z \\in \\mathbb{Z}$, si ha $|z| \\ge 0_{\\mathbb{Z}}$ (e $|z| = 0_{\\mathbb{Z}} \\iff z = 0_{\\mathbb{Z}}$).",
@@ -2115,7 +2117,7 @@
         "a1_lem_inversione_ordine"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 421
+      "line": 426
     },
     {
       "course": "algebra",
@@ -2130,7 +2132,7 @@
       "body": "Per ogni $z_1, z_2 \\in \\mathbb{Z}$ valgono le seguenti proprietà:\n\\begin{itemize}\n    \\item \\textit{Moltiplicatività:} $|z_1 \\cdot z_2| = |z_1| \\cdot |z_2|$;\n    \\item \\textit{Disuguaglianza Triangolare:} $|z_1 + z_2| \\le |z_1| + |z_2|$.\n\\end{itemize}",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 429
+      "line": 434
     },
     {
       "course": "algebra",
@@ -2145,7 +2147,7 @@
       "body": "Ogni sottoinsieme non vuoto $S \\subseteq \\mathbb{N}$ ammette elemento minimo, ovvero esiste $m \\in S$ tale che $m \\le x$ per ogni $x \\in S$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 440
+      "line": 445
     },
     {
       "course": "algebra",
@@ -2160,7 +2162,7 @@
       "body": "Siano $a,b \\in \\mathbb{Z}$ con $b \\neq 0$. Esistono e sono unici due interi $q, r \\in \\mathbb{Z}$ (detti rispettivamente \\textbf{quoziente} e \\textbf{resto}) tali che:\n\\[ a = bq+r \\quad \\text{con} \\quad 0 \\le r < |b| .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 456
+      "line": 461
     },
     {
       "course": "algebra",
@@ -2175,7 +2177,7 @@
       "body": "Siano $a, b \\in \\mathbb{Z}$. Si dice che $a$ \\textbf{divide} $b$, e si denota con $a \\mid b$, se:\n\\[ \\exists x \\in \\mathbb{Z} : b = ax .\\]\nIn tal caso $a$ si dice un \\textbf{divisore} di $b$, mentre $b$ si dice un \\textbf{multiplo} di $a$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 495
+      "line": 500
     },
     {
       "course": "algebra",
@@ -2184,13 +2186,13 @@
       "title": "Proprietà della divisibilità",
       "label": "a1_prop_proprieta_divisibilita",
       "number": "5.22",
-      "page": 77,
+      "page": 78,
       "noAnki": false,
       "fondamentale": false,
       "body": "Per ogni $a, b, c \\in \\mathbb{Z}$ valgono le seguenti proprietà:\n\\begin{itemize}\n    \\item \\textit{Riflessività:} $a \\mid a$;\n    \\item \\textit{Transitività:} $a \\mid b \\land b \\mid c \\implies a \\mid c$;\n    \\item \\textit{Divisore Universale:} $1 \\mid a$;\n    \\item \\textit{Divisori dell'Unità (Unità di $\\mathbb{Z}$):} $a \\mid 1 \\iff a=1 \\lor a=-1$ (ossia $U(\\mathbb{Z}) = \\{1, -1\\}$);\n    \\item \\textit{Antisimmetria (a meno del segno):} $a \\mid b \\land b \\mid a \\iff a = b \\lor a = -b$.\n\\end{itemize}",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 501
+      "line": 506
     },
     {
       "course": "algebra",
@@ -2205,7 +2207,7 @@
       "body": "Un intero $a \\in \\mathbb{Z}$ e il suo opposto $-a$ ammettono i medesimi divisori.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 532
+      "line": 537
     },
     {
       "course": "algebra",
@@ -2224,7 +2226,7 @@
         "a1_defn_elementi_primi"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 536
+      "line": 541
     },
     {
       "course": "algebra",
@@ -2233,13 +2235,13 @@
       "title": "Congruenza Modulo $n$",
       "label": "a1_defn_congruenza",
       "number": "5.13",
-      "page": 78,
+      "page": 79,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $n \\in \\mathbb{Z}$ con $n > 1$. Dati $a, b \\in \\mathbb{Z}$, si dice che $a$ è \\textbf{congruo} a $b$ \\textbf{modulo} $n$, e si denota con $a \\equiv b \\pmod n$ oppure $a \\equiv_n b$, se $n$ divide la differenza $a - b$:\n\\[ a \\equiv_n b \\iff n \\mid (a - b) \\iff \\exists k \\in \\mathbb{Z} : a - b = nk .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 549
+      "line": 554
     },
     {
       "course": "algebra",
@@ -2248,13 +2250,13 @@
       "title": null,
       "label": "a1_prop_congruenza_compatibile",
       "number": "5.24",
-      "page": 78,
+      "page": 79,
       "noAnki": false,
       "fondamentale": false,
       "body": "La congruenza modulo $n$ è una relazione di equivalenza su $\\mathbb{Z}$, compatibile con le operazioni di addizione e moltiplicazione dell'anello $(\\mathbb{Z}, +, \\cdot)$. Per ogni $a, b, \\alpha, \\beta \\in \\mathbb{Z}$ tali che $a \\equiv_n \\alpha$ e $b \\equiv_n \\beta$:\n\\[ (a+b) \\equiv_n (\\alpha+\\beta) \\quad \\text{e} \\quad ab \\equiv_n \\alpha\\beta. \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 554
+      "line": 559
     },
     {
       "course": "algebra",
@@ -2269,7 +2271,7 @@
       "body": "Data la congruenza modulo $n$, la \\textbf{classe di equivalenza} (o \\textbf{classe di resto} modulo $n$) di un intero $a \\in \\mathbb{Z}$ è l'insieme:\n\\[ [a]_n = \\{x \\in \\mathbb{Z} \\mid x \\equiv_n a\\} = \\{a + nk \\mid k \\in \\mathbb{Z}\\}. \\]\nL'\\textbf{insieme quoziente} $\\mathbb{Z}/\\equiv_n$ è denotato con $\\mathbb{Z}_n$:\n\\[ \\mathbb{Z}_n = \\{[a]_n \\mid a \\in \\mathbb{Z}\\}. \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 582
+      "line": 587
     },
     {
       "course": "algebra",
@@ -2278,13 +2280,13 @@
       "title": null,
       "label": "a1_cor_operazioni_indipendenti_rappresentante",
       "number": "5.25",
-      "page": 79,
+      "page": 80,
       "noAnki": false,
       "fondamentale": false,
       "body": "Per la compatibilità della relazione $\\equiv_n$, per ogni scelta di rappresentanti tali che $[a]_n = [\\alpha]_n$ e $[b]_n = [\\beta]_n$, si ha:\n\\[ [a+b]_n = [\\alpha+\\beta]_n \\quad \\text{e} \\quad [ab]_n = [\\alpha\\beta]_n. \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 589
+      "line": 594
     },
     {
       "course": "algebra",
@@ -2301,7 +2303,7 @@
         "a1_prop_eredita_quozienti"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 602
+      "line": 607
     },
     {
       "course": "algebra",
@@ -2318,7 +2320,7 @@
         "a1_lem_divisione_euclidea_z"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 616
+      "line": 621
     },
     {
       "course": "algebra",
@@ -2327,13 +2329,13 @@
       "title": null,
       "label": "a1_cor_cardinalita_anello_modulare",
       "number": "5.28",
-      "page": 80,
+      "page": 81,
       "noAnki": false,
       "fondamentale": false,
       "body": "L'anello quoziente $\\mathbb{Z}_n$ ha cardinalità finita pari a $n$ ($|\\mathbb{Z}_n| = n$) ed è descritto in modo esaustivo dai suoi rappresentanti canonici:\n\\[ \\mathbb{Z}_n = \\{[0]_n, [1]_n, \\dots, [n-1]_n\\}. \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 631
+      "line": 636
     },
     {
       "course": "algebra",
@@ -2348,7 +2350,7 @@
       "body": "Sia $A$ un anello commutativo unitario e $A^* = A \\setminus \\{0_A\\}$.\nUn elemento non nullo $a \\in A^*$ si dice un \\textbf{divisore dello zero} se esiste un elemento non nullo $b \\in A^*$ tale che:\n\\[ a \\cdot b = 0_A .\\]\nL'insieme dei divisori dello zero di $A$ è denotato con $D(A)$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 941
+      "line": 946
     },
     {
       "course": "algebra",
@@ -2367,7 +2369,7 @@
         "a1_xca_05_unita_divisori"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 948
+      "line": 953
     },
     {
       "course": "algebra",
@@ -2382,7 +2384,7 @@
       "body": "Siano $a,b \\in \\mathbb{Z}$. Un intero $d \\in \\mathbb{Z}$ si dice un \\textbf{massimo comun divisore} di $a$ e $b$, e si denota con $d = \\operatorname{MCD}(a,b)$, se soddisfa:\n\\begin{enumerate}\n    \\item $d \\mid a$ e $d \\mid b$;\n    \\item $\\forall c \\in \\mathbb{Z}$, se $c \\mid a$ e $c \\mid b$, allora $c \\mid d$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1032
+      "line": 1037
     },
     {
       "course": "algebra",
@@ -2397,7 +2399,7 @@
       "body": "Il massimo comun divisore in $\\mathbb{Z}$, se esiste, è unico a meno del segno: dati $a,b \\in \\mathbb{Z}$ e $d_1 = \\operatorname{MCD}(a,b)$, si ha $d_2 = \\operatorname{MCD}(a,b) \\iff d_2 = \\pm d_1$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1040
+      "line": 1045
     },
     {
       "course": "algebra",
@@ -2414,7 +2416,7 @@
         "a1_lem_unicita_mcd"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1051
+      "line": 1056
     },
     {
       "course": "algebra",
@@ -2431,7 +2433,7 @@
         "a1_xca_05_mcm"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1074
+      "line": 1079
     },
     {
       "course": "algebra",
@@ -2446,7 +2448,7 @@
       "body": "Due interi $a,b \\in \\mathbb{Z}$ si dicono \\textbf{coprimi} (o primi tra loro) se $\\operatorname{MCD}(a,b) = \\pm 1$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1085
+      "line": 1090
     },
     {
       "course": "algebra",
@@ -2463,7 +2465,7 @@
         "a1_thm_identita_bezout"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1089
+      "line": 1094
     },
     {
       "course": "algebra",
@@ -2480,7 +2482,7 @@
         "a1_cor_elementi_coprimi"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1101
+      "line": 1106
     },
     {
       "course": "algebra",
@@ -2498,7 +2500,7 @@
         "a1_cor_elementi_coprimi"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1117
+      "line": 1122
     },
     {
       "course": "algebra",
@@ -2513,7 +2515,7 @@
       "body": "Siano $a,b,c \\in \\mathbb{Z}$. Se $c \\mid ab$ e $1 = \\operatorname{MCD}(c, a)$, allora $c \\mid b$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1132
+      "line": 1137
     },
     {
       "course": "algebra",
@@ -2530,7 +2532,7 @@
         "a1_lem_euclide"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1144
+      "line": 1149
     },
     {
       "course": "algebra",
@@ -2547,7 +2549,7 @@
         "a1_prop_divisibilita_primi"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1153
+      "line": 1158
     },
     {
       "course": "algebra",
@@ -2564,7 +2566,7 @@
         "a1_cor_divisibilita_primi_generalizzata"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1167
+      "line": 1172
     },
     {
       "course": "algebra",
@@ -2581,7 +2583,7 @@
         "a1_thm_tfa_n"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1185
+      "line": 1190
     },
     {
       "course": "algebra",
@@ -2598,7 +2600,7 @@
         "a1_thm_tfa_n"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1195
+      "line": 1200
     },
     {
       "course": "algebra",
@@ -2616,7 +2618,7 @@
         "a1_prop_intersezione_divisori_unita"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1207
+      "line": 1212
     },
     {
       "course": "algebra",
@@ -2631,7 +2633,7 @@
       "body": "Siano $\\alpha, \\beta, \\gamma \\in \\mathbb{Z}$. Si ha:\n\\[ \\operatorname{MCD}(\\alpha, \\beta) = \\operatorname{MCD}(\\beta, \\alpha - \\beta\\gamma). \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1227
+      "line": 1232
     },
     {
       "course": "algebra",
@@ -2646,7 +2648,7 @@
       "body": "Sia $x = \\sum_{i=0}^n \\alpha_i 10^i$ la rappresentazione decimale di un intero positivo $x \\in \\mathbb{N}^*$. Valgono i seguenti criteri:\n\\begin{itemize}\n    \\item \\textbf{Divisibilità per 2 (e per 5)}: $2 \\mid x \\iff 2 \\mid \\alpha_0$ (e $5 \\mid x \\iff 5 \\mid \\alpha_0$).\n    \\item \\textbf{Divisibilità per 10}: $10 \\mid x \\iff \\alpha_0 = 0$.\n    \\item \\textbf{Divisibilità per 3 e per 9}: $3 \\mid x \\iff 3 \\mid \\sum_{i=0}^n \\alpha_i$, e $9 \\mid x \\iff 9 \\mid \\sum_{i=0}^n \\alpha_i$.\n    \\item \\textbf{Divisibilità per 11}: $11 \\mid x \\iff 11 \\mid \\sum_{i=0}^n (-1)^i \\alpha_i$.\n\\end{itemize}",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1303
+      "line": 1308
     },
     {
       "course": "algebra",
@@ -2661,7 +2663,7 @@
       "body": "Fissato un intero $n > 1$, date due classi $\\bar{a}, \\bar{b} \\in \\mathbb{Z}_n$, si chiama \\textbf{equazione lineare} in $\\mathbb{Z}_n$ un'equazione nella forma:\n\\[ \\bar{a} \\cdot x = \\bar{b} .\\]\nUna \\textbf{soluzione} dell'equazione è una classe $\\bar{s} \\in \\mathbb{Z}_n$ tale che $\\bar{a} \\cdot \\bar{s} = \\bar{b}$ in $\\mathbb{Z}_n$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1340
+      "line": 1345
     },
     {
       "course": "algebra",
@@ -2680,7 +2682,7 @@
         "a1_lem_euclide"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1351
+      "line": 1356
     },
     {
       "course": "algebra",
