@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T15:54:55+00:00",
-  "sourceCommit": "89237396d5501a21b7036962cc3ac31c033a671d",
+  "generatedAt": "2026-12-02T16:05:45+00:00",
+  "sourceCommit": "ec88aec02b5f7ba149b8336fcd0857f75a3588d6",
   "courses": [
     {
       "slug": "algebra",
@@ -628,8 +628,8 @@
       "number": "2.6",
       "page": 29,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Una struttura $(S, \\omega)$ si definisce:\n\\begin{itemize}\n    \\item \\textbf{Semigruppo}: se l'operazione è associativa:\n    \\[ \\forall a,b,c \\in S, \\quad a \\omega (b \\omega c) = (a \\omega b) \\omega c; \\]\n    \\item \\textbf{Monoide}: se è un semigruppo dotato di elemento neutro:\n    \\[ \\exists 1_S \\in S : \\forall x \\in S, \\quad 1_S \\omega x = x = x \\omega 1_S; \\]\n    \\item \\textbf{Gruppo}: se è un monoide in cui ogni elemento è invertibile:\n    \\[ \\forall a \\in S, \\exists a^{-1} \\in S : a \\omega a^{-1} = 1_S = a^{-1} \\omega a. \\]\n\\end{itemize}\nSe l'operazione è commutativa, la struttura si definisce Semigruppo, Monoide o Gruppo \\textbf{commutativo} (o \\textbf{abeliano} per i gruppi).",
+      "fondamentale": true,
+      "body": "%fondamentale\nUna struttura $(S, \\omega)$ si definisce:\n\\begin{itemize}\n    \\item \\textbf{Semigruppo}: se l'operazione è associativa:\n    \\[ \\forall a,b,c \\in S, \\quad a \\omega (b \\omega c) = (a \\omega b) \\omega c; \\]\n    \\item \\textbf{Monoide}: se è un semigruppo dotato di elemento neutro:\n    \\[ \\exists 1_S \\in S : \\forall x \\in S, \\quad 1_S \\omega x = x = x \\omega 1_S; \\]\n    \\item \\textbf{Gruppo}: se è un monoide in cui ogni elemento è invertibile:\n    \\[ \\forall a \\in S, \\exists a^{-1} \\in S : a \\omega a^{-1} = 1_S = a^{-1} \\omega a. \\]\n\\end{itemize}\nSe l'operazione è commutativa, la struttura si definisce Semigruppo, Monoide o Gruppo \\textbf{commutativo} (o \\textbf{abeliano} per i gruppi).",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
       "line": 107
@@ -647,7 +647,7 @@
       "body": "Siano $a, b$ due elementi invertibili di un monoide $(S, *)$. Il prodotto $a * b$ è invertibile e si ha:\n\\[ (a * b)^{-1} = b^{-1} * a^{-1}. \\]",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 126
+      "line": 127
     },
     {
       "course": "algebra",
@@ -662,7 +662,7 @@
       "body": "Sia $(S, \\omega)$ un monoide. L'insieme degli elementi invertibili di $S$ è denotato con $U(S)$:\n\\[ U(S) = \\{ a \\in S \\mid a \\text{ è invertibile} \\}. \\]",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 140
+      "line": 141
     },
     {
       "course": "algebra",
@@ -677,7 +677,7 @@
       "body": "L'insieme $U(S)$ è chiuso rispetto all'operazione $\\omega$ e all'inversione:\n\\begin{enumerate}\n    \\item Se $a, b \\in U(S)$, allora $a \\omega b \\in U(S)$, con $(a \\omega b)^{-1} = b^{-1} \\omega a^{-1}$.\n    \\item Se $a \\in U(S)$, allora $a^{-1} \\in U(S)$, con $(a^{-1})^{-1} = a$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 149
+      "line": 150
     },
     {
       "course": "algebra",
@@ -692,7 +692,7 @@
       "body": "Se $(S, \\omega)$ è un monoide, la struttura $(U(S), \\omega)$ è un \\textbf{Gruppo}.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 157
+      "line": 158
     },
     {
       "course": "algebra",
@@ -707,7 +707,7 @@
       "body": "Una funzione $f: A \\to B$ si definisce \\textbf{invertibile} se esiste una funzione $h: B \\to A$ tale che:\n\\[ h \\circ f = id_A \\quad \\text{e} \\quad f \\circ h = id_B \\]\nLa funzione $h$, se esiste, è unica ed è detta \\textbf{inversa} di $f$, denotata con $f^{-1}$.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 203
+      "line": 204
     },
     {
       "course": "algebra",
@@ -722,7 +722,7 @@
       "body": "Una funzione $f: A \\to B$ è invertibile se e solo se è biettiva.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 209
+      "line": 210
     },
     {
       "course": "algebra",
@@ -737,7 +737,7 @@
       "body": "Siano $f: A \\to B$ e $g: B \\to C$ due funzioni invertibili. La composizione $g \\circ f: A \\to C$ è invertibile e si ha:\n\\[ (g \\circ f)^{-1} = f^{-1} \\circ g^{-1} \\]",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 226
+      "line": 227
     },
     {
       "course": "algebra",
@@ -748,11 +748,11 @@
       "number": "2.9",
       "page": 31,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "L'insieme delle funzioni biettive da un insieme $X$ in se stesso, dotato dell'operazione di composizione, costituisce un gruppo denotato con $S(X)$ e detto \\textbf{Gruppo Simmetrico} su $X$.\nPosto $|X|=n$, la cardinalità è data da:\n\\[ |S(X)|=n! \\]",
+      "fondamentale": true,
+      "body": "%fondamentale\nL'insieme delle funzioni biettive da un insieme $X$ in se stesso, dotato dell'operazione di composizione, costituisce un gruppo denotato con $S(X)$ e detto \\textbf{Gruppo Simmetrico} su $X$.\nPosto $|X|=n$, la cardinalità è data da:\n\\[ |S(X)|=n! \\]",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 241
+      "line": 242
     },
     {
       "course": "algebra",
@@ -767,7 +767,7 @@
       "body": "Siano $a, b \\in X$ con $a \\neq b$. La permutazione $(a \\ b)$, che scambia $a$ e $b$ e lascia fissi tutti gli altri elementi di $X$, si dice \\textbf{trasposizione} (o \\textbf{scambio}).",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 274
+      "line": 276
     },
     {
       "course": "algebra",
@@ -782,7 +782,7 @@
       "body": "Sia $(G, \\cdot)$ un gruppo e $g \\in G$. \nLa \\textbf{traslazione sinistra} per $g$ è la funzione $l_g$:\n\\[ l_g : G \\to G,\\quad x \\mapsto g \\cdot x .\\]\nAnalogamente, la \\textbf{traslazione destra} per $g$ è la funzione $r_g$:\n\\[ r_g : G \\to G,\\quad x \\mapsto x \\cdot g .\\]",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 304
+      "line": 306
     },
     {
       "course": "algebra",
@@ -797,7 +797,7 @@
       "body": "Le funzioni $l_g$ e $r_g$ sono biettive.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 312
+      "line": 314
     },
     {
       "course": "algebra",
@@ -814,7 +814,7 @@
         "a1_defn_gruppo_alterno"
       ],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 326
+      "line": 328
     },
     {
       "course": "algebra",
@@ -825,11 +825,11 @@
       "number": "2.13",
       "page": 34,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $(G, \\cdot)$ un gruppo e $H \\subseteq G$ un sottoinsieme non vuoto. $H$ è un \\textbf{sottogruppo} di $G$, denotato con $H \\le G$, se verifica le seguenti condizioni:\n\\begin{enumerate}\n    \\item Chiusura rispetto all'operazione: $\\forall x, y \\in H \\implies x \\cdot y \\in H$;\n    \\item Chiusura rispetto all'inverso: $\\forall x \\in H \\implies x^{-1} \\in H$.\n\\end{enumerate}",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $(G, \\cdot)$ un gruppo e $H \\subseteq G$ un sottoinsieme non vuoto. $H$ è un \\textbf{sottogruppo} di $G$, denotato con $H \\le G$, se verifica le seguenti condizioni:\n\\begin{enumerate}\n    \\item Chiusura rispetto all'operazione: $\\forall x, y \\in H \\implies x \\cdot y \\in H$;\n    \\item Chiusura rispetto all'inverso: $\\forall x \\in H \\implies x^{-1} \\in H$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 357
+      "line": 359
     },
     {
       "course": "algebra",
@@ -844,7 +844,7 @@
       "body": "Se $H \\le G$, allora $1_G \\in H$.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 367
+      "line": 370
     },
     {
       "course": "algebra",
@@ -855,11 +855,11 @@
       "number": "2.14",
       "page": 35,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $(G, \\cdot)$ un gruppo e $H \\subseteq G$ un sottoinsieme non vuoto. $H \\le G$ se e solo se $H$ è chiuso rispetto all'operazione di $G$ e la struttura $(H, \\cdot)$ è un gruppo.",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $(G, \\cdot)$ un gruppo e $H \\subseteq G$ un sottoinsieme non vuoto. $H \\le G$ se e solo se $H$ è chiuso rispetto all'operazione di $G$ e la struttura $(H, \\cdot)$ è un gruppo.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 377
+      "line": 380
     },
     {
       "course": "algebra",
@@ -876,7 +876,7 @@
         "a1_thm_lagrange"
       ],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 381
+      "line": 385
     },
     {
       "course": "algebra",
@@ -891,7 +891,7 @@
       "body": "Due gruppi $(G, *)$ e $(H, \\circ)$ si dicono \\textbf{isomorfi}, e si scrive $G \\cong H$, se esiste una funzione biettiva $\\varphi: G \\to H$ che conserva l'operazione:\n\\[ \\varphi(x * y) = \\varphi(x) \\circ \\varphi(y) \\quad \\forall x, y \\in G. \\]\nUna tale $\\varphi$ si dice \\textbf{isomorfismo}. Due gruppi isomorfi possiedono la medesima struttura algebrica: le loro tabelle di moltiplicazione coincidono a meno di rinominare gli elementi.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 434
+      "line": 438
     },
     {
       "course": "algebra",
@@ -906,7 +906,7 @@
       "body": "Se $(G, *)$ è un gruppo con $|G|=4$, esso è isomorfo al \\textit{Gruppo di Klein} $(V_4, \\circ)$ oppure al \\textit{Gruppo Ciclico} $(C_4, \\circ)$.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 440
+      "line": 444
     },
     {
       "course": "algebra",
@@ -921,7 +921,7 @@
       "body": "L'applicazione $f_{a,b}$ è biettiva.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 493
+      "line": 497
     },
     {
       "course": "algebra",
@@ -936,7 +936,7 @@
       "body": "L'insieme $H = \\{ f_{a,b} \\mid a,b \\in \\mathbb{R}, a \\neq 0 \\}$ è un sottogruppo di $(S(\\mathbb{R}), \\circ)$.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 507
+      "line": 511
     },
     {
       "course": "algebra",
@@ -951,7 +951,7 @@
       "body": "Il sottoinsieme delle traslazioni $T = \\{ f_{1,b} \\mid b \\in \\mathbb{R} \\}$ è un sottogruppo di $(H, \\circ)$.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 521
+      "line": 525
     },
     {
       "course": "algebra",
@@ -966,7 +966,7 @@
       "body": "Il gruppo $(T, \\circ)$ è isomorfo al gruppo additivo $(\\mathbb{R}, +)$.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 531
+      "line": 535
     },
     {
       "course": "algebra",
@@ -981,7 +981,7 @@
       "body": "Il sottoinsieme delle omotetie $S = \\{ f_{a,0} \\mid a \\in \\mathbb{R}^* \\}$ è un sottogruppo di $(H, \\circ)$.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 541
+      "line": 545
     },
     {
       "course": "algebra",
@@ -996,7 +996,7 @@
       "body": "Il gruppo $(S, \\circ)$ è isomorfo al gruppo moltiplicativo $(\\mathbb{R}^*, \\cdot)$.",
       "refs": [],
       "file": "Algebra/chapters/02_struttureAlgebriche.tex",
-      "line": 551
+      "line": 555
     },
     {
       "course": "algebra",
@@ -1696,8 +1696,8 @@
       "number": "5.1",
       "page": 65,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Un insieme non vuoto $A$ dotato di due operazioni binarie interne, $+$ (addizione) e $\\cdot$ (moltiplicazione), si definisce \\textbf{anello} e si denota con $(A, +, \\cdot)$, se verifica le seguenti condizioni:\n\\begin{enumerate}\n    \\item $(A, +)$ è un gruppo abeliano;\n    \\item $(A, \\cdot)$ è un semigruppo;\n    \\item Valgono le leggi distributive (sinistra e destra) della moltiplicazione rispetto all'addizione:\n    \\[ a \\cdot (b+c) = a \\cdot b + a \\cdot c \\quad \\text{e} \\quad (a+b) \\cdot c = a \\cdot c + b \\cdot c \\quad \\forall a,b,c \\in A .\\]\n\\end{enumerate}",
+      "fondamentale": true,
+      "body": "%fondamentale\nUn insieme non vuoto $A$ dotato di due operazioni binarie interne, $+$ (addizione) e $\\cdot$ (moltiplicazione), si definisce \\textbf{anello} e si denota con $(A, +, \\cdot)$, se verifica le seguenti condizioni:\n\\begin{enumerate}\n    \\item $(A, +)$ è un gruppo abeliano;\n    \\item $(A, \\cdot)$ è un semigruppo;\n    \\item Valgono le leggi distributive (sinistra e destra) della moltiplicazione rispetto all'addizione:\n    \\[ a \\cdot (b+c) = a \\cdot b + a \\cdot c \\quad \\text{e} \\quad (a+b) \\cdot c = a \\cdot c + b \\cdot c \\quad \\forall a,b,c \\in A .\\]\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
       "line": 7
@@ -1711,11 +1711,11 @@
       "number": "5.2",
       "page": 65,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $(A, +, \\cdot)$ un anello unitario. L'insieme degli elementi invertibili rispetto al prodotto (detti \\textbf{unità} di $A$) si denota con:\n\\[ U(A) = \\{ a \\in A \\mid \\exists a^{-1} \\in A : a \\cdot a^{-1} = a^{-1} \\cdot a = 1_A \\}. \\]\nUn anello commutativo unitario $A$ si definisce \\textbf{campo} se ogni suo elemento non nullo è invertibile, ovvero se:\n\\[ U(A) = A \\setminus \\{0_A\\} = A^* .\\]",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $(A, +, \\cdot)$ un anello unitario. L'insieme degli elementi invertibili rispetto al prodotto (detti \\textbf{unità} di $A$) si denota con:\n\\[ U(A) = \\{ a \\in A \\mid \\exists a^{-1} \\in A : a \\cdot a^{-1} = a^{-1} \\cdot a = 1_A \\}. \\]\nUn anello commutativo unitario $A$ si definisce \\textbf{campo} se ogni suo elemento non nullo è invertibile, ovvero se:\n\\[ U(A) = A \\setminus \\{0_A\\} = A^* .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 26
+      "line": 27
     },
     {
       "course": "algebra",
@@ -1726,11 +1726,11 @@
       "number": "5.3",
       "page": 65,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Un \\textbf{dominio d'integrità} è un anello commutativo unitario privo di divisori dello zero, ossia tale in cui vale la legge di annullamento del prodotto:\n\\[ \\forall a, b \\in A, \\quad a \\cdot b = 0_A \\implies a = 0_A \\lor b = 0_A. \\]",
+      "fondamentale": true,
+      "body": "%fondamentale\nUn \\textbf{dominio d'integrità} è un anello commutativo unitario privo di divisori dello zero, ossia tale in cui vale la legge di annullamento del prodotto:\n\\[ \\forall a, b \\in A, \\quad a \\cdot b = 0_A \\implies a = 0_A \\lor b = 0_A. \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 33
+      "line": 35
     },
     {
       "course": "algebra",
@@ -1741,11 +1741,11 @@
       "number": "5.4",
       "page": 66,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $(A, +, \\cdot)$ un anello. Un sottoinsieme $B \\subseteq A$ si dice \\textbf{sottoanello} di $A$ se $(B, +)$ è un sottogruppo di $(A, +)$ e $B$ è chiuso rispetto al prodotto:\n\\[ a, b \\in B \\implies a - b \\in B \\ \\text{ e } \\ ab \\in B. \\]\nCon le operazioni ristrette, $B$ è a sua volta un anello. Se $A$ è unitario e $1_A \\in B$, $B$ si dice \\textbf{sottoanello unitario}.",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $(A, +, \\cdot)$ un anello. Un sottoinsieme $B \\subseteq A$ si dice \\textbf{sottoanello} di $A$ se $(B, +)$ è un sottogruppo di $(A, +)$ e $B$ è chiuso rispetto al prodotto:\n\\[ a, b \\in B \\implies a - b \\in B \\ \\text{ e } \\ ab \\in B. \\]\nCon le operazioni ristrette, $B$ è a sua volta un anello. Se $A$ è unitario e $1_A \\in B$, $B$ si dice \\textbf{sottoanello unitario}.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 38
+      "line": 41
     },
     {
       "course": "algebra",
@@ -1760,7 +1760,7 @@
       "body": "Sia $(S, *)$ una struttura algebrica e $R$ una relazione di equivalenza su $S$. Si dice che $R$ è \\textbf{compatibile} con l'operazione $*$ se, per ogni $a, b, \\alpha, \\beta \\in S$:\n\\[ a R \\alpha \\land b R \\beta \\implies (a * b) R (\\alpha * \\beta) .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 48
+      "line": 52
     },
     {
       "course": "algebra",
@@ -1777,7 +1777,7 @@
         "a1_exmp_campo_z2"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 53
+      "line": 57
     },
     {
       "course": "algebra",
@@ -1792,7 +1792,7 @@
       "body": "Sia $(S, *)$ una struttura algebrica e $R$ una relazione di equivalenza compatibile con $*$. Valgono le seguenti proprietà nell'insieme quoziente $S/R$:\n\\begin{enumerate}\n    \\item Se $*$ è commutativa in $S$, l'operazione indotta $*$ è commutativa in $S/R$;\n    \\item Se $*$ è associativa in $S$, l'operazione indotta $*$ è associativa in $S/R$;\n    \\item Se $1_S$ è elemento neutro in $S$, la classe $[1_S]_R$ è elemento neutro in $S/R$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 88
+      "line": 92
     },
     {
       "course": "algebra",
@@ -1807,7 +1807,7 @@
       "body": "La relazione $R$ è una relazione di equivalenza su $\\mathbb{N} \\times \\mathbb{N}$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 113
+      "line": 117
     },
     {
       "course": "algebra",
@@ -1822,7 +1822,7 @@
       "body": "La relazione $R$ è compatibile con l'addizione su $\\mathbb{N} \\times \\mathbb{N}$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 127
+      "line": 131
     },
     {
       "course": "algebra",
@@ -1839,7 +1839,7 @@
         "a1_prop_eredita_quozienti"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 138
+      "line": 142
     },
     {
       "course": "algebra",
@@ -1854,7 +1854,7 @@
       "body": "La struttura $(\\mathbb{Z}, +)$ è un gruppo abeliano.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 147
+      "line": 151
     },
     {
       "course": "algebra",
@@ -1869,7 +1869,7 @@
       "body": "Siano $(a,b), (\\alpha, \\beta), (c,d), (\\gamma, \\delta) \\in \\mathbb{N} \\times \\mathbb{N}$. Se $(a,b) R (\\alpha, \\beta)$ e $(c,d) R (\\gamma, \\delta)$, si ha:\n\\[ \\big( (a,b) \\cdot (c,d) \\big) \\ R \\ \\big( (\\alpha, \\beta) \\cdot (\\gamma, \\delta) \\big). \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 163
+      "line": 167
     },
     {
       "course": "algebra",
@@ -1884,7 +1884,7 @@
       "body": "Definendo il prodotto indotto in $\\mathbb{Z}$ come:\n\\[ [(a,b)]_R \\cdot [(c,d)]_R := [(ac+bd, \\ ad+bc)]_R \\]\nla struttura $(\\mathbb{Z}, +, \\cdot)$ costituisce un anello commutativo unitario, detto \\textbf{anello dei numeri interi}, avente elemento neutro moltiplicativo $1_{\\mathbb{Z}} = [(1,0)]_R$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 180
+      "line": 184
     },
     {
       "course": "algebra",
@@ -1899,7 +1899,7 @@
       "body": "L'ordine naturale $\\le$ su $\\mathbb{N}$ è totale:\n\\[ \\forall x,y \\in \\mathbb{N}, \\quad x \\le y \\lor y \\le x .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 188
+      "line": 192
     },
     {
       "course": "algebra",
@@ -1914,7 +1914,7 @@
       "body": "L'applicazione di immersione $j: \\mathbb{N} \\to \\mathbb{Z}$ è definita da:\n\\[ j(x) = [(x,0)]_R \\quad \\forall x \\in \\mathbb{N} .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 203
+      "line": 207
     },
     {
       "course": "algebra",
@@ -1929,7 +1929,7 @@
       "body": "L'applicazione $j$ è un omomorfismo iniettivo di monoidi (rispetto a somma e prodotto):\n\\begin{enumerate}\n    \\item $j(x+y) = j(x) + j(y)$ per ogni $x,y \\in \\mathbb{N}$;\n    \\item $j(x \\cdot y) = j(x) \\cdot j(y)$ per ogni $x,y \\in \\mathbb{N}$;\n    \\item $j$ è iniettiva.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 208
+      "line": 212
     },
     {
       "course": "algebra",
@@ -1944,7 +1944,7 @@
       "body": "Per ogni $z \\in \\mathbb{Z}$, si verifica:\n\\[ z \\in j(\\mathbb{N}) \\quad \\text{oppure} \\quad -z \\in j(\\mathbb{N}) .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 231
+      "line": 235
     },
     {
       "course": "algebra",
@@ -1961,7 +1961,7 @@
         "a1_prop_struttura_segno_interi"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 248
+      "line": 252
     },
     {
       "course": "algebra",
@@ -1976,7 +1976,7 @@
       "body": "L'insieme $G$, munito della moltiplicazione righe per colonne, costituisce un gruppo non abeliano (detto gruppo di Heisenberg discreto).",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 285
+      "line": 289
     },
     {
       "course": "algebra",
@@ -1991,7 +1991,7 @@
       "body": "I sottogruppi $A$, $B$ e $C$ sono mutuamente isomorfi e isomorfi al gruppo additivo $(\\mathbb{Z}, +)$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 303
+      "line": 307
     },
     {
       "course": "algebra",
@@ -2006,7 +2006,7 @@
       "body": "Sia $(G, \\cdot)$ un gruppo abeliano e siano $A, B \\le G$. Il prodotto:\n\\[ A \\cdot B = \\{ ab \\mid a \\in A, \\ b \\in B \\} \\]\nè un sottogruppo di $G$ contenente sia $A$ che $B$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 323
+      "line": 327
     },
     {
       "course": "algebra",
@@ -2021,7 +2021,7 @@
       "body": "Siano $z_1, z_2 \\in \\mathbb{Z}$. Si definisce la relazione binaria $\\le$ in $\\mathbb{Z}$ ponendo:\n\\[ z_1 \\le z_2 \\iff \\exists x \\in \\mathbb{N} : z_2 = z_1 + j(x) \\quad (\\text{ovvero } z_2 - z_1 \\in j(\\mathbb{N})) .\\]\nSi scrive $z_1 < z_2$ se $z_1 \\le z_2$ e $z_1 \\neq z_2$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 353
+      "line": 357
     },
     {
       "course": "algebra",
@@ -2038,7 +2038,7 @@
         "a1_prop_struttura_segno_interi"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 359
+      "line": 363
     },
     {
       "course": "algebra",
@@ -2053,7 +2053,7 @@
       "body": "L'ordinamento su $\\mathbb{Z}$ estende l'ordinamento naturale su $\\mathbb{N}$. Per ogni $a,b \\in \\mathbb{N}$:\n\\[ a \\le b \\text{ in } \\mathbb{N} \\iff j(a) \\le j(b) \\text{ in } \\mathbb{Z} .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 379
+      "line": 383
     },
     {
       "course": "algebra",
@@ -2068,7 +2068,7 @@
       "body": "L'immagine $j(\\mathbb{N})$ coincide con l'insieme degli interi non negativi:\n\\[ j(\\mathbb{N}) = \\{ z \\in \\mathbb{Z} \\mid 0_{\\mathbb{Z}} \\le z \\}. \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 391
+      "line": 395
     },
     {
       "course": "algebra",
@@ -2083,7 +2083,7 @@
       "body": "Per ogni $z_1, z_2 \\in \\mathbb{Z}$, passando agli opposti si inverte il verso della disuguaglianza:\n\\[ z_1 \\le z_2 \\iff -z_2 \\le -z_1 .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 403
+      "line": 407
     },
     {
       "course": "algebra",
@@ -2098,7 +2098,7 @@
       "body": "La funzione \\textbf{valore assoluto} $|\\cdot| : \\mathbb{Z} \\to \\mathbb{Z}$ è definita ponendo, per ogni $z \\in \\mathbb{Z}$:\n\\[ |z| = \\begin{cases} z & \\text{se } 0_{\\mathbb{Z}} \\le z \\\\ -z & \\text{se } z < 0_{\\mathbb{Z}} \\end{cases} \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 412
+      "line": 416
     },
     {
       "course": "algebra",
@@ -2115,7 +2115,7 @@
         "a1_lem_inversione_ordine"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 417
+      "line": 421
     },
     {
       "course": "algebra",
@@ -2130,7 +2130,7 @@
       "body": "Per ogni $z_1, z_2 \\in \\mathbb{Z}$ valgono le seguenti proprietà:\n\\begin{itemize}\n    \\item \\textit{Moltiplicatività:} $|z_1 \\cdot z_2| = |z_1| \\cdot |z_2|$;\n    \\item \\textit{Disuguaglianza Triangolare:} $|z_1 + z_2| \\le |z_1| + |z_2|$.\n\\end{itemize}",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 425
+      "line": 429
     },
     {
       "course": "algebra",
@@ -2145,7 +2145,7 @@
       "body": "Ogni sottoinsieme non vuoto $S \\subseteq \\mathbb{N}$ ammette elemento minimo, ovvero esiste $m \\in S$ tale che $m \\le x$ per ogni $x \\in S$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 436
+      "line": 440
     },
     {
       "course": "algebra",
@@ -2160,7 +2160,7 @@
       "body": "Siano $a,b \\in \\mathbb{Z}$ con $b \\neq 0$. Esistono e sono unici due interi $q, r \\in \\mathbb{Z}$ (detti rispettivamente \\textbf{quoziente} e \\textbf{resto}) tali che:\n\\[ a = bq+r \\quad \\text{con} \\quad 0 \\le r < |b| .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 452
+      "line": 456
     },
     {
       "course": "algebra",
@@ -2175,7 +2175,7 @@
       "body": "Siano $a, b \\in \\mathbb{Z}$. Si dice che $a$ \\textbf{divide} $b$, e si denota con $a \\mid b$, se:\n\\[ \\exists x \\in \\mathbb{Z} : b = ax .\\]\nIn tal caso $a$ si dice un \\textbf{divisore} di $b$, mentre $b$ si dice un \\textbf{multiplo} di $a$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 491
+      "line": 495
     },
     {
       "course": "algebra",
@@ -2190,7 +2190,7 @@
       "body": "Per ogni $a, b, c \\in \\mathbb{Z}$ valgono le seguenti proprietà:\n\\begin{itemize}\n    \\item \\textit{Riflessività:} $a \\mid a$;\n    \\item \\textit{Transitività:} $a \\mid b \\land b \\mid c \\implies a \\mid c$;\n    \\item \\textit{Divisore Universale:} $1 \\mid a$;\n    \\item \\textit{Divisori dell'Unità (Unità di $\\mathbb{Z}$):} $a \\mid 1 \\iff a=1 \\lor a=-1$ (ossia $U(\\mathbb{Z}) = \\{1, -1\\}$);\n    \\item \\textit{Antisimmetria (a meno del segno):} $a \\mid b \\land b \\mid a \\iff a = b \\lor a = -b$.\n\\end{itemize}",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 497
+      "line": 501
     },
     {
       "course": "algebra",
@@ -2205,7 +2205,7 @@
       "body": "Un intero $a \\in \\mathbb{Z}$ e il suo opposto $-a$ ammettono i medesimi divisori.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 528
+      "line": 532
     },
     {
       "course": "algebra",
@@ -2224,7 +2224,7 @@
         "a1_defn_elementi_primi"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 532
+      "line": 536
     },
     {
       "course": "algebra",
@@ -2239,7 +2239,7 @@
       "body": "Sia $n \\in \\mathbb{Z}$ con $n > 1$. Dati $a, b \\in \\mathbb{Z}$, si dice che $a$ è \\textbf{congruo} a $b$ \\textbf{modulo} $n$, e si denota con $a \\equiv b \\pmod n$ oppure $a \\equiv_n b$, se $n$ divide la differenza $a - b$:\n\\[ a \\equiv_n b \\iff n \\mid (a - b) \\iff \\exists k \\in \\mathbb{Z} : a - b = nk .\\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 545
+      "line": 549
     },
     {
       "course": "algebra",
@@ -2254,7 +2254,7 @@
       "body": "La congruenza modulo $n$ è una relazione di equivalenza su $\\mathbb{Z}$, compatibile con le operazioni di addizione e moltiplicazione dell'anello $(\\mathbb{Z}, +, \\cdot)$. Per ogni $a, b, \\alpha, \\beta \\in \\mathbb{Z}$ tali che $a \\equiv_n \\alpha$ e $b \\equiv_n \\beta$:\n\\[ (a+b) \\equiv_n (\\alpha+\\beta) \\quad \\text{e} \\quad ab \\equiv_n \\alpha\\beta. \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 550
+      "line": 554
     },
     {
       "course": "algebra",
@@ -2269,7 +2269,7 @@
       "body": "Data la congruenza modulo $n$, la \\textbf{classe di equivalenza} (o \\textbf{classe di resto} modulo $n$) di un intero $a \\in \\mathbb{Z}$ è l'insieme:\n\\[ [a]_n = \\{x \\in \\mathbb{Z} \\mid x \\equiv_n a\\} = \\{a + nk \\mid k \\in \\mathbb{Z}\\}. \\]\nL'\\textbf{insieme quoziente} $\\mathbb{Z}/\\equiv_n$ è denotato con $\\mathbb{Z}_n$:\n\\[ \\mathbb{Z}_n = \\{[a]_n \\mid a \\in \\mathbb{Z}\\}. \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 578
+      "line": 582
     },
     {
       "course": "algebra",
@@ -2284,7 +2284,7 @@
       "body": "Per la compatibilità della relazione $\\equiv_n$, per ogni scelta di rappresentanti tali che $[a]_n = [\\alpha]_n$ e $[b]_n = [\\beta]_n$, si ha:\n\\[ [a+b]_n = [\\alpha+\\beta]_n \\quad \\text{e} \\quad [ab]_n = [\\alpha\\beta]_n. \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 585
+      "line": 589
     },
     {
       "course": "algebra",
@@ -2301,7 +2301,7 @@
         "a1_prop_eredita_quozienti"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 598
+      "line": 602
     },
     {
       "course": "algebra",
@@ -2318,7 +2318,7 @@
         "a1_lem_divisione_euclidea_z"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 612
+      "line": 616
     },
     {
       "course": "algebra",
@@ -2333,7 +2333,7 @@
       "body": "L'anello quoziente $\\mathbb{Z}_n$ ha cardinalità finita pari a $n$ ($|\\mathbb{Z}_n| = n$) ed è descritto in modo esaustivo dai suoi rappresentanti canonici:\n\\[ \\mathbb{Z}_n = \\{[0]_n, [1]_n, \\dots, [n-1]_n\\}. \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 627
+      "line": 631
     },
     {
       "course": "algebra",
@@ -2348,7 +2348,7 @@
       "body": "Sia $A$ un anello commutativo unitario e $A^* = A \\setminus \\{0_A\\}$.\nUn elemento non nullo $a \\in A^*$ si dice un \\textbf{divisore dello zero} se esiste un elemento non nullo $b \\in A^*$ tale che:\n\\[ a \\cdot b = 0_A .\\]\nL'insieme dei divisori dello zero di $A$ è denotato con $D(A)$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 937
+      "line": 941
     },
     {
       "course": "algebra",
@@ -2367,7 +2367,7 @@
         "a1_xca_05_unita_divisori"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 944
+      "line": 948
     },
     {
       "course": "algebra",
@@ -2382,7 +2382,7 @@
       "body": "Siano $a,b \\in \\mathbb{Z}$. Un intero $d \\in \\mathbb{Z}$ si dice un \\textbf{massimo comun divisore} di $a$ e $b$, e si denota con $d = \\operatorname{MCD}(a,b)$, se soddisfa:\n\\begin{enumerate}\n    \\item $d \\mid a$ e $d \\mid b$;\n    \\item $\\forall c \\in \\mathbb{Z}$, se $c \\mid a$ e $c \\mid b$, allora $c \\mid d$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1028
+      "line": 1032
     },
     {
       "course": "algebra",
@@ -2397,7 +2397,7 @@
       "body": "Il massimo comun divisore in $\\mathbb{Z}$, se esiste, è unico a meno del segno: dati $a,b \\in \\mathbb{Z}$ e $d_1 = \\operatorname{MCD}(a,b)$, si ha $d_2 = \\operatorname{MCD}(a,b) \\iff d_2 = \\pm d_1$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1036
+      "line": 1040
     },
     {
       "course": "algebra",
@@ -2414,7 +2414,7 @@
         "a1_lem_unicita_mcd"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1047
+      "line": 1051
     },
     {
       "course": "algebra",
@@ -2431,7 +2431,7 @@
         "a1_xca_05_mcm"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1070
+      "line": 1074
     },
     {
       "course": "algebra",
@@ -2446,7 +2446,7 @@
       "body": "Due interi $a,b \\in \\mathbb{Z}$ si dicono \\textbf{coprimi} (o primi tra loro) se $\\operatorname{MCD}(a,b) = \\pm 1$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1081
+      "line": 1085
     },
     {
       "course": "algebra",
@@ -2463,7 +2463,7 @@
         "a1_thm_identita_bezout"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1085
+      "line": 1089
     },
     {
       "course": "algebra",
@@ -2480,7 +2480,7 @@
         "a1_cor_elementi_coprimi"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1097
+      "line": 1101
     },
     {
       "course": "algebra",
@@ -2498,7 +2498,7 @@
         "a1_cor_elementi_coprimi"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1113
+      "line": 1117
     },
     {
       "course": "algebra",
@@ -2513,7 +2513,7 @@
       "body": "Siano $a,b,c \\in \\mathbb{Z}$. Se $c \\mid ab$ e $1 = \\operatorname{MCD}(c, a)$, allora $c \\mid b$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1128
+      "line": 1132
     },
     {
       "course": "algebra",
@@ -2530,7 +2530,7 @@
         "a1_lem_euclide"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1140
+      "line": 1144
     },
     {
       "course": "algebra",
@@ -2547,7 +2547,7 @@
         "a1_prop_divisibilita_primi"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1149
+      "line": 1153
     },
     {
       "course": "algebra",
@@ -2564,7 +2564,7 @@
         "a1_cor_divisibilita_primi_generalizzata"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1163
+      "line": 1167
     },
     {
       "course": "algebra",
@@ -2581,7 +2581,7 @@
         "a1_thm_tfa_n"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1181
+      "line": 1185
     },
     {
       "course": "algebra",
@@ -2598,7 +2598,7 @@
         "a1_thm_tfa_n"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1191
+      "line": 1195
     },
     {
       "course": "algebra",
@@ -2616,7 +2616,7 @@
         "a1_prop_intersezione_divisori_unita"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1203
+      "line": 1207
     },
     {
       "course": "algebra",
@@ -2631,7 +2631,7 @@
       "body": "Siano $\\alpha, \\beta, \\gamma \\in \\mathbb{Z}$. Si ha:\n\\[ \\operatorname{MCD}(\\alpha, \\beta) = \\operatorname{MCD}(\\beta, \\alpha - \\beta\\gamma). \\]",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1223
+      "line": 1227
     },
     {
       "course": "algebra",
@@ -2646,7 +2646,7 @@
       "body": "Sia $x = \\sum_{i=0}^n \\alpha_i 10^i$ la rappresentazione decimale di un intero positivo $x \\in \\mathbb{N}^*$. Valgono i seguenti criteri:\n\\begin{itemize}\n    \\item \\textbf{Divisibilità per 2 (e per 5)}: $2 \\mid x \\iff 2 \\mid \\alpha_0$ (e $5 \\mid x \\iff 5 \\mid \\alpha_0$).\n    \\item \\textbf{Divisibilità per 10}: $10 \\mid x \\iff \\alpha_0 = 0$.\n    \\item \\textbf{Divisibilità per 3 e per 9}: $3 \\mid x \\iff 3 \\mid \\sum_{i=0}^n \\alpha_i$, e $9 \\mid x \\iff 9 \\mid \\sum_{i=0}^n \\alpha_i$.\n    \\item \\textbf{Divisibilità per 11}: $11 \\mid x \\iff 11 \\mid \\sum_{i=0}^n (-1)^i \\alpha_i$.\n\\end{itemize}",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1299
+      "line": 1303
     },
     {
       "course": "algebra",
@@ -2661,7 +2661,7 @@
       "body": "Fissato un intero $n > 1$, date due classi $\\bar{a}, \\bar{b} \\in \\mathbb{Z}_n$, si chiama \\textbf{equazione lineare} in $\\mathbb{Z}_n$ un'equazione nella forma:\n\\[ \\bar{a} \\cdot x = \\bar{b} .\\]\nUna \\textbf{soluzione} dell'equazione è una classe $\\bar{s} \\in \\mathbb{Z}_n$ tale che $\\bar{a} \\cdot \\bar{s} = \\bar{b}$ in $\\mathbb{Z}_n$.",
       "refs": [],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1336
+      "line": 1340
     },
     {
       "course": "algebra",
@@ -2680,7 +2680,7 @@
         "a1_lem_euclide"
       ],
       "file": "Algebra/chapters/05_anelli.tex",
-      "line": 1347
+      "line": 1351
     },
     {
       "course": "algebra",
@@ -3840,8 +3840,8 @@
       "number": "9.1",
       "page": 151,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $A$ un anello commutativo unitario e sia $a \\in A$. Si definisce \\textbf{ideale principale generato da $a$} l'insieme dei multipli di $a$ nell'anello:\n$$(a) = \\{ax \\mid x \\in A\\}$$",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $A$ un anello commutativo unitario e sia $a \\in A$. Si definisce \\textbf{ideale principale generato da $a$} l'insieme dei multipli di $a$ nell'anello:\n$$(a) = \\{ax \\mid x \\in A\\}$$",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
       "line": 5
@@ -3859,7 +3859,7 @@
       "body": "Siano $A$ un anello commutativo unitario e $a_1, \\dots, a_n \\in A$. L'ideale generato da tali elementi è l'insieme delle loro combinazioni lineari:\n$$(a_1, \\dots, a_n) = \\{a_1 x_1 + \\dots + a_n x_n \\mid x_i \\in A, \\forall i=1,\\dots,n\\}$$",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 21
+      "line": 22
     },
     {
       "course": "algebra",
@@ -3874,7 +3874,7 @@
       "body": "L'insieme $(a_1, \\dots, a_n)$ è un ideale di $A$. Esso è il minimo ideale contenente i generatori; per ogni ideale $I$ di $A$:\n$$(a_1, \\dots, a_n) \\subseteq I \\iff \\{a_1, \\dots, a_n\\} \\subseteq I$$",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 26
+      "line": 27
     },
     {
       "course": "algebra",
@@ -3889,7 +3889,7 @@
       "body": "Siano $A$ e $B$ anelli. Il \\textbf{prodotto diretto} $A \\times B$ è l'insieme delle coppie $(a,b)$ con le operazioni componente per componente:\n\\[ (a,b) + (a',b') = (a + a', b + b'), \\qquad (a,b) \\cdot (a',b') = (aa', bb'). \\]\nÈ un anello, con zero $(0_A, 0_B)$; se $A$ e $B$ sono unitari, è unitario con unità $(1_A, 1_B)$ e $U(A \\times B) = U(A) \\times U(B)$.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 43
+      "line": 44
     },
     {
       "course": "algebra",
@@ -3904,7 +3904,7 @@
       "body": "Siano $m, n \\in \\mathbb{N}^*$ con $m, n > 1$. Se $\\text{MCD}(m, n) = 1$, allora l'anello $(\\mathbb{Z}_{mn}, +, \\cdot)$ è isomorfo al prodotto diretto $(\\mathbb{Z}_m \\times \\mathbb{Z}_n, +, \\cdot)$.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 49
+      "line": 50
     },
     {
       "course": "algebra",
@@ -3921,7 +3921,7 @@
         "a1_thm_cinese_resto"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 71
+      "line": 72
     },
     {
       "course": "algebra",
@@ -3938,7 +3938,7 @@
         "a1_thm_cinese_resto"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 81
+      "line": 82
     },
     {
       "course": "algebra",
@@ -3953,7 +3953,7 @@
       "body": "Per ogni $z, w \\in \\mathbb{Z}[i]$ con $w \\neq 0$, esistono $q, r \\in \\mathbb{Z}[i]$ tali che:\n\\begin{enumerate}\n    \\item $z = wq + r$\n    \\item $r = 0$ oppure $N(r) < N(w)$\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 102
+      "line": 103
     },
     {
       "course": "algebra",
@@ -3964,13 +3964,13 @@
       "number": "9.4",
       "page": 153,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $A$ un dominio d'integrità. Si dice che $A$ è un \\textbf{Dominio Euclideo} se esiste una valutazione $v: A^* \\rightarrow \\mathbb{N}$ tale che:\n\\begin{enumerate}\n    \\item $v(ab) \\ge v(a)$ per ogni $a,b \\in A^*$.\n    \\item Per ogni $a,b \\in A$ con $b \\neq 0$, esistono $q,r \\in A$ tali che $a = bq+r$ con $r=0$ oppure $v(r) < v(b)$.\n\\end{enumerate}",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $A$ un dominio d'integrità. Si dice che $A$ è un \\textbf{Dominio Euclideo} se esiste una valutazione $v: A^* \\rightarrow \\mathbb{N}$ tale che:\n\\begin{enumerate}\n    \\item $v(ab) \\ge v(a)$ per ogni $a,b \\in A^*$.\n    \\item Per ogni $a,b \\in A$ con $b \\neq 0$, esistono $q,r \\in A$ tali che $a = bq+r$ con $r=0$ oppure $v(r) < v(b)$.\n\\end{enumerate}",
       "refs": [
         "a1_lem_divisione_euclidea_gauss"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 137
+      "line": 138
     },
     {
       "course": "algebra",
@@ -3985,7 +3985,7 @@
       "body": "In un dominio euclideo, ogni ideale è principale.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 157
+      "line": 159
     },
     {
       "course": "algebra",
@@ -3996,13 +3996,13 @@
       "number": "9.5",
       "page": 154,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Un dominio d'integrità $A$ si dice \\textbf{dominio a ideali principali} (in inglese PID, \\emph{principal ideal domain}) se ogni ideale di $A$ è principale, cioè della forma $(a)$ per qualche $a \\in A$.",
+      "fondamentale": true,
+      "body": "%fondamentale\nUn dominio d'integrità $A$ si dice \\textbf{dominio a ideali principali} se ogni ideale di $A$ è principale, cioè della forma $(a)$ per qualche $a \\in A$.",
       "refs": [
         "a1_prop_euclideo_ideali_principali"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 171
+      "line": 173
     },
     {
       "course": "algebra",
@@ -4017,7 +4017,7 @@
       "body": "Siano $A$ un dominio d'integrità e $a,b \\in A$. L'elemento $a$ \\textbf{divide} $b$ ($a \\mid b$) se esiste $x \\in A$ tale che $b = ax$.\nIn termini ideali, $a \\mid b \\iff b \\in (a) \\iff (b) \\subseteq (a)$.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 179
+      "line": 182
     },
     {
       "course": "algebra",
@@ -4032,7 +4032,7 @@
       "body": "Valgono le seguenti proprietà:\n\\begin{enumerate}\n    \\item $a \\mid a$ per ogni $a \\in A$.\n    \\item Se $a \\mid b$ e $b \\mid c$, allora $a \\mid c$.\n    \\item $a \\mid b$ e $b \\mid a \\iff \\exists x \\in U(A)$ tale che $a = bx$ ($a$ e $b$ associati).\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 184
+      "line": 187
     },
     {
       "course": "algebra",
@@ -4049,7 +4049,7 @@
         "a1_prop_proprieta_divisibilita_dominio"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 193
+      "line": 196
     },
     {
       "course": "algebra",
@@ -4064,7 +4064,7 @@
       "body": "Siano $A$ un dominio d'integrità e $a,b \\in A$. Un elemento $d \\in A$ è $\\text{MCD}(a,b)$ se:\n\\begin{enumerate}\n    \\item $d \\mid a$ e $d \\mid b$.\n    \\item Per ogni $c \\in A$ tale che $c \\mid a$ e $c \\mid b$, si ha $c \\mid d$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 205
+      "line": 208
     },
     {
       "course": "algebra",
@@ -4081,7 +4081,7 @@
         "a1_prop_proprieta_divisibilita_dominio"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 213
+      "line": 216
     },
     {
       "course": "algebra",
@@ -4096,7 +4096,7 @@
       "body": "Sia $A$ un dominio a ideali principali (PID). Per ogni $a,b \\in A$ esiste $\\text{MCD}(a,b)$. Se $d$ è un MCD, esistono $x_0, y_0 \\in A$ tali che $d = ax_0 + by_0$.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 222
+      "line": 225
     },
     {
       "course": "algebra",
@@ -4111,7 +4111,7 @@
       "body": "Sia $A$ un dominio d'integrità. L'elemento $p \\in A$ si dice \\textbf{irriducibile} in $A$ se:\n\\begin{enumerate}\n    \\item $p \\neq 0_A$ e $p \\notin U(A)$.\n    \\item L'insieme dei divisori di $p$ è $U(A) \\cup pU(A)$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 268
+      "line": 271
     },
     {
       "course": "algebra",
@@ -4122,11 +4122,11 @@
       "number": "9.10",
       "page": 156,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Un dominio d'integrità $A$ si dice \\textbf{a fattorizzazione unica} (UFD) se per ogni $a \\in A$ non nullo e non invertibile:\n\\begin{enumerate}\n    \\item \\textbf{(Esistenza)} Esistono $n \\ge 1$ e $p_1, \\dots, p_n$ irriducibili in $A$ tali che $a = p_1 \\dots p_n$.\n    \\item \\textbf{(Unicità)} Se $a = p_1 \\dots p_n = q_1 \\dots q_m$ in irriducibili, allora $n=m$ e, a meno di riordinamenti, ogni $p_i$ è associato al corrispondente $q_i$.\n\\end{enumerate}",
+      "fondamentale": true,
+      "body": "%fondamentale\nUn dominio d'integrità $A$ si dice \\textbf{a fattorizzazione unica} (UFD) se per ogni $a \\in A$ non nullo e non invertibile:\n\\begin{enumerate}\n    \\item \\textbf{(Esistenza)} Esistono $n \\ge 1$ e $p_1, \\dots, p_n$ irriducibili in $A$ tali che $a = p_1 \\dots p_n$.\n    \\item \\textbf{(Unicità)} Se $a = p_1 \\dots p_n = q_1 \\dots q_m$ in irriducibili, allora $n=m$ e, a meno di riordinamenti, ogni $p_i$ è associato al corrispondente $q_i$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 295
+      "line": 298
     },
     {
       "course": "algebra",
@@ -4141,7 +4141,7 @@
       "body": "Sia $A$ un dominio d'integrità. L'elemento $p \\in A$ si dice \\textbf{primo} in $A$ se:\n\\begin{enumerate}\n    \\item $p \\neq 0_A$ e $p \\notin U(A)$.\n    \\item Per ogni $a,b \\in A$, $p \\mid ab \\implies p \\mid a$ oppure $p \\mid b$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 329
+      "line": 333
     },
     {
       "course": "algebra",
@@ -4156,7 +4156,7 @@
       "body": "In un dominio a fattorizzazione unica (UFD), un elemento è primo se e solo se è irriducibile.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 341
+      "line": 345
     },
     {
       "course": "algebra",
@@ -4171,7 +4171,7 @@
       "body": "Sia $A$ un dominio a ideali principali (PID) e $p \\in A$ con $p \\neq 0_A$. Le seguenti affermazioni sono equivalenti:\n\\begin{enumerate}\n    \\item $p$ è primo.\n    \\item $p$ è irriducibile.\n    \\item L'anello quoziente $A/(p)$ è un campo.\n    \\item L'anello quoziente $A/(p)$ è un dominio d'integrità.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 366
+      "line": 370
     },
     {
       "course": "algebra",
@@ -4189,7 +4189,7 @@
         "a1_thm_pid_quozienti"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 387
+      "line": 391
     },
     {
       "course": "algebra",
@@ -4206,7 +4206,7 @@
         "a1_xca_07_omomorfismo_Z"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 399
+      "line": 403
     },
     {
       "course": "algebra",
