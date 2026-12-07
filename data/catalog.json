@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T10:34:10+00:00",
-  "sourceCommit": "55fe8d46afc231d564bc4b5932d9e2800f8a653f",
+  "generatedAt": "2026-12-07T10:38:58+00:00",
+  "sourceCommit": "ac23fbe4d40d485848ff96c731c91a4d55e2c61a",
   "courses": [
     {
       "slug": "algebra",
@@ -3937,7 +3937,9 @@
       "fondamentale": false,
       "body": "Siano $m, n > 1$ coprimi. Per ogni $a, b \\in \\mathbb{Z}$, il sistema\n$\\begin{cases} x \\equiv a \\pmod m \\\\ x \\equiv b \\pmod n \\end{cases}$\nammette sempre soluzione. Le soluzioni sono tutte e sole della forma $s \\equiv s_0 \\pmod{mn}$, ove $s_0$ è una soluzione particolare.",
       "refs": [
-        "a1_thm_cinese_resto"
+        "a1_thm_cinese_resto",
+        "a1_chap_complessi",
+        "a1_thm_primo_omomorfismo_anelli"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
       "line": 82
@@ -3949,13 +3951,13 @@
       "title": null,
       "label": "a1_lem_divisione_euclidea_gauss",
       "number": "9.5",
-      "page": 153,
+      "page": 155,
       "noAnki": false,
       "fondamentale": false,
       "body": "Per ogni $z, w \\in \\mathbb{Z}[i]$ con $w \\neq 0$, esistono $q, r \\in \\mathbb{Z}[i]$ tali che:\n\\begin{enumerate}\n    \\item $z = wq + r$\n    \\item $r = 0$ oppure $N(r) < N(w)$\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 103
+      "line": 185
     },
     {
       "course": "algebra",
@@ -3964,7 +3966,7 @@
       "title": "Dominio Euclideo",
       "label": "a1_defn_dominio_euclideo",
       "number": "9.4",
-      "page": 153,
+      "page": 156,
       "noAnki": false,
       "fondamentale": true,
       "body": "%fondamentale\nSia $A$ un dominio d'integrità. Si dice che $A$ è un \\textbf{Dominio Euclideo} se esiste una valutazione $v: A^* \\rightarrow \\mathbb{N}$ tale che:\n\\begin{enumerate}\n    \\item $v(ab) \\ge v(a)$ per ogni $a,b \\in A^*$.\n    \\item Per ogni $a,b \\in A$ con $b \\neq 0$, esistono $q,r \\in A$ tali che $a = bq+r$ con $r=0$ oppure $v(r) < v(b)$.\n\\end{enumerate}",
@@ -3972,7 +3974,7 @@
         "a1_lem_divisione_euclidea_gauss"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 138
+      "line": 220
     },
     {
       "course": "algebra",
@@ -3981,13 +3983,13 @@
       "title": null,
       "label": "a1_prop_euclideo_ideali_principali",
       "number": "9.6",
-      "page": 154,
+      "page": 156,
       "noAnki": false,
       "fondamentale": false,
       "body": "In un dominio euclideo, ogni ideale è principale.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 159
+      "line": 241
     },
     {
       "course": "algebra",
@@ -3996,7 +3998,7 @@
       "title": "Dominio a ideali principali",
       "label": "a1_defn_pid",
       "number": "9.5",
-      "page": 154,
+      "page": 156,
       "noAnki": false,
       "fondamentale": true,
       "body": "%fondamentale\nUn dominio d'integrità $A$ si dice \\textbf{dominio a ideali principali} se ogni ideale di $A$ è principale, cioè della forma $(a)$ per qualche $a \\in A$.",
@@ -4004,7 +4006,7 @@
         "a1_prop_euclideo_ideali_principali"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 173
+      "line": 255
     },
     {
       "course": "algebra",
@@ -4013,13 +4015,13 @@
       "title": "Divisibilità in un dominio",
       "label": "a1_defn_divisibilita_dominio",
       "number": "9.6",
-      "page": 154,
+      "page": 157,
       "noAnki": false,
       "fondamentale": false,
       "body": "Siano $A$ un dominio d'integrità e $a,b \\in A$. L'elemento $a$ \\textbf{divide} $b$ ($a \\mid b$) se esiste $x \\in A$ tale che $b = ax$.\nIn termini ideali, $a \\mid b \\iff b \\in (a) \\iff (b) \\subseteq (a)$.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 182
+      "line": 264
     },
     {
       "course": "algebra",
@@ -4028,13 +4030,13 @@
       "title": null,
       "label": "a1_prop_proprieta_divisibilita_dominio",
       "number": "9.7",
-      "page": 154,
+      "page": 157,
       "noAnki": false,
       "fondamentale": false,
       "body": "Valgono le seguenti proprietà:\n\\begin{enumerate}\n    \\item $a \\mid a$ per ogni $a \\in A$.\n    \\item Se $a \\mid b$ e $b \\mid c$, allora $a \\mid c$.\n    \\item $a \\mid b$ e $b \\mid a \\iff \\exists x \\in U(A)$ tale che $a = bx$ ($a$ e $b$ associati).\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 187
+      "line": 269
     },
     {
       "course": "algebra",
@@ -4043,7 +4045,7 @@
       "title": "Elementi associati",
       "label": "a1_defn_associati",
       "number": "9.7",
-      "page": 154,
+      "page": 157,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $A$ un dominio d'integrità. Due elementi $a, b \\in A$ si dicono \\textbf{associati} se esiste $u \\in U(A)$ tale che $a = bu$; equivalentemente (Proposizione \\ref{a1_prop_proprieta_divisibilita_dominio}), se $a \\mid b$ e $b \\mid a$, cioè se $(a) = (b)$.",
@@ -4051,7 +4053,7 @@
         "a1_prop_proprieta_divisibilita_dominio"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 196
+      "line": 278
     },
     {
       "course": "algebra",
@@ -4060,13 +4062,13 @@
       "title": "Massimo comun divisore in un dominio",
       "label": "a1_defn_mcd_dominio",
       "number": "9.8",
-      "page": 155,
+      "page": 157,
       "noAnki": false,
       "fondamentale": false,
       "body": "Siano $A$ un dominio d'integrità e $a,b \\in A$. Un elemento $d \\in A$ è $\\text{MCD}(a,b)$ se:\n\\begin{enumerate}\n    \\item $d \\mid a$ e $d \\mid b$.\n    \\item Per ogni $c \\in A$ tale che $c \\mid a$ e $c \\mid b$, si ha $c \\mid d$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 208
+      "line": 290
     },
     {
       "course": "algebra",
@@ -4075,7 +4077,7 @@
       "title": null,
       "label": "a1_prop_mcd_associati",
       "number": "9.8",
-      "page": 155,
+      "page": 157,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $d$ un $\\text{MCD}(a,b)$ in $A$. L'elemento $d'$ è $\\text{MCD}(a,b)$ se e solo se $d$ e $d'$ sono associati.",
@@ -4083,7 +4085,7 @@
         "a1_prop_proprieta_divisibilita_dominio"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 216
+      "line": 298
     },
     {
       "course": "algebra",
@@ -4092,13 +4094,13 @@
       "title": "Identità di Bézout nei PID",
       "label": "a1_thm_bezout_pid",
       "number": "9.9",
-      "page": 155,
+      "page": 157,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $A$ un dominio a ideali principali (PID). Per ogni $a,b \\in A$ esiste $\\text{MCD}(a,b)$. Se $d$ è un MCD, esistono $x_0, y_0 \\in A$ tali che $d = ax_0 + by_0$.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 225
+      "line": 307
     },
     {
       "course": "algebra",
@@ -4107,13 +4109,13 @@
       "title": "Elementi Irriducibili",
       "label": "a1_defn_elementi_irriducibili",
       "number": "9.9",
-      "page": 156,
+      "page": 158,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $A$ un dominio d'integrità. L'elemento $p \\in A$ si dice \\textbf{irriducibile} in $A$ se:\n\\begin{enumerate}\n    \\item $p \\neq 0_A$ e $p \\notin U(A)$.\n    \\item L'insieme dei divisori di $p$ è $U(A) \\cup pU(A)$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 271
+      "line": 353
     },
     {
       "course": "algebra",
@@ -4122,13 +4124,13 @@
       "title": "Domini a Fattorizzazione Unica",
       "label": "a1_defn_ufd",
       "number": "9.10",
-      "page": 156,
+      "page": 159,
       "noAnki": false,
       "fondamentale": true,
       "body": "%fondamentale\nUn dominio d'integrità $A$ si dice \\textbf{a fattorizzazione unica} (UFD) se per ogni $a \\in A$ non nullo e non invertibile:\n\\begin{enumerate}\n    \\item \\textbf{(Esistenza)} Esistono $n \\ge 1$ e $p_1, \\dots, p_n$ irriducibili in $A$ tali che $a = p_1 \\dots p_n$.\n    \\item \\textbf{(Unicità)} Se $a = p_1 \\dots p_n = q_1 \\dots q_m$ in irriducibili, allora $n=m$ e, a meno di riordinamenti, ogni $p_i$ è associato al corrispondente $q_i$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 298
+      "line": 380
     },
     {
       "course": "algebra",
@@ -4137,13 +4139,13 @@
       "title": "Elementi Primi",
       "label": "a1_defn_elementi_primi",
       "number": "9.11",
-      "page": 157,
+      "page": 159,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $A$ un dominio d'integrità. L'elemento $p \\in A$ si dice \\textbf{primo} in $A$ se:\n\\begin{enumerate}\n    \\item $p \\neq 0_A$ e $p \\notin U(A)$.\n    \\item Per ogni $a,b \\in A$, $p \\mid ab \\implies p \\mid a$ oppure $p \\mid b$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 333
+      "line": 415
     },
     {
       "course": "algebra",
@@ -4152,13 +4154,13 @@
       "title": null,
       "label": "a1_prop_ufd_primo_irriducibile",
       "number": "9.10",
-      "page": 157,
+      "page": 159,
       "noAnki": false,
       "fondamentale": false,
       "body": "In un dominio a fattorizzazione unica (UFD), un elemento è primo se e solo se è irriducibile.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 345
+      "line": 427
     },
     {
       "course": "algebra",
@@ -4167,13 +4169,13 @@
       "title": "Irriducibilità, Primalità e Quozienti nei PID",
       "label": "a1_thm_pid_quozienti",
       "number": "9.11",
-      "page": 157,
+      "page": 160,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $A$ un dominio a ideali principali (PID) e $p \\in A$ con $p \\neq 0_A$. Le seguenti affermazioni sono equivalenti:\n\\begin{enumerate}\n    \\item $p$ è primo.\n    \\item $p$ è irriducibile.\n    \\item L'anello quoziente $A/(p)$ è un campo.\n    \\item L'anello quoziente $A/(p)$ è un dominio d'integrità.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 370
+      "line": 452
     },
     {
       "course": "algebra",
@@ -4182,7 +4184,7 @@
       "title": "Ideali primi e massimali",
       "label": "a1_defn_ideali_primi_massimali",
       "number": "9.12",
-      "page": 158,
+      "page": 161,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $A$ un anello commutativo unitario e $I \\neq A$ un ideale.\n\\begin{itemize}\n    \\item $I$ si dice \\textbf{primo} se $ab \\in I \\implies a \\in I$ oppure $b \\in I$.\n    \\item $I$ si dice \\textbf{massimale} se non esistono ideali $J$ con $I \\subsetneq J \\subsetneq A$.\n\\end{itemize}",
@@ -4191,7 +4193,7 @@
         "a1_thm_pid_quozienti"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 391
+      "line": 473
     },
     {
       "course": "algebra",
@@ -4200,7 +4202,7 @@
       "title": "Caratteristica di un anello",
       "label": "a1_defn_caratteristica",
       "number": "9.13",
-      "page": 158,
+      "page": 161,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $A$ un anello unitario. Se esiste un intero $m \\ge 1$ tale che $m \\cdot 1_A = 0_A$, la \\textbf{caratteristica} di $A$, denotata $\\operatorname{char} A$, è il minimo di tali interi; altrimenti si pone $\\operatorname{char} A = 0$. Equivalentemente, $\\operatorname{char} A$ è il generatore non negativo del nucleo dell'omomorfismo $\\mathbb{Z} \\to A$, $n \\mapsto n \\cdot 1_A$ (Esercizio \\ref{a1_xca_07_omomorfismo_Z}).",
@@ -4208,7 +4210,7 @@
         "a1_xca_07_omomorfismo_Z"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 403
+      "line": 485
     },
     {
       "course": "algebra",
@@ -4217,7 +4219,7 @@
       "title": "Costruzione dell'Anello delle Successioni a Valori in $A$",
       "label": "a1_defn_successioni_valori",
       "number": "10.1",
-      "page": 161,
+      "page": 163,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $A$ un anello commutativo e unitario. Si definisce l'insieme $A^{\\mathbb{N}}$ come l'insieme di tutte le successioni a valori in $A$:\n$$A^{\\mathbb{N}} = \\{ \\alpha \\mid \\alpha : \\mathbb{N} \\to A \\}$$\nSi indica l'elemento $n$-esimo della successione con $\\alpha_n$, per ogni $\\alpha \\in A^{\\mathbb{N}}$ e $n \\in \\mathbb{N}$.",
@@ -4232,7 +4234,7 @@
       "title": "Gruppo Additivo",
       "label": "a1_prop_struttura_gruppo_additivo",
       "number": "10.1",
-      "page": 161,
+      "page": 163,
       "noAnki": false,
       "fondamentale": false,
       "body": "Si dota $A^{\\mathbb{N}}$ dell'operazione di addizione componente per componente:\n$$+: A^{\\mathbb{N}} \\times A^{\\mathbb{N}} \\to A^{\\mathbb{N}} \\quad \\text{definita da} \\quad (\\alpha + \\beta)_n = \\alpha_n + \\beta_n \\quad \\forall n \\in \\mathbb{N}$$\nLa struttura $(A^{\\mathbb{N}}, +)$ costituisce un gruppo abeliano.",
@@ -4247,7 +4249,7 @@
       "title": "Anello Commutativo Unitario",
       "label": "a1_prop_struttura_anello_commutativo",
       "number": "10.2",
-      "page": 161,
+      "page": 163,
       "noAnki": false,
       "fondamentale": false,
       "body": "Si dota $A^{\\mathbb{N}}$ del prodotto di Cauchy (o convoluzione):\n$$\\cdot: A^{\\mathbb{N}} \\times A^{\\mathbb{N}} \\to A^{\\mathbb{N}} \\quad \\text{definita da} \\quad (\\alpha \\beta)_n = \\sum_{i=0}^n \\alpha_i \\beta_{n-i}$$\nLa struttura $(A^{\\mathbb{N}}, +, \\cdot)$ costituisce un anello commutativo e unitario.",
@@ -4262,7 +4264,7 @@
       "title": "Supporto di una Successione",
       "label": "a1_defn_supporto_successione",
       "number": "10.2",
-      "page": 163,
+      "page": 165,
       "noAnki": false,
       "fondamentale": false,
       "body": "Data $\\alpha \\in A^{\\mathbb{N}}$, si definisce \\textbf{supporto} di $\\alpha$ l'insieme degli indici per cui la successione assume valore non nullo:\n$$\\operatorname{Supp} \\alpha = \\{ i \\in \\mathbb{N} \\mid \\alpha_i \\neq 0_A \\}$$",
@@ -4277,7 +4279,7 @@
       "title": "Proprietà del Supporto",
       "label": "a1_prop_proprieta_supporto",
       "number": "10.3",
-      "page": 163,
+      "page": 165,
       "noAnki": false,
       "fondamentale": false,
       "body": "Siano $\\alpha, \\beta \\in A^{\\mathbb{N}}$. Valgono le seguenti relazioni:\n\\begin{enumerate}\n    \\item $\\operatorname{Supp} \\alpha = \\emptyset \\iff \\alpha = \\omega = 0_{A^{\\mathbb{N}}}$\n    \\item $\\operatorname{Supp} (-\\alpha) = \\operatorname{Supp} \\alpha$\n    \\item $\\operatorname{Supp} (\\alpha + \\beta) \\subseteq \\operatorname{Supp} \\alpha \\cup \\operatorname{Supp} \\beta$\n    \\item $\\operatorname{Supp} (\\alpha \\beta) \\subseteq \\operatorname{Supp} \\alpha + \\operatorname{Supp} \\beta$ ove si definisce la somma di insiemi $\\{ i+j \\mid i \\in \\operatorname{Supp} \\alpha, j \\in \\operatorname{Supp} \\beta \\}$.\n\\end{enumerate}",
@@ -4292,7 +4294,7 @@
       "title": "Costruzione dei Monomi",
       "label": "a1_defn_costruzione_monomi",
       "number": "10.3",
-      "page": 163,
+      "page": 165,
       "noAnki": false,
       "fondamentale": false,
       "body": "Siano $a \\in A$ e $n \\in \\mathbb{N}$. Si definisce \\textbf{monomio} l'elemento $aX^n \\in A^{\\mathbb{N}}$ dato da:\n$$(aX^n)_m = \\begin{cases} a & \\text{se } m = n \\\\ 0_A & \\text{se } m \\neq n \\end{cases}$$",
@@ -4307,7 +4309,7 @@
       "title": "Spazio dei Monomi",
       "label": "a1_prop_struttura_spazio_monomi",
       "number": "10.4",
-      "page": 164,
+      "page": 166,
       "noAnki": false,
       "fondamentale": false,
       "body": "Siano $a, b \\in A$ e $n, m \\in \\mathbb{N}$. In $A^{\\mathbb{N}}$ vale:\n\\begin{enumerate}\n    \\item $aX^n + bX^n = (a+b)X^n$\n    \\item $aX^n \\cdot bX^m = (ab)X^{n+m}$\n\\end{enumerate}",
@@ -4322,7 +4324,7 @@
       "title": "Anello dei Polinomi",
       "label": "a1_defn_anello_polinomi",
       "number": "10.4",
-      "page": 164,
+      "page": 166,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $A^{\\mathbb{N}}$ l'anello delle successioni. Un elemento $\\alpha \\in A^{\\mathbb{N}}$ si definisce \\textbf{polinomio a coefficienti in $A$} se e solo se il suo supporto è limitato:\n$$\\alpha \\text{ è polinomio} \\iff \\exists m \\in \\mathbb{N} \\text{ tale che } \\operatorname{Supp} \\alpha \\subseteq [0, m]$$\nOgni monomio $aX^n$ è un polinomio.",
@@ -4337,7 +4339,7 @@
       "title": null,
       "label": "a1_thm_anello_polinomi_sottoanello",
       "number": "10.5",
-      "page": 164,
+      "page": 166,
       "noAnki": false,
       "fondamentale": false,
       "body": "L'insieme dei polinomi in $A$, denotato con $A[X]$, costituisce un \\textbf{sottoanello unitario} di $A^{\\mathbb{N}}$.",
@@ -4352,7 +4354,7 @@
       "title": "Grado di un Polinomio",
       "label": "a1_defn_grado_polinomio",
       "number": "10.5",
-      "page": 165,
+      "page": 167,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $\\alpha \\in A[X]^*$ un polinomio non nullo. Il \\textbf{grado} di $\\alpha$ è il massimo elemento del suo supporto:\n$$\\operatorname{gr} \\alpha = \\max \\operatorname{Supp} \\alpha$$",
@@ -4367,7 +4369,7 @@
       "title": "Formula dei Gradi",
       "label": "a1_prop_formula_gradi",
       "number": "10.6",
-      "page": 165,
+      "page": 167,
       "noAnki": false,
       "fondamentale": false,
       "body": "Siano $f, g \\in A[X]^*$ polinomi non nulli. Valgono le relazioni:\n\\begin{enumerate}\n    \\item $\\operatorname{gr}(-f) = \\operatorname{gr} f$\n    \\item Se $f+g \\neq 0$, allora $\\operatorname{gr}(f+g) \\leq \\max \\{\\operatorname{gr} f, \\operatorname{gr} g\\}$\n    \\item Se $f \\cdot g \\neq 0$, allora $\\operatorname{gr}(f \\cdot g) \\leq \\operatorname{gr} f + \\operatorname{gr} g$\n\\end{enumerate}",
@@ -4382,7 +4384,7 @@
       "title": "Coefficiente Direttivo",
       "label": "a1_defn_coefficiente_direttivo",
       "number": "10.6",
-      "page": 165,
+      "page": 167,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $f \\in A[X]$ non nullo di grado $m = \\operatorname{gr} f$. Il coefficiente $f_m$ è detto \\textbf{coefficiente direttivo} di $f$. Se $f_m = 1_A$, il polinomio $f$ è \\textbf{monico}.",
@@ -4397,7 +4399,7 @@
       "title": null,
       "label": "a1_prop_polinomi_dominio_integrita",
       "number": "10.7",
-      "page": 165,
+      "page": 167,
       "noAnki": false,
       "fondamentale": false,
       "body": "Se $A$ è dominio d'integrità, l'anello $A[X]$ è dominio d'integrità. In tal caso, per ogni $f, g \\in A[X]^*$ si ha:\n$$\\operatorname{gr}(f \\cdot g) = \\operatorname{gr} f + \\operatorname{gr} g$$",
@@ -4407,18 +4409,50 @@
     },
     {
       "course": "algebra",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": "Invertibili di $A{[X",
+      "label": "a1_prop_invertibili_polinomi",
+      "number": "10.8",
+      "page": 168,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "}$]\n\nSia $A$ un dominio d'integrità. Allora\n$$U(A[X]) = \\{ aX^0 \\mid a \\in U(A) \\}$$",
+      "refs": [
+        "a1_prop_polinomi_dominio_integrita"
+      ],
+      "file": "Algebra/chapters/10_anelloPolinomi.tex",
+      "line": 235
+    },
+    {
+      "course": "algebra",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": "Scrittura di un polinomio",
+      "label": "a1_prop_scrittura_polinomio",
+      "number": "10.9",
+      "page": 168,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Sia $f \\in A[X]$ e sia $m \\in \\mathbb{N}$ con $\\operatorname{Supp} f \\subseteq [0, m]$. Esistono e sono unici $a_0, a_1, \\dots, a_m \\in A$ tali che\n$$f = a_m X^m + a_{m-1} X^{m-1} + \\dots + a_1 X + a_0$$",
+      "refs": [],
+      "file": "Algebra/chapters/10_anelloPolinomi.tex",
+      "line": 261
+    },
+    {
+      "course": "algebra",
       "type": "Teorema",
       "env": "thm",
       "title": "Divisione Euclidea tra Polinomi",
       "label": "a1_thm_divisione_euclidea_polinomi",
-      "number": "10.8",
-      "page": 166,
+      "number": "10.10",
+      "page": 169,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $F$ un campo. Per ogni $f, g \\in F[X]$ con $g \\neq 0_{F[X]}$, esistono unici $q, r \\in F[X]$ tali che:\n$$f = g \\cdot q + r \\quad \\text{con } r = 0_{F[X]} \\text{ oppure } \\operatorname{gr}(r) < \\operatorname{gr}(g)$$",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 237
+      "line": 291
     },
     {
       "course": "algebra",
@@ -4426,16 +4460,16 @@
       "env": "cor",
       "title": null,
       "label": "a1_cor_conseguenze_divisione_euclidea",
-      "number": "10.9",
-      "page": 166,
+      "number": "10.11",
+      "page": 169,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Sia $F$ un campo. L'anello $F[X]$ possiede le seguenti proprietà:\n\\begin{enumerate}\n    \\item $F[X]$ è Dominio Euclideo con valutazione $\\operatorname{gr}(f)$.\n    \\item $F[X]$ è Dominio ad Ideali Principali (PID).\n    \\item In $F[X]$, un elemento è primo $\\iff$ è irriducibile $\\iff F[X]/(p)$ è un campo.\n    \\item $F[X]$ è Dominio a Fattorizzazione Unica (UFD).\n\\end{enumerate}",
+      "body": "Sia $F$ un campo. L'anello $F[X]$ possiede le seguenti proprietà:\n\\begin{enumerate}\n    \\item $F[X]$ è Dominio Euclideo con valutazione $\\operatorname{gr}(f)$.\n    \\item $F[X]$ è Dominio ad Ideali Principali (PID).\n    \\item Per ogni $p \\in F[X]$, $p \\neq 0$: $p$ è primo $\\iff$ $p$ è irriducibile $\\iff F[X]/(p)$ è un campo $\\iff F[X]/(p)$ è un dominio.\n    \\item $F[X]$ è Dominio a Fattorizzazione Unica (UFD).\n\\end{enumerate}",
       "refs": [
         "a1_thm_divisione_euclidea_polinomi"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 259
+      "line": 313
     },
     {
       "course": "algebra",
@@ -4444,13 +4478,13 @@
       "title": "Omomorfismo di Valutazione",
       "label": "a1_defn_omomorfismo_valutazione",
       "number": "10.7",
-      "page": 167,
+      "page": 170,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $F$ un campo, $K \\subseteq F$ un sottocampo (eventualmente $K = F$) e $z \\in F$. Si definisce \\textbf{omomorfismo di valutazione} in $z$ la funzione $\\varphi_z: K[X] \\to F$ data da $\\varphi_z(f) = f(z) = \\sum a_i z^i$. L'applicazione $\\varphi_z$ preserva le operazioni di anello.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 296
+      "line": 353
     },
     {
       "course": "algebra",
@@ -4459,13 +4493,13 @@
       "title": "Radice di un Polinomio",
       "label": "a1_defn_radice_polinomio",
       "number": "10.8",
-      "page": 167,
+      "page": 170,
       "noAnki": false,
       "fondamentale": false,
       "body": "Un elemento $z \\in F$ è \\textbf{radice} di $f \\in F[X]$ se e solo se $f(z) = 0$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 301
+      "line": 358
     },
     {
       "course": "algebra",
@@ -4473,8 +4507,8 @@
       "env": "thm",
       "title": "Criterio di Ruffini",
       "label": "a1_thm_criterio_ruffini",
-      "number": "10.10",
-      "page": 167,
+      "number": "10.12",
+      "page": 171,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $f \\in F[X]$ e $z \\in F$. L'elemento $z$ è radice di $f$ se e solo se $(X-z) \\mid f$ in $F[X]$. Ovvero $f(z) = 0 \\iff (X-z) \\mid f$.",
@@ -4482,7 +4516,7 @@
         "a1_thm_divisione_euclidea_polinomi"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 306
+      "line": 363
     },
     {
       "course": "algebra",
@@ -4490,8 +4524,8 @@
       "env": "prop",
       "title": "Criterio di Irriducibilità per Grado 2 e 3",
       "label": "a1_prop_irriducibilita_grado_2_3",
-      "number": "10.11",
-      "page": 168,
+      "number": "10.13",
+      "page": 171,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $F$ campo e $f \\in F[X]$ con $\\operatorname{gr} f \\in \\{2, 3\\}$. Il polinomio $f$ è irriducibile in $F[X] \\iff f$ non ammette radici in $F$.",
@@ -4499,7 +4533,7 @@
         "a1_thm_criterio_ruffini"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 321
+      "line": 378
     },
     {
       "course": "algebra",
@@ -4507,14 +4541,14 @@
       "env": "prop",
       "title": "Formula Quadratica su un Campo Qualsiasi",
       "label": "a1_prop_formula_quadratica",
-      "number": "10.12",
-      "page": 168,
+      "number": "10.14",
+      "page": 172,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $F$ campo e $f = aX^2 + bX + c \\in F[X]$ con $2a \\neq 0$. Il polinomio $f$ ammette radici in $F$ se e solo se $\\Delta(f) = b^2 - 4ac \\in \\square(F) = \\{z^2 \\mid z \\in F\\}$.\nIn tal caso le radici sono $z_{1,2} = (2a)^{-1} (-b \\pm \\delta)$ con $\\delta^2 = \\Delta(f)$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 343
+      "line": 416
     },
     {
       "course": "algebra",
@@ -4522,8 +4556,8 @@
       "env": "cor",
       "title": "Radici di un Polinomio su un Campo",
       "label": "a1_cor_numero_radici",
-      "number": "10.13",
-      "page": 168,
+      "number": "10.15",
+      "page": 172,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $K$ un campo e $f \\in K[X]$ un polinomio non nullo di grado $n \\ge 1$. Il numero di radici distinte in $K$ è minore o uguale a $n$.",
@@ -4531,7 +4565,7 @@
         "a1_thm_criterio_ruffini"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 354
+      "line": 427
     },
     {
       "course": "algebra",
@@ -4540,13 +4574,13 @@
       "title": "Campi Algebricamente Chiusi",
       "label": "a1_defn_campi_algebricamente_chiusi",
       "number": "10.9",
-      "page": 168,
+      "page": 172,
       "noAnki": false,
       "fondamentale": false,
       "body": "Un campo $K$ è \\textbf{algebricamente chiuso} se e solo se ogni $f \\in K[X]$ con $\\operatorname{gr} f \\ge 1$ ammette radice in $K$:\n$$\\forall f \\in K[X] \\text{ con } \\operatorname{gr} f \\ge 1, \\exists z \\in K \\text{ tale che } f(z) = 0$$",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 371
+      "line": 444
     },
     {
       "course": "algebra",
@@ -4554,14 +4588,31 @@
       "env": "prop",
       "title": null,
       "label": "a1_prop_campi_algebricamente_chiusi",
-      "number": "10.14",
-      "page": 169,
+      "number": "10.16",
+      "page": 172,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Sia $K$ campo algebricamente chiuso. Si ha:\n\\begin{enumerate}\n    \\item Ogni polinomio irriducibile in $K[X]$ ha grado 1.\n    \\item Ogni polinomio di grado $n \\ge 1$ si scompone in $n$ fattori lineari.\n\\end{enumerate}",
+      "body": "Sia $K$ campo algebricamente chiuso. Si ha:\n\\begin{enumerate}\n    \\item $K$ è infinito.\n    \\item Ogni polinomio irriducibile in $K[X]$ ha grado 1.\n    \\item Se $\\operatorname{gr} f = n \\ge 1$, esistono $z_1, \\dots, z_n \\in K$ (non necessariamente distinti) e $c \\in K^*$ tali che $f = c(X - z_1)(X - z_2) \\cdots (X - z_n)$.\n\\end{enumerate}",
+      "refs": [
+        "a1_thm_criterio_ruffini"
+      ],
+      "file": "Algebra/chapters/10_anelloPolinomi.tex",
+      "line": 450
+    },
+    {
+      "course": "algebra",
+      "type": "Teorema",
+      "env": "thm",
+      "title": "Teorema Fondamentale dell'Algebra",
+      "label": "a1_thm_fondamentale_algebra",
+      "number": "10.17",
+      "page": 173,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Il campo $\\mathbb{C}$ è algebricamente chiuso.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 377
+      "line": 474
     },
     {
       "course": "algebra",
@@ -4569,14 +4620,14 @@
       "env": "lem",
       "title": "Lemma delle Radici Coniugate",
       "label": "a1_lem_radici_coniugate",
-      "number": "10.15",
-      "page": 169,
+      "number": "10.18",
+      "page": 173,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $f \\in \\mathbb{R}[X]$. Se $z \\in \\mathbb{C}$ è radice di $f$, lo è anche il suo coniugato $\\overline{z}$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 397
+      "line": 479
     },
     {
       "course": "algebra",
@@ -4584,16 +4635,17 @@
       "env": "cor",
       "title": "Caratterizzazione dei polinomi irriducibili in $\\mathbb{R}{[X",
       "label": "a1_cor_irriducibili_R_X",
-      "number": "10.16",
-      "page": 169,
+      "number": "10.19",
+      "page": 173,
       "noAnki": false,
       "fondamentale": false,
       "body": "}$]\n\n$f \\in \\mathbb{R}{[X]}$ è irriducibile $\\iff \\operatorname{gr}(f) = 1$ oppure $\\operatorname{gr}(f) = 2$ con $\\Delta(f) < 0$.",
       "refs": [
+        "a1_thm_fondamentale_algebra",
         "a1_lem_radici_coniugate"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 407
+      "line": 489
     },
     {
       "course": "algebra",
@@ -4602,13 +4654,13 @@
       "title": "Sottocampi",
       "label": "a1_defn_sottocampi",
       "number": "10.10",
-      "page": 170,
+      "page": 174,
       "noAnki": false,
       "fondamentale": false,
       "body": "Dati $F$ campo e $K \\subseteq F$, $K$ è un \\textbf{sottocampo} di $F$ se è sottoanello e la struttura indotta è un campo. $F$ si definisce \\textbf{estensione} di $K$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 442
+      "line": 540
     },
     {
       "course": "algebra",
@@ -4616,14 +4668,14 @@
       "env": "prop",
       "title": "Criterio per i Sottocampi",
       "label": "a1_prop_criterio_sottocampi",
-      "number": "10.17",
-      "page": 170,
+      "number": "10.20",
+      "page": 174,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $K \\subseteq F$. $K$ è sottocampo di $F \\iff$ è sottoanello, $1_F \\in K$ e $\\forall x \\in K^*, x^{-1} \\in K$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 447
+      "line": 545
     },
     {
       "course": "algebra",
@@ -4631,14 +4683,14 @@
       "env": "prop",
       "title": null,
       "label": "a1_prop_intersezione_sottocampi",
-      "number": "10.18",
-      "page": 170,
+      "number": "10.21",
+      "page": 175,
       "noAnki": false,
       "fondamentale": false,
       "body": "L'intersezione $\\bigcap_{i \\in I} K_i$ di una famiglia di sottocampi di $F$ è un sottocampo di $F$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 458
+      "line": 556
     },
     {
       "course": "algebra",
@@ -4647,13 +4699,13 @@
       "title": "Sottocampo generato da un sottoinsieme",
       "label": "a1_defn_campo_quozienti",
       "number": "10.11",
-      "page": 170,
+      "page": 175,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $S \\subseteq F$. Il \\textbf{sottocampo generato da $S$} è l'intersezione dei sottocampi contenenti $S$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 469
+      "line": 567
     },
     {
       "course": "algebra",
@@ -4661,16 +4713,33 @@
       "env": "prop",
       "title": "Campo dei Quozienti di un Sottoanello",
       "label": "a1_prop_campo_quozienti_sottoanello",
-      "number": "10.19",
-      "page": 170,
+      "number": "10.22",
+      "page": 175,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $A$ sottoanello unitario del campo $F$. Il sottocampo generato da $A$ è il \\textbf{campo dei quozienti} $Q(A) = \\{ab^{-1} \\mid a, b \\in A \\text{ e } b \\neq 0_A\\}$.",
       "refs": [
+        "a1_sec_estensioni_semplici"
+      ],
+      "file": "Algebra/chapters/10_anelloPolinomi.tex",
+      "line": 572
+    },
+    {
+      "course": "algebra",
+      "type": "Definizione",
+      "env": "defn",
+      "title": "Sottocampo primo",
+      "label": "a1_defn_sottocampo_primo",
+      "number": "10.12",
+      "page": 175,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Il \\textbf{sottocampo fondamentale} o \\textbf{sottocampo primo} di un campo $F$ è\n$$P = Q(\\varphi(\\mathbb{Z})) = \\bigcap_{L \\text{ sottocampo di } F} L$$\ncioè il più piccolo sottocampo di $F$.",
+      "refs": [
         "a1_defn_caratteristica"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 474
+      "line": 595
     },
     {
       "course": "algebra",
@@ -4678,14 +4747,14 @@
       "env": "prop",
       "title": "Struttura dei Campi Finiti",
       "label": "a1_prop_cardinalita_campi_finiti",
-      "number": "10.20",
-      "page": 171,
+      "number": "10.23",
+      "page": 176,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $F$ campo finito. Esistono $p$ primo e $n \\ge 1$ tali che $|F| = p^n$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 499
+      "line": 612
     },
     {
       "course": "algebra",
@@ -4693,14 +4762,14 @@
       "env": "defn",
       "title": "Estensioni Semplici",
       "label": "a1_defn_estensioni_semplici",
-      "number": "10.12",
-      "page": 171,
+      "number": "10.13",
+      "page": 176,
       "noAnki": false,
       "fondamentale": false,
       "body": "Dati $K \\subseteq F$ e $z \\in F$, l'\\textbf{estensione semplice} $K(z)$ è l'intersezione dei sottocampi contenenti $K$ e $z$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 519
+      "line": 638
     },
     {
       "course": "algebra",
@@ -4708,14 +4777,14 @@
       "env": "defn",
       "title": "Estensione generata da più elementi",
       "label": "a1_defn_estensione_generata",
-      "number": "10.13",
-      "page": 171,
+      "number": "10.14",
+      "page": 176,
       "noAnki": false,
       "fondamentale": false,
       "body": "Dati $K \\subseteq F$ e $z_1, \\dots, z_n \\in F$, si indica con $K(z_1, \\dots, z_n)$ l'intersezione dei sottocampi di $F$ contenenti $K$ e $z_1, \\dots, z_n$: è il più piccolo sottocampo di $F$ con questa proprietà. Si ha $K(z_1, \\dots, z_n) = K(z_1, \\dots, z_{n-1})(z_n)$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 524
+      "line": 643
     },
     {
       "course": "algebra",
@@ -4723,14 +4792,18 @@
       "env": "defn",
       "title": "Elementi algebrici e trascendenti, polinomio minimo",
       "label": "a1_defn_algebrico_polinomio_minimo",
-      "number": "10.14",
-      "page": 171,
+      "number": "10.15",
+      "page": 177,
       "noAnki": false,
       "fondamentale": false,
       "body": "Siano $K \\subseteq F$ campi e $z \\in F$. L'elemento $z$ si dice \\textbf{algebrico} su $K$ se esiste $f \\in K[X]$ non nullo con $f(z) = 0$, cioè se $\\ker \\varphi_z \\neq \\{0\\}$; altrimenti si dice \\textbf{trascendente} su $K$. Se $z$ è algebrico, essendo $K[X]$ un PID si ha $\\ker \\varphi_z = (p_z)$ per un unico polinomio monico $p_z$, detto \\textbf{polinomio minimo} di $z$ su $K$.",
-      "refs": [],
+      "refs": [
+        "a1_prop_campo_quozienti_sottoanello",
+        "a1_cor_conseguenze_divisione_euclidea",
+        "a1_thm_caratterizzazione_estensioni_semplici"
+      ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 528
+      "line": 647
     },
     {
       "course": "algebra",
@@ -4738,14 +4811,16 @@
       "env": "thm",
       "title": "Caratterizzazione delle Estensioni Semplici",
       "label": "a1_thm_caratterizzazione_estensioni_semplici",
-      "number": "10.21",
-      "page": 172,
+      "number": "10.24",
+      "page": 178,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $z \\in F$ algebrico su $K$ con polinomio minimo $p_z$ di grado $n$. L'insieme $\\{ 1, z, \\dots, z^{n-1} \\}$ è una base vettoriale di $K(z)$ su $K$.",
-      "refs": [],
+      "refs": [
+        "a1_thm_divisione_euclidea_polinomi"
+      ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 556
+      "line": 694
     },
     {
       "course": "algebra",
@@ -4753,14 +4828,14 @@
       "env": "prop",
       "title": "Caratterizzazione pratica del Polinomio Minimo",
       "label": "a1_prop_caratterizzazione_polinomio_minimo",
-      "number": "10.22",
-      "page": 172,
+      "number": "10.25",
+      "page": 178,
       "noAnki": false,
       "fondamentale": false,
       "body": "Per $z$ algebrico su $K$ e $p \\in K[X]$, sono equivalenti:\n\\begin{enumerate}\n    \\item $p$ è monico e $\\ker \\varphi_z = (p)$.\n    \\item $p$ è monico, $p(z)=0$ e $p$ ha grado minimo tra i polinomi non nulli che si annullano in $z$.\n    \\item $p$ è monico, $p(z)=0$ e $p$ è irriducibile in $K[X]$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 569
+      "line": 708
     },
     {
       "course": "algebra",
@@ -4768,14 +4843,14 @@
       "env": "defn",
       "title": "Grado di un'estensione",
       "label": "a1_defn_teorema_gradi",
-      "number": "10.15",
-      "page": 173,
+      "number": "10.16",
+      "page": 179,
       "noAnki": false,
       "fondamentale": false,
       "body": "Il \\textbf{grado dell'estensione} $[F:K]$ è la dimensione vettoriale $\\dim_K F$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 594
+      "line": 743
     },
     {
       "course": "algebra",
@@ -4783,14 +4858,29 @@
       "env": "thm",
       "title": "Moltiplicatività dei Gradi (Teorema della Torre)",
       "label": "a1_thm_moltiplicativita_gradi",
-      "number": "10.23",
-      "page": 173,
+      "number": "10.26",
+      "page": 179,
       "noAnki": false,
       "fondamentale": false,
       "body": "Siano $K \\subseteq L \\subseteq F$. Se i gradi intermedi sono finiti, allora $[F : K] = [F : L] \\cdot [L : K]$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 599
+      "line": 748
+    },
+    {
+      "course": "algebra",
+      "type": "Corollario",
+      "env": "cor",
+      "title": "Polinomio minimo di $\\sqrt{2} + i$",
+      "label": "a1_cor_polinomio_minimo_radice2_piu_i",
+      "number": "10.27",
+      "page": 180,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Da $\\mathbb{Q}(\\sqrt{2}+i) = \\mathbb{Q}(\\sqrt{2}, i)$ segue $[\\mathbb{Q}(\\sqrt{2}+i) : \\mathbb{Q}] = 4$, quindi $\\operatorname{gr} p_{\\sqrt{2}+i} = 4$ e, poiché $p_{\\sqrt{2}+i}$ divide $X^4 - 2X^2 + 9$ ed entrambi sono monici, $p_{\\sqrt{2}+i} = X^4 - 2X^2 + 9$.",
+      "refs": [],
+      "file": "Algebra/chapters/10_anelloPolinomi.tex",
+      "line": 772
     },
     {
       "course": "algebra",
@@ -4798,14 +4888,16 @@
       "env": "thm",
       "title": "Teorema di Kronecker",
       "label": "a1_thm_kronecker",
-      "number": "10.24",
-      "page": 173,
+      "number": "10.28",
+      "page": 180,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $f \\in K[X]$ non nullo di grado $n \\ge 1$. Esiste un'estensione $F$ di $K$ e $z \\in F$ tali che:\n\\begin{enumerate}\n    \\item $f(z) = 0$.\n    \\item $F = K(z)$.\n    \\item $[K(z) : K] \\le n$.\n\\end{enumerate}",
-      "refs": [],
+      "refs": [
+        "a1_prop_caratterizzazione_polinomio_minimo"
+      ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 621
+      "line": 781
     },
     {
       "course": "algebra",
@@ -4813,14 +4905,18 @@
       "env": "thm",
       "title": "Campo di Spezzamento",
       "label": "a1_thm_campo_spezzamento",
-      "number": "10.25",
-      "page": 174,
+      "number": "10.29",
+      "page": 182,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Sia $f \\in K[X]$ con grado $n \\ge 1$. Esiste un'estensione $F = K(z_1, \\dots, z_n)$ ove $f = c(X-z_1)\\cdots(X-z_n)$, con $[F : K] \\le n!$.",
-      "refs": [],
+      "body": "Siano $K$ un campo e $f \\in K[X]$ con grado $n \\ge 1$. Esistono un'estensione $F$ di $K$, elementi $z_1, \\dots, z_n \\in F$ e $c \\in K^*$ tali che\n$$f = c(X-z_1)(X - z_2)\\cdots(X-z_n) \\text{ in } F[X], \\qquad F = K(z_1, \\dots, z_n)$$\nInoltre $[F : K] \\le n!$.",
+      "refs": [
+        "a1_thm_kronecker",
+        "a1_thm_criterio_ruffini",
+        "a1_thm_moltiplicativita_gradi"
+      ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 654
+      "line": 838
     },
     {
       "course": "algebra",
@@ -4828,16 +4924,17 @@
       "env": "defn",
       "title": "Campo di Spezzamento",
       "label": "a1_defn_campo_spezzamento",
-      "number": "10.16",
-      "page": 174,
+      "number": "10.17",
+      "page": 182,
       "noAnki": false,
       "fondamentale": false,
-      "body": "L'estensione $F$ del Teorema \\ref{a1_thm_campo_spezzamento} si definisce \\textbf{campo di spezzamento} di $f$ su $K$.",
+      "body": "Un'estensione $F$ di $K$ come nel Teorema \\ref{a1_thm_campo_spezzamento}, cioè tale che $f = c(X - z_1) \\cdots (X - z_n)$ con $z_i \\in F$, $c \\in K^*$ e $F = K(z_1, \\dots, z_n)$, si dice \\textbf{campo di spezzamento} (o di \\textbf{riducibilità completa}) di $f$ su $K$.",
       "refs": [
-        "a1_thm_campo_spezzamento"
+        "a1_thm_campo_spezzamento",
+        "a1_thm_moltiplicativita_gradi"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 665
+      "line": 854
     },
     {
       "course": "algebra",
@@ -4845,14 +4942,14 @@
       "env": "defn",
       "title": "Chiusura Algebrica di un Sottocampo",
       "label": "a1_defn_chiusura_algebrica",
-      "number": "10.17",
-      "page": 174,
+      "number": "10.18",
+      "page": 184,
       "noAnki": false,
       "fondamentale": false,
       "body": "Data l'estensione $F$ di $K$, la \\textbf{chiusura algebrica} di $K$ in $F$ è $\\overline{K} = \\{ z \\in F \\mid z \\text{ algebrico su } K \\}$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 680
+      "line": 924
     },
     {
       "course": "algebra",
@@ -4860,14 +4957,16 @@
       "env": "prop",
       "title": "Proprietà della chiusura algebrica",
       "label": "a1_prop_proprieta_chiusura_algebrica",
-      "number": "10.26",
-      "page": 174,
+      "number": "10.30",
+      "page": 184,
       "noAnki": false,
       "fondamentale": false,
       "body": "Siano $K \\subseteq L \\subseteq F$.\n\\begin{enumerate}\n    \\item $K \\subseteq \\overline{K}$.\n    \\item Se $[L:K] < \\infty$, allora $L \\subseteq \\overline{K}$.\n    \\item $\\overline{K}$ è sottocampo di $F$.\n    \\item $\\overline{\\overline{K}} = \\overline{K}$.\n\\end{enumerate}",
-      "refs": [],
+      "refs": [
+        "a1_thm_moltiplicativita_gradi"
+      ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 685
+      "line": 929
     },
     {
       "course": "algebra",
@@ -4875,14 +4974,115 @@
       "env": "cor",
       "title": null,
       "label": "a1_cor_chiusura_algebrica_Q",
-      "number": "10.27",
-      "page": 175,
+      "number": "10.31",
+      "page": 185,
       "noAnki": false,
       "fondamentale": false,
       "body": "L'insieme dei numeri algebrici $\\overline{\\mathbb{Q}}$ in $\\mathbb{C}$ è \\textbf{algebricamente chiuso}.",
+      "refs": [
+        "a1_thm_fondamentale_algebra",
+        "a1_prop_proprieta_chiusura_algebrica"
+      ],
+      "file": "Algebra/chapters/10_anelloPolinomi.tex",
+      "line": 952
+    },
+    {
+      "course": "algebra",
+      "type": "Definizione",
+      "env": "defn",
+      "title": "Polinomio primitivo",
+      "label": "a1_defn_polinomio_primitivo",
+      "number": "10.19",
+      "page": 187,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Sia $f = \\sum_{i=0}^{n} a_i X^i \\in \\mathbb{Z}[X]$ con $\\operatorname{gr} f = n \\ge 1$. Il polinomio $f$ si dice \\textbf{primitivo} se $\\operatorname{MCD}(a_n, a_{n-1}, \\dots, a_1, a_0) = 1$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 703
+      "line": 1011
+    },
+    {
+      "course": "algebra",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": "Criterio di irriducibilità per riduzione modulo $p$",
+      "label": "a1_prop_criterio_riduzione_modulo_p",
+      "number": "10.32",
+      "page": 187,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Sia $f = \\sum_{i=0}^{n} a_i X^i \\in \\mathbb{Z}[X]$ primitivo di grado $n$ e sia $p > 1$ un primo con $p \\nmid a_n$. Se $\\overline{f}$ è irriducibile in $\\mathbb{Z}_p[X]$, allora $f$ è irriducibile in $\\mathbb{Z}[X]$.",
+      "refs": [],
+      "file": "Algebra/chapters/10_anelloPolinomi.tex",
+      "line": 1016
+    },
+    {
+      "course": "algebra",
+      "type": "Teorema",
+      "env": "thm",
+      "title": "Criterio di Eisenstein",
+      "label": "a1_thm_eisenstein",
+      "number": "10.33",
+      "page": 187,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Sia $f = \\sum_{i=0}^{n} a_i X^i \\in \\mathbb{Z}[X]$ primitivo di grado $n$, e sia $p > 1$ un primo tale che:\n\\begin{enumerate}\n    \\item $p \\mid a_i$ per ogni $i = 0, \\dots, n-1$;\n    \\item $p \\nmid a_n$;\n    \\item $p^2 \\nmid a_0$.\n\\end{enumerate}\nAllora $f$ è irriducibile in $\\mathbb{Z}[X]$.",
+      "refs": [
+        "a1_prop_criterio_riduzione_modulo_p"
+      ],
+      "file": "Algebra/chapters/10_anelloPolinomi.tex",
+      "line": 1041
+    },
+    {
+      "course": "algebra",
+      "type": "Lemma",
+      "env": "lem",
+      "title": "Lemma di Gauss",
+      "label": "a1_lem_gauss",
+      "number": "10.34",
+      "page": 188,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Il prodotto di due polinomi primitivi di $\\mathbb{Z}[X]$ è primitivo.",
+      "refs": [],
+      "file": "Algebra/chapters/10_anelloPolinomi.tex",
+      "line": 1077
+    },
+    {
+      "course": "algebra",
+      "type": "Lemma",
+      "env": "lem",
+      "title": null,
+      "label": "a1_lem_proprieta_primitivi",
+      "number": "10.35",
+      "page": 188,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Siano $f, g \\in \\mathbb{Z}[X]$ primitivi.\n\\begin{enumerate}\n    \\item Se $a, b \\in \\mathbb{Z}^*$ e $af = bg$, allora $a = \\pm b$ e $f = \\pm g$.\n    \\item Se $f$ divide in $\\mathbb{Q}[X]$ un polinomio non nullo $h \\in \\mathbb{Z}[X]$, allora $f$ divide $h$ in $\\mathbb{Z}[X]$.\n\\end{enumerate}",
+      "refs": [
+        "a1_lem_gauss"
+      ],
+      "file": "Algebra/chapters/10_anelloPolinomi.tex",
+      "line": 1086
+    },
+    {
+      "course": "algebra",
+      "type": "Teorema",
+      "env": "thm",
+      "title": "Irriducibili di $\\mathbb{Z}{[X",
+      "label": "a1_thm_irriducibili_Z_Q",
+      "number": "10.36",
+      "page": 189,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "}$ e di $\\mathbb{Q}{[X]}$]\n\nSia $f \\in \\mathbb{Z}[X]$ primitivo con $\\operatorname{gr} f \\ge 1$. Allora $f$ è irriducibile in $\\mathbb{Z}[X]$ se e solo se $f$ è irriducibile in $\\mathbb{Q}[X]$.",
+      "refs": [
+        "a1_lem_gauss",
+        "a1_lem_proprieta_primitivi",
+        "a1_thm_eisenstein"
+      ],
+      "file": "Algebra/chapters/10_anelloPolinomi.tex",
+      "line": 1102
     },
     {
       "course": "analisi",
