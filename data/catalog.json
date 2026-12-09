@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T10:38:58+00:00",
-  "sourceCommit": "ac23fbe4d40d485848ff96c731c91a4d55e2c61a",
+  "generatedAt": "2026-12-09T21:49:37+00:00",
+  "sourceCommit": "e0dfd77dde402c0f138595cbb1934125ad8f0c4e",
   "courses": [
     {
       "slug": "algebra",
@@ -2768,8 +2768,8 @@
       "number": "6.3",
       "page": 100,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $(G, \\cdot)$ un gruppo finito e $H \\le G$. Si ha:\n\\[ |G| = |H| \\cdot |G:H|. \\]",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $(G, \\cdot)$ un gruppo finito e $H \\le G$. Si ha:\n\\[ |G| = |H| \\cdot |G:H|. \\]",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
       "line": 62
@@ -2787,7 +2787,7 @@
       "body": "Sia $(S, \\cdot)$ un monoide e $x \\in S$ un elemento invertibile. La \\textbf{potenza ad esponente intero} $x^s$ per $s \\in \\mathbb{Z}$ è definita da:\n\\begin{itemize}\n    \\item Se $s \\ge 0$:\n    \\[ \\begin{cases} x^0 = 1_S \\\\ x^{n+1} = x^n \\cdot x \\end{cases} \\]\n    \\item Se $s < 0$: posto $s = -n$ con $n > 0$, si definisce:\n    \\[ x^{-n} = (x^{-1})^n \\]\n\\end{itemize}",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 83
+      "line": 84
     },
     {
       "course": "algebra",
@@ -2802,7 +2802,7 @@
       "body": "Sia $x \\in S$ un elemento invertibile. Per ogni $n \\in \\mathbb{N}$ si ha:\n\\[ (x^{-1})^n = (x^n)^{-1} \\]",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 93
+      "line": 94
     },
     {
       "course": "algebra",
@@ -2817,7 +2817,7 @@
       "body": "Sia $(G, \\cdot)$ un gruppo e $x \\in G$. Il \\textbf{sottogruppo ciclico generato da $x$} è l'insieme:\n\\[ \\langle x \\rangle = \\{x^s \\mid s \\in \\mathbb{Z}\\} \\]\nIl gruppo $G$ è \\textbf{ciclico} se esiste $x \\in G$ tale che $G = \\langle x \\rangle$.",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 126
+      "line": 127
     },
     {
       "course": "algebra",
@@ -2832,7 +2832,7 @@
       "body": "Sia $(G, \\cdot)$ un gruppo e $x \\in G$. Valgono le seguenti asserzioni:\n\\begin{enumerate}\n    \\item $\\langle x \\rangle \\le G$;\n    \\item Per ogni sottogruppo $H \\le G$, $\\langle x \\rangle \\le H \\iff x \\in H$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 132
+      "line": 133
     },
     {
       "course": "algebra",
@@ -2847,7 +2847,7 @@
       "body": "Sia $(G, \\cdot)$ un gruppo e $x \\in G$.\n\\begin{itemize}\n    \\item L'elemento $x$ è \\textbf{periodico} se esiste $t \\in \\mathbb{Z}^*$ tale che $x^t = 1_G$. In tal caso esiste anche un esponente positivo ($x^t = 1_G \\Rightarrow x^{-t} = 1_G$); posto $E(x) = \\{s \\in \\mathbb{N}^* \\mid x^s = 1_G\\}$, il \\textbf{Periodo di $x$}, denotato con $o(x)$, è definito come $\\min E(x)$.\n    \\item L'elemento $x$ è \\textbf{aperiodico} se $x^s \\neq 1_G$ per ogni $s \\in \\mathbb{Z}^*$.\n\\end{itemize}",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 172
+      "line": 173
     },
     {
       "course": "algebra",
@@ -2862,7 +2862,7 @@
       "body": "Sia $(G, \\cdot)$ un gruppo e $x \\in G$.\n\\begin{enumerate}\n    \\item Se $x$ è aperiodico, si ha $x^s = x^t \\iff s = t$. Il sottogruppo $\\langle x \\rangle$ ha cardinalità infinita.\n    \\item Se $x$ è periodico di periodo $m$, si ha $x^s = x^t \\iff s \\equiv_m t$. L'ordine di $\\langle x \\rangle$ è $m$ e risulta $\\langle x \\rangle = \\{1_G, x, x^2, \\dots, x^{m-1}\\}$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 180
+      "line": 181
     },
     {
       "course": "algebra",
@@ -2877,7 +2877,7 @@
       "body": "In un gruppo $(G, \\cdot)$, $x$ è aperiodico $\\iff |\\langle x \\rangle|$ è infinito. Viceversa, $x$ è periodico $\\iff |\\langle x \\rangle|$ è finito. In tal caso $|\\langle x \\rangle| = o(x)$.",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 200
+      "line": 201
     },
     {
       "course": "algebra",
@@ -2892,7 +2892,7 @@
       "body": "Sia $(G, \\cdot)$ un gruppo finito e $x \\in G$. Il periodo di $x$, $o(x)$, divide l'ordine del gruppo:\n\\[ o(x) \\mid |G|. \\]",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 204
+      "line": 205
     },
     {
       "course": "algebra",
@@ -2909,7 +2909,7 @@
         "a1_cor_periodo_divide_ordine"
       ],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 214
+      "line": 215
     },
     {
       "course": "algebra",
@@ -2924,7 +2924,7 @@
       "body": "La \\textbf{funzione indicatrice di Eulero} $\\varphi: \\mathbb{N}^* \\to \\mathbb{N}^*$ associa a ogni intero $n > 1$ la cardinalità del gruppo degli elementi invertibili di $\\mathbb{Z}_n$:\n\\[ \\varphi(n) = |U(\\mathbb{Z}_n)| = |\\{ a \\in \\mathbb{Z} \\mid 1 \\le a \\le n, \\ \\operatorname{MCD}(a,n) = 1 \\}| . \\]\nPer convenzione $\\varphi(1) = 1$.",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 228
+      "line": 229
     },
     {
       "course": "algebra",
@@ -2942,7 +2942,7 @@
         "a1_xca_06_eulero"
       ],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 234
+      "line": 235
     },
     {
       "course": "algebra",
@@ -2957,7 +2957,7 @@
       "body": "Sia $G$ un gruppo e $g \\in G$ un elemento di periodo $n$. Per ogni $k \\in \\mathbb{Z}$, il periodo della potenza $g^k$ è espresso da:\n\\[ o(g^k) = \\frac{n}{\\operatorname{MCD}(k, n)} \\]",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 432
+      "line": 433
     },
     {
       "course": "algebra",
@@ -2972,7 +2972,7 @@
       "body": "Sia $G$ un gruppo ciclico finito di ordine $n$. Per ogni divisore positivo $q$ di $n$, esiste almeno un sottogruppo $H \\le G$ tale che $|H| = q$.",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 463
+      "line": 464
     },
     {
       "course": "algebra",
@@ -2989,7 +2989,7 @@
         "a1_cor_periodo_divide_ordine"
       ],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 498
+      "line": 499
     },
     {
       "course": "algebra",
@@ -3004,7 +3004,7 @@
       "body": "Sia $X$ un insieme non vuoto. L'insieme delle applicazioni biettive da $X$ in sé, con la composizione $\\circ$, è il gruppo $(S(X), \\circ)$.\nSe $X = \\{1, 2, \\dots, n\\}$, il gruppo è il \\textbf{Gruppo Simmetrico su $n$ oggetti}, denotato con $S_n$. Gli elementi $\\alpha \\in S_n$ sono detti \\textbf{permutazioni}.\nL'ordine del gruppo è $|S_n| = n!$.",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 538
+      "line": 539
     },
     {
       "course": "algebra",
@@ -3019,7 +3019,7 @@
       "body": "Sia $\\alpha \\in S_n$. Si definiscono:\n\\begin{itemize}\n    \\item Il \\textbf{Supporto} di $\\alpha$: $\\operatorname{Supp}(\\alpha) = \\{ x \\in X \\mid \\alpha(x) \\neq x \\}$.\n    \\item L'\\textbf{Insieme dei punti fissi} di $\\alpha$: $F(\\alpha) = \\{ x \\in X \\mid \\alpha(x) = x \\}$.\n\\end{itemize}\nTali insiemi costituiscono una partizione di $X$.",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 544
+      "line": 545
     },
     {
       "course": "algebra",
@@ -3034,7 +3034,7 @@
       "body": "Due permutazioni $\\alpha, \\beta \\in S(X)$ sono \\textbf{disgiunte} se $\\operatorname{Supp}(\\alpha) \\cap \\operatorname{Supp}(\\beta) = \\emptyset$.",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 560
+      "line": 561
     },
     {
       "course": "algebra",
@@ -3049,7 +3049,7 @@
       "body": "Siano $\\alpha, \\beta \\in S(X)$ due permutazioni disgiunte. Si ha:\n\\begin{enumerate}\n    \\item \\textbf{Commutatività}: $\\alpha \\circ \\beta = \\beta \\circ \\alpha$.\n    \\item \\textbf{Indipendenza}: $\\alpha \\circ \\beta = id_X \\iff \\alpha = id_X \\land \\beta = id_X$.\n    \\item \\textbf{Periodo}: Se periodiche, $o(\\alpha \\circ \\beta) = \\operatorname{mcm}(o(\\alpha), o(\\beta))$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 571
+      "line": 572
     },
     {
       "course": "algebra",
@@ -3064,7 +3064,7 @@
       "body": "Sia $(G, \\cdot)$ un gruppo e sia $X$ un insieme non vuoto. Un'azione di $G$ su $X$ è un'applicazione\n\\[ G \\times X \\to X, \\quad (g, x) \\mapsto g \\cdot x \\]\ntale che siano soddisfatti i seguenti assiomi per ogni $x \\in X$ e per ogni $g_1, g_2 \\in G$:\n\\begin{enumerate}\n    \\item \\textit{Proprietà neutra}: $1_G \\cdot x = x$;\n    \\item \\textit{Proprietà associativa}: $(g_1 g_2) \\cdot x = g_1 \\cdot (g_2 \\cdot x)$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 597
+      "line": 598
     },
     {
       "course": "algebra",
@@ -3079,7 +3079,7 @@
       "body": "Sia $G$ un gruppo che agisce su un insieme $X$. Per ogni $x \\in X$, l'\\textbf{orbita} di $x$, denotata con $O(x)$, è il sottoinsieme di $X$ costituito da tutti gli elementi ottenuti applicando gli elementi di $G$ a $x$:\n\\[ O(x) = \\{ g \\cdot x \\mid g \\in G \\} \\subseteq X. \\]",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 607
+      "line": 608
     },
     {
       "course": "algebra",
@@ -3094,7 +3094,7 @@
       "body": "La relazione $R$ definita dall'azione di $H = \\langle \\alpha \\rangle$ è una relazione di equivalenza su $X$.",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 619
+      "line": 620
     },
     {
       "course": "algebra",
@@ -3109,7 +3109,7 @@
       "body": "Sia $O_i = \\{a_1, \\alpha(a_1), \\dots, \\alpha^{l-1}(a_1)\\}$ un'orbita di lunghezza $l > 1$, con $l = \\min \\{ t > 0 \\mid \\alpha^t(a_1) = a_1 \\}$. La permutazione che invia ogni elemento di $O_i$ nel successivo ($a_1 \\mapsto \\dots \\mapsto a_l \\mapsto a_1$) e fissa ogni elemento di $X \\setminus O_i$ è detta \\textbf{ciclo} di lunghezza $l$ (o $l$-ciclo) ed è denotata con $(a_1 \\ \\dots \\ a_l)$. Il periodo di un ciclo corrisponde alla sua lunghezza.",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 634
+      "line": 635
     },
     {
       "course": "algebra",
@@ -3124,7 +3124,7 @@
       "body": "Ogni permutazione $\\alpha \\in S(X)$ su insieme finito si decompone come composizione di cicli disgiunti, univocamente determinati a meno dell'ordine.",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 638
+      "line": 639
     },
     {
       "course": "algebra",
@@ -3135,11 +3135,11 @@
       "number": "6.14",
       "page": 114,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $(G, \\cdot)$ un gruppo e $H \\le G$. Il sottogruppo $H$ è un \\textbf{sottogruppo normale} in $G$, denotato con $H \\trianglelefteq G$, se per ogni $g \\in G$ sussiste l'identità tra classi laterali sinistre e destre:\n\\[ gH = Hg \\quad \\forall g \\in G \\]",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $(G, \\cdot)$ un gruppo e $H \\le G$. Il sottogruppo $H$ è un \\textbf{sottogruppo normale} in $G$, denotato con $H \\trianglelefteq G$, se per ogni $g \\in G$ sussiste l'identità tra classi laterali sinistre e destre:\n\\[ gH = Hg \\quad \\forall g \\in G \\]",
       "refs": [],
       "file": "Algebra/chapters/06_classiLaterali.tex",
-      "line": 720
+      "line": 721
     },
     {
       "course": "algebra",
@@ -3150,8 +3150,8 @@
       "number": "7.1",
       "page": 119,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Siano $(G, \\cdot)$ e $(G', *)$ due gruppi. Una funzione $f: G \\to G'$ è un \\textbf{omomorfismo di gruppi} se preserva l'operazione:\n\\[ f(x \\cdot y) = f(x) * f(y) \\quad \\forall x, y \\in G. \\]",
+      "fondamentale": true,
+      "body": "%fondamentale\nSiano $(G, \\cdot)$ e $(G', *)$ due gruppi. Una funzione $f: G \\to G'$ è un \\textbf{omomorfismo di gruppi} se preserva l'operazione:\n\\[ f(x \\cdot y) = f(x) * f(y) \\quad \\forall x, y \\in G. \\]",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
       "line": 7
@@ -3169,7 +3169,7 @@
       "body": "Un omomorfismo $f: G \\to G'$ si definisce:\n\\begin{itemize}\n    \\item \\textbf{Monomorfismo}: se $f$ è iniettiva.\n    \\item \\textbf{Epimorfismo}: se $f$ è suriettiva.\n    \\item \\textbf{Isomorfismo}: se $f$ è biettiva.\n    \\item \\textbf{Endomorfismo}: se $G = G'$.\n    \\item \\textbf{Automorfismo}: se $G = G'$ ed $f$ è biettiva.\n\\end{itemize}",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 12
+      "line": 13
     },
     {
       "course": "algebra",
@@ -3184,7 +3184,7 @@
       "body": "Siano $(G_1, \\cdot), (G_2, *), (G_3, \\square)$ gruppi. Se $f: G_1 \\to G_2$ e $g: G_2 \\to G_3$ sono omomorfismi, la composizione $g \\circ f: G_1 \\to G_3$ è un omomorfismo.",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 23
+      "line": 24
     },
     {
       "course": "algebra",
@@ -3199,7 +3199,7 @@
       "body": "Se $f: G \\to G'$ è un isomorfismo, la funzione inversa $f^{-1}: G' \\to G$ è un isomorfismo.",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 32
+      "line": 33
     },
     {
       "course": "algebra",
@@ -3214,7 +3214,7 @@
       "body": "Sia $f: G \\to G'$ un omomorfismo. Si ha:\n\\begin{enumerate}\n    \\item $f(1_G) = 1_{G'}$;\n    \\item $f(x^{-1}) = f(x)^{-1} \\quad \\forall x \\in G$;\n    \\item $f(x^n) = f(x)^n \\quad \\forall x \\in G, \\forall n \\in \\mathbb{Z}$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 64
+      "line": 65
     },
     {
       "course": "algebra",
@@ -3229,7 +3229,7 @@
       "body": "Sia $f: G \\to G'$ un omomorfismo e $H \\le G$. Posto $f(H) = \\{f(x) \\mid x \\in H\\}$, valgono:\n\\begin{enumerate}\n    \\item $f(H) \\le G'$;\n    \\item Se $H$ è abeliano, $f(H)$ è abeliano;\n    \\item Se $H = \\langle x \\rangle$, $f(H) = \\langle f(x) \\rangle$;\n    \\item Se $a \\in G$ è periodico, $f(a)$ è periodico e $o(f(a)) \\mid o(a)$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 81
+      "line": 82
     },
     {
       "course": "algebra",
@@ -3240,11 +3240,11 @@
       "number": "7.3",
       "page": 121,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $f: G \\to G'$ un omomorfismo. Il \\textbf{Nucleo} $\\ker f$ è l'insieme:\n\\[ \\ker f = \\{ x \\in G \\mid f(x) = 1_{G'} \\} \\]",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $f: G \\to G'$ un omomorfismo. Il \\textbf{Nucleo} $\\ker f$ è l'insieme:\n\\[ \\ker f = \\{ x \\in G \\mid f(x) = 1_{G'} \\} \\]",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 100
+      "line": 101
     },
     {
       "course": "algebra",
@@ -3261,7 +3261,7 @@
         "a1_defn_traslazione_sinistra_destra"
       ],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 109
+      "line": 111
     },
     {
       "course": "algebra",
@@ -3276,7 +3276,7 @@
       "body": "Le applicazioni $l_g$ e $\\rho_g$ sono biettive.",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 119
+      "line": 121
     },
     {
       "course": "algebra",
@@ -3291,7 +3291,7 @@
       "body": "Siano $G$ un gruppo e $N \\le G$. Sono equivalenti:\n\\begin{enumerate}\n    \\item $N \\trianglelefteq G$;\n    \\item $N$ è invariante per coniugio: $gNg^{-1} = N \\ \\forall g \\in G$;\n    \\item $N$ contiene ogni suo coniugato: $gNg^{-1} \\subseteq N \\ \\forall g \\in G$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 135
+      "line": 137
     },
     {
       "course": "algebra",
@@ -3306,7 +3306,7 @@
       "body": "Due elementi $x, y \\in G$ sono \\textbf{coniugati} (denotato con $x \\sim y$) se esiste $g \\in G$ tale che l'automorfismo interno trasformi l'uno nell'altro:\n\\[ x \\sim y \\iff \\exists g \\in G \\text{ tale che } y = gxg^{-1} \\]",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 157
+      "line": 159
     },
     {
       "course": "algebra",
@@ -3321,7 +3321,7 @@
       "body": "La relazione di coniugio $\\sim$ è una relazione di equivalenza su $G$.",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 162
+      "line": 164
     },
     {
       "course": "algebra",
@@ -3338,7 +3338,7 @@
         "a1_thm_caratterizzazioni_sottogruppi_normali"
       ],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 174
+      "line": 176
     },
     {
       "course": "algebra",
@@ -3349,13 +3349,13 @@
       "number": "7.7",
       "page": 123,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $N \\trianglelefteq G$. Sull'insieme $G/N = \\{ aN \\mid a \\in G \\}$ delle classi laterali (sinistre e destre coincidono) si definisce l'operazione\n\\[ (aN)(bN) := (ab)N . \\]\nEssa è ben definita perché $N$ è normale, e rende $G/N$ un gruppo, detto \\textbf{gruppo quoziente}, con neutro $N$ e inverso $(aN)^{-1} = a^{-1}N$ (Esercizio \\ref{a1_xca_07_quoziente}).",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $N \\trianglelefteq G$. Sull'insieme $G/N = \\{ aN \\mid a \\in G \\}$ delle classi laterali (sinistre e destre coincidono) si definisce l'operazione\n\\[ (aN)(bN) := (ab)N . \\]\nEssa è ben definita perché $N$ è normale, e rende $G/N$ un gruppo, detto \\textbf{gruppo quoziente}, con neutro $N$ e inverso $(aN)^{-1} = a^{-1}N$ (Esercizio \\ref{a1_xca_07_quoziente}).",
       "refs": [
         "a1_xca_07_quoziente"
       ],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 183
+      "line": 185
     },
     {
       "course": "algebra",
@@ -3370,7 +3370,7 @@
       "body": "Si ha $Cl(x) = \\{x\\} \\iff x \\in Z(G)$, ove $Z(G)$ è il Centro del gruppo.",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 189
+      "line": 192
     },
     {
       "course": "algebra",
@@ -3385,7 +3385,7 @@
       "body": "Sia $n \\in \\mathbb{N}^*$. Una sequenza $\\lambda = (l_1, \\dots, l_r) \\in (\\mathbb{N}^*)^r$ è una \\textbf{partizione di $n$} se:\n\\[ \\sum_{i=1}^r l_i = n \\quad \\text{e} \\quad l_1 \\ge l_2 \\ge \\dots \\ge l_r > 0 \\]",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 234
+      "line": 237
     },
     {
       "course": "algebra",
@@ -3400,7 +3400,7 @@
       "body": "Sia $\\alpha \\in S_n$. La \\textbf{partizione associata ad $\\alpha$}, denotata con $\\lambda(\\alpha)$, è la sequenza decrescente delle lunghezze dei cicli (incluse le orbite banali) della sua decomposizione.",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 239
+      "line": 242
     },
     {
       "course": "algebra",
@@ -3415,7 +3415,7 @@
       "body": "In $S_n$, due permutazioni $\\alpha, \\beta$ sono coniugate se e solo se presentano identica partizione associata:\n\\[ \\alpha \\sim \\beta \\iff \\lambda(\\alpha) = \\lambda(\\beta) \\]",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 250
+      "line": 253
     },
     {
       "course": "algebra",
@@ -3430,7 +3430,7 @@
       "body": "Sia $\\alpha \\in S_n$ con partizione associata $\\lambda(\\alpha) = (l_1, \\dots, l_r)$, ove $l_1 \\ge \\dots \\ge l_r > 0$ e $\\sum_{i=1}^r l_i = n$.\nSi definisce la quantità $N(\\alpha)$ come:\n\\[ N(\\alpha) = \\sum_{i=1}^r (l_i - 1) \\]\nEquivalentemente:\n\\[ N(\\alpha) = |\\operatorname{Supp}(\\alpha)| - (\\text{numero di orbite non banali}) \\]\nLa permutazione $\\alpha$ è \\textbf{pari} se $N(\\alpha)$ è pari, \\textbf{dispari} se $N(\\alpha)$ è dispari.\nIl \\textbf{segno} $\\operatorname{sgn}(\\alpha)$ o $(-1)^\\alpha$ è:\n\\[ (-1)^\\alpha = (-1)^{N(\\alpha)} = \\begin{cases} 1 & \\text{se } \\alpha \\text{ è pari} \\\\ -1 & \\text{se } \\alpha \\text{ è dispari} \\end{cases} \\]",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 318
+      "line": 321
     },
     {
       "course": "algebra",
@@ -3445,7 +3445,7 @@
       "body": "Per ogni $\\alpha, \\beta \\in S_n$, si ha:\n\\[ N(\\alpha \\beta) \\equiv N(\\alpha) + N(\\beta) \\pmod{2} \\]",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 329
+      "line": 332
     },
     {
       "course": "algebra",
@@ -3460,7 +3460,7 @@
       "body": "L'insieme delle permutazioni pari su $n$ oggetti è il \\textbf{Gruppo Alterno} $A_n$:\n\\[ A_n = \\{ \\alpha \\in S_n \\mid (-1)^\\alpha = 1 \\} \\]",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 336
+      "line": 339
     },
     {
       "course": "algebra",
@@ -3478,7 +3478,7 @@
         "a1_thm_caratterizzazioni_sottogruppi_normali"
       ],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 341
+      "line": 344
     },
     {
       "course": "algebra",
@@ -3489,11 +3489,11 @@
       "number": "7.12",
       "page": 127,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Siano $R, S$ anelli. Una funzione $f: R \\to S$ è un \\textbf{omomorfismo di anelli} se:\n\\[ f(x+y) = f(x) + f(y) \\]\n\\[ f(x \\cdot y) = f(x) \\cdot f(y) \\]",
+      "fondamentale": true,
+      "body": "%fondamentale\nSiano $R, S$ anelli. Una funzione $f: R \\to S$ è un \\textbf{omomorfismo di anelli} se:\n\\[ f(x+y) = f(x) + f(y) \\]\n\\[ f(x \\cdot y) = f(x) \\cdot f(y) \\]",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 386
+      "line": 389
     },
     {
       "course": "algebra",
@@ -3508,7 +3508,7 @@
       "body": "Un omomorfismo di anelli $f: R \\to S$ è:\n\\begin{itemize}\n    \\item \\textbf{Monomorfismo}: se iniettivo.\n    \\item \\textbf{Epimorfismo}: se suriettivo.\n    \\item \\textbf{Isomorfismo}: se biettivo.\n    \\item \\textbf{Automorfismo}: se biettivo e $R=S$.\n\\end{itemize}",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 396
+      "line": 400
     },
     {
       "course": "algebra",
@@ -3523,7 +3523,7 @@
       "body": "Se $f: R \\to S$ e $g: S \\to T$ sono omomorfismi di anelli, $g \\circ f: R \\to T$ è un omomorfismo di anelli. Si conservano iniettività, suriettività e biettività.",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 413
+      "line": 417
     },
     {
       "course": "algebra",
@@ -3538,7 +3538,7 @@
       "body": "Se $f: R \\to S$ è isomorfismo, l'inversa $f^{-1}: S \\to R$ è isomorfismo.",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 423
+      "line": 427
     },
     {
       "course": "algebra",
@@ -3553,7 +3553,7 @@
       "body": "Sia $f: R \\to S$ omomorfismo con $f \\neq 0$. Si ha:\n\\begin{enumerate}\n    \\item $f(R)$ è sottoanello di $S$;\n    \\item Se $R$ commutativo, $f(R)$ commutativo;\n    \\item Se $R$ unitario, $f(R)$ unitario con $1_{f(R)} = f(1_R)$;\n    \\item Se $R$ unitario e $x \\in R$ invertibile, $f(x)$ invertibile con $f(x^{-1}) = f(x)^{-1}$;\n    \\item Se $R$ dominio d'integrità ed $f$ iniettiva, $f(R)$ dominio d'integrità;\n    \\item Se $R$ campo ed $f$ iniettiva, $f(R)$ campo.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 441
+      "line": 445
     },
     {
       "course": "algebra",
@@ -3568,7 +3568,7 @@
       "body": "Sia $f: R \\rightarrow S$ un isomorfismo di anelli. Si ha:\n\\begin{enumerate}\n    \\item $R$ è commutativo $\\iff S$ è commutativo;\n    \\item $R$ è unitario $\\iff S$ è unitario;\n    \\item $x \\in U(R) \\iff f(x) \\in U(S)$;\n    \\item $R$ è dominio d'integrità $\\iff S$ è dominio d'integrità;\n    \\item $R$ è campo $\\iff S$ è campo.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 464
+      "line": 468
     },
     {
       "course": "algebra",
@@ -3583,7 +3583,7 @@
       "body": "Sia $A$ un anello e $R$ una relazione di equivalenza compatibile. L'applicazione $\\pi: A \\rightarrow A/R$ definita da $\\pi(a) = [a]_R$ è detta proiezione canonica ed è un epimorfismo di anelli.",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 498
+      "line": 502
     },
     {
       "course": "algebra",
@@ -3594,11 +3594,11 @@
       "number": "7.14",
       "page": 130,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $(A,+,\\cdot)$ un anello. Un sottoinsieme $I \\subseteq A$ è un \\textbf{ideale bilatero} di $A$ se e solo se:\n\\begin{enumerate}\n    \\item $I \\le (A,+)$;\n    \\item $\\forall a \\in I, \\forall x \\in A$, si ha $a \\cdot x \\in I$ e $x \\cdot a \\in I$.\n\\end{enumerate}\nSe vale esclusivamente $a \\cdot x \\in I$, $I$ si dice ideale destro; se vale esclusivamente $x \\cdot a \\in I$, $I$ si dice ideale sinistro.",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $(A,+,\\cdot)$ un anello. Un sottoinsieme $I \\subseteq A$ è un \\textbf{ideale bilatero} di $A$ se e solo se:\n\\begin{enumerate}\n    \\item $I \\le (A,+)$;\n    \\item $\\forall a \\in I, \\forall x \\in A$, si ha $a \\cdot x \\in I$ e $x \\cdot a \\in I$.\n\\end{enumerate}\nSe vale esclusivamente $a \\cdot x \\in I$, $I$ si dice ideale destro; se vale esclusivamente $x \\cdot a \\in I$, $I$ si dice ideale sinistro.",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 510
+      "line": 514
     },
     {
       "course": "algebra",
@@ -3613,7 +3613,7 @@
       "body": "Sia $f: A \\rightarrow B$ un omomorfismo di anelli. Il nucleo $\\ker f = \\{a \\in A \\mid f(a) = 0_B\\}$ è un ideale bilatero di $A$.",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 519
+      "line": 524
     },
     {
       "course": "algebra",
@@ -3628,7 +3628,7 @@
       "body": "Sia $I$ un ideale bilatero dell'anello $A$. La congruenza modulo $I$ è una relazione di equivalenza compatibile con le operazioni di $A$. Per ogni $a \\equiv \\alpha \\pmod I$ e $b \\equiv \\beta \\pmod I$:\n\\begin{enumerate}\n    \\item $(a+b) \\equiv (\\alpha+\\beta) \\pmod I$\n    \\item $a \\cdot b \\equiv \\alpha \\cdot \\beta \\pmod I$\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 538
+      "line": 543
     },
     {
       "course": "algebra",
@@ -3643,7 +3643,7 @@
       "body": "Sia $f: A \\rightarrow B$ un omomorfismo di anelli. Si ha:\n\\[ f(a) = f(\\alpha) \\iff a \\equiv \\alpha \\pmod{\\ker f} \\]",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 572
+      "line": 577
     },
     {
       "course": "algebra",
@@ -3660,7 +3660,7 @@
         "a1_prop_nucleo_fibre_omomorfismo"
       ],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 586
+      "line": 591
     },
     {
       "course": "algebra",
@@ -3677,7 +3677,7 @@
         "a1_prop_congruenza_ideale_compatibile"
       ],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 597
+      "line": 602
     },
     {
       "course": "algebra",
@@ -3688,11 +3688,11 @@
       "number": "7.22",
       "page": 133,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $f: A \\rightarrow B$ un omomorfismo di anelli e $\\pi: A \\rightarrow A/{\\ker f}$ la proiezione canonica sul quoziente. Esiste un unico monomorfismo $\\overline{f}: A/{\\ker f} \\rightarrow B$ tale che:\n\\[ f = \\overline{f} \\circ \\pi \\]\nSi ha inoltre $\\operatorname{Im} \\overline{f} = \\operatorname{Im} f$. Se $f$ è un epimorfismo, $\\overline{f}$ è un isomorfismo tra $A/{\\ker f}$ e $B$.",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $f: A \\rightarrow B$ un omomorfismo di anelli e $\\pi: A \\rightarrow A/{\\ker f}$ la proiezione canonica sul quoziente. Esiste un unico monomorfismo $\\overline{f}: A/{\\ker f} \\rightarrow B$ tale che:\n\\[ f = \\overline{f} \\circ \\pi \\]\nSi ha inoltre $\\operatorname{Im} \\overline{f} = \\operatorname{Im} f$. Se $f$ è un epimorfismo, $\\overline{f}$ è un isomorfismo tra $A/{\\ker f}$ e $B$.",
       "refs": [],
       "file": "Algebra/chapters/07_omomorfismi.tex",
-      "line": 623
+      "line": 628
     },
     {
       "course": "algebra",
@@ -3902,8 +3902,8 @@
       "number": "9.2",
       "page": 152,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Siano $m, n \\in \\mathbb{N}^*$ con $m, n > 1$. Se $\\text{MCD}(m, n) = 1$, allora l'anello $(\\mathbb{Z}_{mn}, +, \\cdot)$ è isomorfo al prodotto diretto $(\\mathbb{Z}_m \\times \\mathbb{Z}_n, +, \\cdot)$.",
+      "fondamentale": true,
+      "body": "%fondamentale\nSiano $m, n \\in \\mathbb{N}^*$ con $m, n > 1$. Se $\\text{MCD}(m, n) = 1$, allora l'anello $(\\mathbb{Z}_{mn}, +, \\cdot)$ è isomorfo al prodotto diretto $(\\mathbb{Z}_m \\times \\mathbb{Z}_n, +, \\cdot)$.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
       "line": 50
@@ -3923,7 +3923,7 @@
         "a1_thm_cinese_resto"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 72
+      "line": 73
     },
     {
       "course": "algebra",
@@ -3942,7 +3942,7 @@
         "a1_thm_primo_omomorfismo_anelli"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 82
+      "line": 83
     },
     {
       "course": "algebra",
@@ -3957,7 +3957,7 @@
       "body": "Per ogni $z, w \\in \\mathbb{Z}[i]$ con $w \\neq 0$, esistono $q, r \\in \\mathbb{Z}[i]$ tali che:\n\\begin{enumerate}\n    \\item $z = wq + r$\n    \\item $r = 0$ oppure $N(r) < N(w)$\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 185
+      "line": 186
     },
     {
       "course": "algebra",
@@ -3974,7 +3974,7 @@
         "a1_lem_divisione_euclidea_gauss"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 220
+      "line": 221
     },
     {
       "course": "algebra",
@@ -3989,7 +3989,7 @@
       "body": "In un dominio euclideo, ogni ideale è principale.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 241
+      "line": 242
     },
     {
       "course": "algebra",
@@ -4006,7 +4006,7 @@
         "a1_prop_euclideo_ideali_principali"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 255
+      "line": 256
     },
     {
       "course": "algebra",
@@ -4021,7 +4021,7 @@
       "body": "Siano $A$ un dominio d'integrità e $a,b \\in A$. L'elemento $a$ \\textbf{divide} $b$ ($a \\mid b$) se esiste $x \\in A$ tale che $b = ax$.\nIn termini ideali, $a \\mid b \\iff b \\in (a) \\iff (b) \\subseteq (a)$.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 264
+      "line": 265
     },
     {
       "course": "algebra",
@@ -4036,7 +4036,7 @@
       "body": "Valgono le seguenti proprietà:\n\\begin{enumerate}\n    \\item $a \\mid a$ per ogni $a \\in A$.\n    \\item Se $a \\mid b$ e $b \\mid c$, allora $a \\mid c$.\n    \\item $a \\mid b$ e $b \\mid a \\iff \\exists x \\in U(A)$ tale che $a = bx$ ($a$ e $b$ associati).\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 269
+      "line": 270
     },
     {
       "course": "algebra",
@@ -4047,13 +4047,13 @@
       "number": "9.7",
       "page": 157,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $A$ un dominio d'integrità. Due elementi $a, b \\in A$ si dicono \\textbf{associati} se esiste $u \\in U(A)$ tale che $a = bu$; equivalentemente (Proposizione \\ref{a1_prop_proprieta_divisibilita_dominio}), se $a \\mid b$ e $b \\mid a$, cioè se $(a) = (b)$.",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $A$ un dominio d'integrità. Due elementi $a, b \\in A$ si dicono \\textbf{associati} se esiste $u \\in U(A)$ tale che $a = bu$; equivalentemente (Proposizione \\ref{a1_prop_proprieta_divisibilita_dominio}), se $a \\mid b$ e $b \\mid a$, cioè se $(a) = (b)$.",
       "refs": [
         "a1_prop_proprieta_divisibilita_dominio"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 278
+      "line": 279
     },
     {
       "course": "algebra",
@@ -4068,7 +4068,7 @@
       "body": "Siano $A$ un dominio d'integrità e $a,b \\in A$. Un elemento $d \\in A$ è $\\text{MCD}(a,b)$ se:\n\\begin{enumerate}\n    \\item $d \\mid a$ e $d \\mid b$.\n    \\item Per ogni $c \\in A$ tale che $c \\mid a$ e $c \\mid b$, si ha $c \\mid d$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 290
+      "line": 292
     },
     {
       "course": "algebra",
@@ -4085,7 +4085,7 @@
         "a1_prop_proprieta_divisibilita_dominio"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 298
+      "line": 300
     },
     {
       "course": "algebra",
@@ -4100,7 +4100,7 @@
       "body": "Sia $A$ un dominio a ideali principali (PID). Per ogni $a,b \\in A$ esiste $\\text{MCD}(a,b)$. Se $d$ è un MCD, esistono $x_0, y_0 \\in A$ tali che $d = ax_0 + by_0$.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 307
+      "line": 309
     },
     {
       "course": "algebra",
@@ -4111,11 +4111,11 @@
       "number": "9.9",
       "page": 158,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $A$ un dominio d'integrità. L'elemento $p \\in A$ si dice \\textbf{irriducibile} in $A$ se:\n\\begin{enumerate}\n    \\item $p \\neq 0_A$ e $p \\notin U(A)$.\n    \\item L'insieme dei divisori di $p$ è $U(A) \\cup pU(A)$.\n\\end{enumerate}",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $A$ un dominio d'integrità. L'elemento $p \\in A$ si dice \\textbf{irriducibile} in $A$ se:\n\\begin{enumerate}\n    \\item $p \\neq 0_A$ e $p \\notin U(A)$.\n    \\item L'insieme dei divisori di $p$ è $U(A) \\cup pU(A)$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 353
+      "line": 355
     },
     {
       "course": "algebra",
@@ -4130,7 +4130,7 @@
       "body": "%fondamentale\nUn dominio d'integrità $A$ si dice \\textbf{a fattorizzazione unica} (UFD) se per ogni $a \\in A$ non nullo e non invertibile:\n\\begin{enumerate}\n    \\item \\textbf{(Esistenza)} Esistono $n \\ge 1$ e $p_1, \\dots, p_n$ irriducibili in $A$ tali che $a = p_1 \\dots p_n$.\n    \\item \\textbf{(Unicità)} Se $a = p_1 \\dots p_n = q_1 \\dots q_m$ in irriducibili, allora $n=m$ e, a meno di riordinamenti, ogni $p_i$ è associato al corrispondente $q_i$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 380
+      "line": 383
     },
     {
       "course": "algebra",
@@ -4141,11 +4141,11 @@
       "number": "9.11",
       "page": 159,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $A$ un dominio d'integrità. L'elemento $p \\in A$ si dice \\textbf{primo} in $A$ se:\n\\begin{enumerate}\n    \\item $p \\neq 0_A$ e $p \\notin U(A)$.\n    \\item Per ogni $a,b \\in A$, $p \\mid ab \\implies p \\mid a$ oppure $p \\mid b$.\n\\end{enumerate}",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $A$ un dominio d'integrità. L'elemento $p \\in A$ si dice \\textbf{primo} in $A$ se:\n\\begin{enumerate}\n    \\item $p \\neq 0_A$ e $p \\notin U(A)$.\n    \\item Per ogni $a,b \\in A$, $p \\mid ab \\implies p \\mid a$ oppure $p \\mid b$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 415
+      "line": 418
     },
     {
       "course": "algebra",
@@ -4160,7 +4160,7 @@
       "body": "In un dominio a fattorizzazione unica (UFD), un elemento è primo se e solo se è irriducibile.",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 427
+      "line": 431
     },
     {
       "course": "algebra",
@@ -4171,11 +4171,11 @@
       "number": "9.11",
       "page": 160,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $A$ un dominio a ideali principali (PID) e $p \\in A$ con $p \\neq 0_A$. Le seguenti affermazioni sono equivalenti:\n\\begin{enumerate}\n    \\item $p$ è primo.\n    \\item $p$ è irriducibile.\n    \\item L'anello quoziente $A/(p)$ è un campo.\n    \\item L'anello quoziente $A/(p)$ è un dominio d'integrità.\n\\end{enumerate}",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $A$ un dominio a ideali principali (PID) e $p \\in A$ con $p \\neq 0_A$. Le seguenti affermazioni sono equivalenti:\n\\begin{enumerate}\n    \\item $p$ è primo.\n    \\item $p$ è irriducibile.\n    \\item L'anello quoziente $A/(p)$ è un campo.\n    \\item L'anello quoziente $A/(p)$ è un dominio d'integrità.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 452
+      "line": 456
     },
     {
       "course": "algebra",
@@ -4186,14 +4186,14 @@
       "number": "9.12",
       "page": 161,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $A$ un anello commutativo unitario e $I \\neq A$ un ideale.\n\\begin{itemize}\n    \\item $I$ si dice \\textbf{primo} se $ab \\in I \\implies a \\in I$ oppure $b \\in I$.\n    \\item $I$ si dice \\textbf{massimale} se non esistono ideali $J$ con $I \\subsetneq J \\subsetneq A$.\n\\end{itemize}",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $A$ un anello commutativo unitario e $I \\neq A$ un ideale.\n\\begin{itemize}\n    \\item $I$ si dice \\textbf{primo} se $ab \\in I \\implies a \\in I$ oppure $b \\in I$.\n    \\item $I$ si dice \\textbf{massimale} se non esistono ideali $J$ con $I \\subsetneq J \\subsetneq A$.\n\\end{itemize}",
       "refs": [
         "a1_xca_09_primi_massimali",
         "a1_thm_pid_quozienti"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 473
+      "line": 478
     },
     {
       "course": "algebra",
@@ -4204,13 +4204,13 @@
       "number": "9.13",
       "page": 161,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $A$ un anello unitario. Se esiste un intero $m \\ge 1$ tale che $m \\cdot 1_A = 0_A$, la \\textbf{caratteristica} di $A$, denotata $\\operatorname{char} A$, è il minimo di tali interi; altrimenti si pone $\\operatorname{char} A = 0$. Equivalentemente, $\\operatorname{char} A$ è il generatore non negativo del nucleo dell'omomorfismo $\\mathbb{Z} \\to A$, $n \\mapsto n \\cdot 1_A$ (Esercizio \\ref{a1_xca_07_omomorfismo_Z}).",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $A$ un anello unitario. Se esiste un intero $m \\ge 1$ tale che $m \\cdot 1_A = 0_A$, la \\textbf{caratteristica} di $A$, denotata $\\operatorname{char} A$, è il minimo di tali interi; altrimenti si pone $\\operatorname{char} A = 0$. Equivalentemente, $\\operatorname{char} A$ è il generatore non negativo del nucleo dell'omomorfismo $\\mathbb{Z} \\to A$, $n \\mapsto n \\cdot 1_A$ (Esercizio \\ref{a1_xca_07_omomorfismo_Z}).",
       "refs": [
         "a1_xca_07_omomorfismo_Z"
       ],
       "file": "Algebra/chapters/09_ideali.tex",
-      "line": 485
+      "line": 491
     },
     {
       "course": "algebra",
@@ -4448,8 +4448,8 @@
       "number": "10.10",
       "page": 169,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $F$ un campo. Per ogni $f, g \\in F[X]$ con $g \\neq 0_{F[X]}$, esistono unici $q, r \\in F[X]$ tali che:\n$$f = g \\cdot q + r \\quad \\text{con } r = 0_{F[X]} \\text{ oppure } \\operatorname{gr}(r) < \\operatorname{gr}(g)$$",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $F$ un campo. Per ogni $f, g \\in F[X]$ con $g \\neq 0_{F[X]}$, esistono unici $q, r \\in F[X]$ tali che:\n$$f = g \\cdot q + r \\quad \\text{con } r = 0_{F[X]} \\text{ oppure } \\operatorname{gr}(r) < \\operatorname{gr}(g)$$",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
       "line": 291
@@ -4463,13 +4463,13 @@
       "number": "10.11",
       "page": 169,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $F$ un campo. L'anello $F[X]$ possiede le seguenti proprietà:\n\\begin{enumerate}\n    \\item $F[X]$ è Dominio Euclideo con valutazione $\\operatorname{gr}(f)$.\n    \\item $F[X]$ è Dominio ad Ideali Principali (PID).\n    \\item Per ogni $p \\in F[X]$, $p \\neq 0$: $p$ è primo $\\iff$ $p$ è irriducibile $\\iff F[X]/(p)$ è un campo $\\iff F[X]/(p)$ è un dominio.\n    \\item $F[X]$ è Dominio a Fattorizzazione Unica (UFD).\n\\end{enumerate}",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $F$ un campo. L'anello $F[X]$ possiede le seguenti proprietà:\n\\begin{enumerate}\n    \\item $F[X]$ è Dominio Euclideo con valutazione $\\operatorname{gr}(f)$.\n    \\item $F[X]$ è Dominio ad Ideali Principali (PID).\n    \\item Per ogni $p \\in F[X]$, $p \\neq 0$: $p$ è primo $\\iff$ $p$ è irriducibile $\\iff F[X]/(p)$ è un campo $\\iff F[X]/(p)$ è un dominio.\n    \\item $F[X]$ è Dominio a Fattorizzazione Unica (UFD).\n\\end{enumerate}",
       "refs": [
         "a1_thm_divisione_euclidea_polinomi"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 313
+      "line": 314
     },
     {
       "course": "algebra",
@@ -4484,7 +4484,7 @@
       "body": "Sia $F$ un campo, $K \\subseteq F$ un sottocampo (eventualmente $K = F$) e $z \\in F$. Si definisce \\textbf{omomorfismo di valutazione} in $z$ la funzione $\\varphi_z: K[X] \\to F$ data da $\\varphi_z(f) = f(z) = \\sum a_i z^i$. L'applicazione $\\varphi_z$ preserva le operazioni di anello.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 353
+      "line": 354
     },
     {
       "course": "algebra",
@@ -4499,7 +4499,7 @@
       "body": "Un elemento $z \\in F$ è \\textbf{radice} di $f \\in F[X]$ se e solo se $f(z) = 0$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 358
+      "line": 359
     },
     {
       "course": "algebra",
@@ -4510,13 +4510,13 @@
       "number": "10.12",
       "page": 171,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $f \\in F[X]$ e $z \\in F$. L'elemento $z$ è radice di $f$ se e solo se $(X-z) \\mid f$ in $F[X]$. Ovvero $f(z) = 0 \\iff (X-z) \\mid f$.",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $f \\in F[X]$ e $z \\in F$. L'elemento $z$ è radice di $f$ se e solo se $(X-z) \\mid f$ in $F[X]$. Ovvero $f(z) = 0 \\iff (X-z) \\mid f$.",
       "refs": [
         "a1_thm_divisione_euclidea_polinomi"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 363
+      "line": 364
     },
     {
       "course": "algebra",
@@ -4533,7 +4533,7 @@
         "a1_thm_criterio_ruffini"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 378
+      "line": 380
     },
     {
       "course": "algebra",
@@ -4548,7 +4548,7 @@
       "body": "Sia $F$ campo e $f = aX^2 + bX + c \\in F[X]$ con $2a \\neq 0$. Il polinomio $f$ ammette radici in $F$ se e solo se $\\Delta(f) = b^2 - 4ac \\in \\square(F) = \\{z^2 \\mid z \\in F\\}$.\nIn tal caso le radici sono $z_{1,2} = (2a)^{-1} (-b \\pm \\delta)$ con $\\delta^2 = \\Delta(f)$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 416
+      "line": 418
     },
     {
       "course": "algebra",
@@ -4565,7 +4565,7 @@
         "a1_thm_criterio_ruffini"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 427
+      "line": 429
     },
     {
       "course": "algebra",
@@ -4576,11 +4576,11 @@
       "number": "10.9",
       "page": 172,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Un campo $K$ è \\textbf{algebricamente chiuso} se e solo se ogni $f \\in K[X]$ con $\\operatorname{gr} f \\ge 1$ ammette radice in $K$:\n$$\\forall f \\in K[X] \\text{ con } \\operatorname{gr} f \\ge 1, \\exists z \\in K \\text{ tale che } f(z) = 0$$",
+      "fondamentale": true,
+      "body": "%fondamentale\nUn campo $K$ è \\textbf{algebricamente chiuso} se e solo se ogni $f \\in K[X]$ con $\\operatorname{gr} f \\ge 1$ ammette radice in $K$:\n$$\\forall f \\in K[X] \\text{ con } \\operatorname{gr} f \\ge 1, \\exists z \\in K \\text{ tale che } f(z) = 0$$",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 444
+      "line": 446
     },
     {
       "course": "algebra",
@@ -4597,7 +4597,7 @@
         "a1_thm_criterio_ruffini"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 450
+      "line": 452
     },
     {
       "course": "algebra",
@@ -4608,11 +4608,11 @@
       "number": "10.17",
       "page": 173,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Il campo $\\mathbb{C}$ è algebricamente chiuso.",
+      "fondamentale": true,
+      "body": "%fondamentale\nIl campo $\\mathbb{C}$ è algebricamente chiuso.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 474
+      "line": 476
     },
     {
       "course": "algebra",
@@ -4627,7 +4627,7 @@
       "body": "Sia $f \\in \\mathbb{R}[X]$. Se $z \\in \\mathbb{C}$ è radice di $f$, lo è anche il suo coniugato $\\overline{z}$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 479
+      "line": 481
     },
     {
       "course": "algebra",
@@ -4645,7 +4645,7 @@
         "a1_lem_radici_coniugate"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 489
+      "line": 491
     },
     {
       "course": "algebra",
@@ -4656,11 +4656,11 @@
       "number": "10.10",
       "page": 174,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Dati $F$ campo e $K \\subseteq F$, $K$ è un \\textbf{sottocampo} di $F$ se è sottoanello e la struttura indotta è un campo. $F$ si definisce \\textbf{estensione} di $K$.",
+      "fondamentale": true,
+      "body": "%fondamentale\nDati $F$ campo e $K \\subseteq F$, $K$ è un \\textbf{sottocampo} di $F$ se è sottoanello e la struttura indotta è un campo. $F$ si definisce \\textbf{estensione} di $K$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 540
+      "line": 542
     },
     {
       "course": "algebra",
@@ -4675,7 +4675,7 @@
       "body": "Sia $K \\subseteq F$. $K$ è sottocampo di $F \\iff$ è sottoanello, $1_F \\in K$ e $\\forall x \\in K^*, x^{-1} \\in K$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 545
+      "line": 547
     },
     {
       "course": "algebra",
@@ -4690,7 +4690,7 @@
       "body": "L'intersezione $\\bigcap_{i \\in I} K_i$ di una famiglia di sottocampi di $F$ è un sottocampo di $F$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 556
+      "line": 558
     },
     {
       "course": "algebra",
@@ -4705,7 +4705,7 @@
       "body": "Sia $S \\subseteq F$. Il \\textbf{sottocampo generato da $S$} è l'intersezione dei sottocampi contenenti $S$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 567
+      "line": 569
     },
     {
       "course": "algebra",
@@ -4722,7 +4722,7 @@
         "a1_sec_estensioni_semplici"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 572
+      "line": 574
     },
     {
       "course": "algebra",
@@ -4739,7 +4739,7 @@
         "a1_defn_caratteristica"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 595
+      "line": 597
     },
     {
       "course": "algebra",
@@ -4754,7 +4754,7 @@
       "body": "Sia $F$ campo finito. Esistono $p$ primo e $n \\ge 1$ tali che $|F| = p^n$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 612
+      "line": 614
     },
     {
       "course": "algebra",
@@ -4769,7 +4769,7 @@
       "body": "Dati $K \\subseteq F$ e $z \\in F$, l'\\textbf{estensione semplice} $K(z)$ è l'intersezione dei sottocampi contenenti $K$ e $z$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 638
+      "line": 640
     },
     {
       "course": "algebra",
@@ -4784,7 +4784,7 @@
       "body": "Dati $K \\subseteq F$ e $z_1, \\dots, z_n \\in F$, si indica con $K(z_1, \\dots, z_n)$ l'intersezione dei sottocampi di $F$ contenenti $K$ e $z_1, \\dots, z_n$: è il più piccolo sottocampo di $F$ con questa proprietà. Si ha $K(z_1, \\dots, z_n) = K(z_1, \\dots, z_{n-1})(z_n)$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 643
+      "line": 645
     },
     {
       "course": "algebra",
@@ -4795,15 +4795,15 @@
       "number": "10.15",
       "page": 177,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Siano $K \\subseteq F$ campi e $z \\in F$. L'elemento $z$ si dice \\textbf{algebrico} su $K$ se esiste $f \\in K[X]$ non nullo con $f(z) = 0$, cioè se $\\ker \\varphi_z \\neq \\{0\\}$; altrimenti si dice \\textbf{trascendente} su $K$. Se $z$ è algebrico, essendo $K[X]$ un PID si ha $\\ker \\varphi_z = (p_z)$ per un unico polinomio monico $p_z$, detto \\textbf{polinomio minimo} di $z$ su $K$.",
+      "fondamentale": true,
+      "body": "%fondamentale\nSiano $K \\subseteq F$ campi e $z \\in F$. L'elemento $z$ si dice \\textbf{algebrico} su $K$ se esiste $f \\in K[X]$ non nullo con $f(z) = 0$, cioè se $\\ker \\varphi_z \\neq \\{0\\}$; altrimenti si dice \\textbf{trascendente} su $K$. Se $z$ è algebrico, essendo $K[X]$ un PID si ha $\\ker \\varphi_z = (p_z)$ per un unico polinomio monico $p_z$, detto \\textbf{polinomio minimo} di $z$ su $K$.",
       "refs": [
         "a1_prop_campo_quozienti_sottoanello",
         "a1_cor_conseguenze_divisione_euclidea",
         "a1_thm_caratterizzazione_estensioni_semplici"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 647
+      "line": 649
     },
     {
       "course": "algebra",
@@ -4812,15 +4812,30 @@
       "title": "Caratterizzazione delle Estensioni Semplici",
       "label": "a1_thm_caratterizzazione_estensioni_semplici",
       "number": "10.24",
-      "page": 178,
+      "page": 177,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $z \\in F$ algebrico su $K$ con polinomio minimo $p_z$ di grado $n$. L'insieme $\\{ 1, z, \\dots, z^{n-1} \\}$ è una base vettoriale di $K(z)$ su $K$.",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $z \\in F$ algebrico su $K$ con polinomio minimo $p_z$ di grado $n$. L'insieme $\\{ 1, z, \\dots, z^{n-1} \\}$ è una base vettoriale di $K(z)$ su $K$.",
       "refs": [
         "a1_thm_divisione_euclidea_polinomi"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 694
+      "line": 670
+    },
+    {
+      "course": "algebra",
+      "type": "Definizione",
+      "env": "defn",
+      "title": "Grado di un'estensione",
+      "label": "a1_defn_teorema_gradi",
+      "number": "10.16",
+      "page": 178,
+      "noAnki": false,
+      "fondamentale": true,
+      "body": "%fondamentale\nIl \\textbf{grado dell'estensione} $[F:K]$ è la dimensione vettoriale $\\dim_K F$.",
+      "refs": [],
+      "file": "Algebra/chapters/10_anelloPolinomi.tex",
+      "line": 685
     },
     {
       "course": "algebra",
@@ -4835,22 +4850,7 @@
       "body": "Per $z$ algebrico su $K$ e $p \\in K[X]$, sono equivalenti:\n\\begin{enumerate}\n    \\item $p$ è monico e $\\ker \\varphi_z = (p)$.\n    \\item $p$ è monico, $p(z)=0$ e $p$ ha grado minimo tra i polinomi non nulli che si annullano in $z$.\n    \\item $p$ è monico, $p(z)=0$ e $p$ è irriducibile in $K[X]$.\n\\end{enumerate}",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 708
-    },
-    {
-      "course": "algebra",
-      "type": "Definizione",
-      "env": "defn",
-      "title": "Grado di un'estensione",
-      "label": "a1_defn_teorema_gradi",
-      "number": "10.16",
-      "page": 179,
-      "noAnki": false,
-      "fondamentale": false,
-      "body": "Il \\textbf{grado dell'estensione} $[F:K]$ è la dimensione vettoriale $\\dim_K F$.",
-      "refs": [],
-      "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 743
+      "line": 691
     },
     {
       "course": "algebra",
@@ -4861,11 +4861,11 @@
       "number": "10.26",
       "page": 179,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Siano $K \\subseteq L \\subseteq F$. Se i gradi intermedi sono finiti, allora $[F : K] = [F : L] \\cdot [L : K]$.",
+      "fondamentale": true,
+      "body": "%fondamentale\nSiano $K \\subseteq L \\subseteq F$. Se i gradi intermedi sono finiti, allora $[F : K] = [F : L] \\cdot [L : K]$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 748
+      "line": 753
     },
     {
       "course": "algebra",
@@ -4880,7 +4880,7 @@
       "body": "Da $\\mathbb{Q}(\\sqrt{2}+i) = \\mathbb{Q}(\\sqrt{2}, i)$ segue $[\\mathbb{Q}(\\sqrt{2}+i) : \\mathbb{Q}] = 4$, quindi $\\operatorname{gr} p_{\\sqrt{2}+i} = 4$ e, poiché $p_{\\sqrt{2}+i}$ divide $X^4 - 2X^2 + 9$ ed entrambi sono monici, $p_{\\sqrt{2}+i} = X^4 - 2X^2 + 9$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 772
+      "line": 778
     },
     {
       "course": "algebra",
@@ -4897,7 +4897,7 @@
         "a1_prop_caratterizzazione_polinomio_minimo"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 781
+      "line": 787
     },
     {
       "course": "algebra",
@@ -4906,7 +4906,7 @@
       "title": "Campo di Spezzamento",
       "label": "a1_thm_campo_spezzamento",
       "number": "10.29",
-      "page": 182,
+      "page": 181,
       "noAnki": false,
       "fondamentale": false,
       "body": "Siano $K$ un campo e $f \\in K[X]$ con grado $n \\ge 1$. Esistono un'estensione $F$ di $K$, elementi $z_1, \\dots, z_n \\in F$ e $c \\in K^*$ tali che\n$$f = c(X-z_1)(X - z_2)\\cdots(X-z_n) \\text{ in } F[X], \\qquad F = K(z_1, \\dots, z_n)$$\nInoltre $[F : K] \\le n!$.",
@@ -4916,7 +4916,7 @@
         "a1_thm_moltiplicativita_gradi"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 838
+      "line": 844
     },
     {
       "course": "algebra",
@@ -4934,7 +4934,7 @@
         "a1_thm_moltiplicativita_gradi"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 854
+      "line": 860
     },
     {
       "course": "algebra",
@@ -4949,7 +4949,7 @@
       "body": "Data l'estensione $F$ di $K$, la \\textbf{chiusura algebrica} di $K$ in $F$ è $\\overline{K} = \\{ z \\in F \\mid z \\text{ algebrico su } K \\}$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 924
+      "line": 930
     },
     {
       "course": "algebra",
@@ -4966,7 +4966,7 @@
         "a1_thm_moltiplicativita_gradi"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 929
+      "line": 935
     },
     {
       "course": "algebra",
@@ -4984,7 +4984,7 @@
         "a1_prop_proprieta_chiusura_algebrica"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 952
+      "line": 958
     },
     {
       "course": "algebra",
@@ -4993,13 +4993,13 @@
       "title": "Polinomio primitivo",
       "label": "a1_defn_polinomio_primitivo",
       "number": "10.19",
-      "page": 187,
+      "page": 186,
       "noAnki": false,
       "fondamentale": false,
       "body": "Sia $f = \\sum_{i=0}^{n} a_i X^i \\in \\mathbb{Z}[X]$ con $\\operatorname{gr} f = n \\ge 1$. Il polinomio $f$ si dice \\textbf{primitivo} se $\\operatorname{MCD}(a_n, a_{n-1}, \\dots, a_1, a_0) = 1$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 1011
+      "line": 1017
     },
     {
       "course": "algebra",
@@ -5014,7 +5014,7 @@
       "body": "Sia $f = \\sum_{i=0}^{n} a_i X^i \\in \\mathbb{Z}[X]$ primitivo di grado $n$ e sia $p > 1$ un primo con $p \\nmid a_n$. Se $\\overline{f}$ è irriducibile in $\\mathbb{Z}_p[X]$, allora $f$ è irriducibile in $\\mathbb{Z}[X]$.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 1016
+      "line": 1022
     },
     {
       "course": "algebra",
@@ -5025,13 +5025,13 @@
       "number": "10.33",
       "page": 187,
       "noAnki": false,
-      "fondamentale": false,
-      "body": "Sia $f = \\sum_{i=0}^{n} a_i X^i \\in \\mathbb{Z}[X]$ primitivo di grado $n$, e sia $p > 1$ un primo tale che:\n\\begin{enumerate}\n    \\item $p \\mid a_i$ per ogni $i = 0, \\dots, n-1$;\n    \\item $p \\nmid a_n$;\n    \\item $p^2 \\nmid a_0$.\n\\end{enumerate}\nAllora $f$ è irriducibile in $\\mathbb{Z}[X]$.",
+      "fondamentale": true,
+      "body": "%fondamentale\nSia $f = \\sum_{i=0}^{n} a_i X^i \\in \\mathbb{Z}[X]$ primitivo di grado $n$, e sia $p > 1$ un primo tale che:\n\\begin{enumerate}\n    \\item $p \\mid a_i$ per ogni $i = 0, \\dots, n-1$;\n    \\item $p \\nmid a_n$;\n    \\item $p^2 \\nmid a_0$.\n\\end{enumerate}\nAllora $f$ è irriducibile in $\\mathbb{Z}[X]$.",
       "refs": [
         "a1_prop_criterio_riduzione_modulo_p"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 1041
+      "line": 1047
     },
     {
       "course": "algebra",
@@ -5046,7 +5046,7 @@
       "body": "Il prodotto di due polinomi primitivi di $\\mathbb{Z}[X]$ è primitivo.",
       "refs": [],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 1077
+      "line": 1084
     },
     {
       "course": "algebra",
@@ -5063,7 +5063,7 @@
         "a1_lem_gauss"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 1086
+      "line": 1093
     },
     {
       "course": "algebra",
@@ -5082,7 +5082,7 @@
         "a1_thm_eisenstein"
       ],
       "file": "Algebra/chapters/10_anelloPolinomi.tex",
-      "line": 1102
+      "line": 1109
     },
     {
       "course": "analisi",
@@ -17367,7 +17367,7 @@
       "page": 5,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Le grandezze fondamentali del Sistema Internazionale (SI) e le relative unità di misura sono definite come segue:\n\\begin{center}\n\\begin{tabular}{|l|c|c|c|}\n\\hline\n& \\textbf{Grandezza} & \\textbf{Unità di Misura} & \\textbf{Costante Fisica di Riferimento} \\\\\n\\hline\n1) & Tempo & secondo ($\\mathrm{s}$) & $\\Delta\\nu_{Cs}$ (${}^{133}\\mathrm{Cs}$) \\\\\n2) & Lunghezza & metro ($\\mathrm{m}$) & $c_0$ \\\\\n3) & Massa & chilogrammo ($\\mathrm{kg}$) & $h$ \\\\\n4) & Intensità di corrente & ampere ($\\mathrm{A}$) & $e$ \\\\\n5) & Temperatura & kelvin ($\\mathrm{K}$) & $k_B$ \\\\\n6) & Intensità luminosa & candela ($\\mathrm{cd}$) & $K_{cd}$ \\\\\n7) & Quantità di sostanza & mole ($\\mathrm{mol}$) & $N_A$ \\\\\n\\hline\n\\end{tabular}\n\\end{center}",
+      "body": "Le grandezze fondamentali del Sistema Internazionale di misura sono:\n\\begin{center}\n\\begin{tabular}{clll}\n & \\textbf{Grandezza} & \\textbf{Unità di misura} & \\textbf{Costante fisica} \\\\\n\\hline\n1) & tempo & secondo ($\\mathrm{s}$) & $\\Delta\\nu_{\\mathrm{Cs}}$ (cesio-133) \\\\\n2) & lunghezza & metro ($\\mathrm{m}$) & $c_0$ \\\\\n3) & massa & chilogrammo ($\\mathrm{kg}$) & $h$ \\\\\n4) & intensità di corrente & ampere ($\\mathrm{A}$) & $e$ \\\\\n5) & temperatura & kelvin ($\\mathrm{K}$) & $k_B$ \\\\\n6) & intensità luminosa & candela ($\\mathrm{cd}$) & $K_{\\mathrm{cd}}$ \\\\\n7) & quantità di materia & mole ($\\mathrm{mol}$) & $N_A$\n\\end{tabular}\n\\end{center}",
       "refs": [],
       "file": "Fisica/chapters/00_generale.tex",
       "line": 5
@@ -17377,30 +17377,90 @@
       "type": "Definizione",
       "env": "defn",
       "title": null,
-      "label": "f1_defn_campioni_spazio_tempo",
+      "label": "f1_defn_secondo",
       "number": "1.2",
       "page": 5,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Si definisce il \\textbf{secondo} come la durata di $9\\,192\\,631\\,770$ periodi della radiazione corrispondente alla transizione tra due livelli iperfini dello stato fondamentale dell'atomo di cesio-133. \nSi definisce il \\textbf{metro} come la distanza percorsa dalla luce nel vuoto in una frazione di tempo pari a $1/c_0$, con $c_0 = 299\\,792\\,458 \\, \\mathrm{m/s} \\approx 3 \\cdot 10^8 \\, \\mathrm{m/s}$.",
+      "body": "Un secondo è la durata di $9\\,192\\,631\\,770$ periodi della radiazione emessa dall'atomo di cesio-133.",
       "refs": [],
       "file": "Fisica/chapters/00_generale.tex",
-      "line": 24
+      "line": 22
     },
     {
       "course": "fisica",
       "type": "Definizione",
       "env": "defn",
       "title": null,
-      "label": "f1_defn_grandezze_cinematiche_dinamiche",
+      "label": "f1_defn_metro",
       "number": "1.3",
       "page": 5,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Siano $s$ lo spazio, $t$ il tempo, $m$ la massa ed $S$ la superficie. Si definiscono le seguenti grandezze derivate:\n\\begin{align*}\n\\text{Velocità: } & v = \\frac{ds}{dt}, \\quad [v] = \\mathrm{m \\cdot s^{-1}} \\\\\n\\text{Accelerazione: } & a = \\frac{dv}{dt}, \\quad [a] = \\mathrm{m \\cdot s^{-2}} \\\\\n\\text{Forza: } & F = ma, \\quad [F] = \\mathrm{kg \\cdot m \\cdot s^{-2}} \\equiv \\mathrm{N} \\text{ (newton)} \\\\\n\\text{Pressione: } & P = \\frac{F}{S}, \\quad [P] = \\mathrm{N \\cdot m^{-2}} \\equiv \\mathrm{Pa} \\text{ (pascal)}\n\\end{align*}",
+      "body": "Un metro è la lunghezza percorsa dalla luce nel vuoto in un tempo $\\frac{1}{c_0} = \\frac{1}{299\\,792\\,458}\\,\\mathrm{s} \\simeq 3.3 \\cdot 10^{-9}\\,\\mathrm{s}$.",
       "refs": [],
       "file": "Fisica/chapters/00_generale.tex",
-      "line": 29
+      "line": 26
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_velocita_unita",
+      "number": "1.4",
+      "page": 5,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "La velocità è\n\\[\nv = \\frac{s}{t}, \\qquad [v] = \\frac{[\\mathrm{m}]}{[\\mathrm{s}]}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/00_generale.tex",
+      "line": 30
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_accelerazione_unita",
+      "number": "1.5",
+      "page": 5,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "L'accelerazione è\n\\[\na = \\frac{v}{t}, \\qquad [a] = \\frac{[\\mathrm{m}]}{[\\mathrm{s}]^2}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/00_generale.tex",
+      "line": 37
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_forza_newton",
+      "number": "1.6",
+      "page": 5,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "La forza è\n\\[\nF = ma, \\qquad [F] = \\frac{[\\mathrm{kg}][\\mathrm{m}]}{[\\mathrm{s}]^2} = [\\mathrm{N}] \\quad \\text{(newton)}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/00_generale.tex",
+      "line": 44
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_pressione_pascal",
+      "number": "1.7",
+      "page": 6,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "La pressione è\n\\[\nP = \\frac{F}{S}, \\qquad [P] = \\frac{[\\mathrm{N}]}{[\\mathrm{m}]^2} = [\\mathrm{Pa}] \\quad \\text{(pascal)}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/00_generale.tex",
+      "line": 51
     },
     {
       "course": "fisica",
@@ -17408,14 +17468,14 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_prodotto_scalare",
-      "number": "1.4",
-      "page": 6,
+      "number": "1.8",
+      "page": 7,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Dati due vettori $\\vec{a}, \\vec{b}$ e sia $\\alpha$ l'angolo tra essi compreso. Il \\textbf{prodotto scalare} è definito come:\n\\[\n\\vec{a} \\cdot \\vec{b} = |\\vec{a}| |\\vec{b}| \\cos \\alpha = a_x b_x + a_y b_y + a_z b_z\n\\]\nSi ha che $\\vec{a} \\cdot \\vec{b} = \\vec{b} \\cdot \\vec{a}$.",
+      "body": "Il prodotto scalare di due vettori $\\vec{a}$ e $\\vec{b}$ che formano un angolo $\\alpha$ è\n\\[\n\\vec{a} \\cdot \\vec{b} = a b \\cos\\alpha = \\vec{b} \\cdot \\vec{a} = a_x b_x + a_y b_y + a_z b_z.\n\\]",
       "refs": [],
       "file": "Fisica/chapters/00_generale.tex",
-      "line": 100
+      "line": 116
     },
     {
       "course": "fisica",
@@ -17423,14 +17483,14 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_prodotto_vettoriale",
-      "number": "1.5",
-      "page": 6,
+      "number": "1.9",
+      "page": 7,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Il \\textbf{prodotto vettoriale} $\\vec{a} \\times \\vec{b}$ è un vettore ortogonale al piano individuato da $\\vec{a}$ e $\\vec{b}$, di modulo:\n\\[\n|\\vec{a} \\times \\vec{b}| = |\\vec{a}| |\\vec{b}| \\sin \\alpha\n\\]\nEsso gode della proprietà anticommutativa ($\\vec{a} \\times \\vec{b} = -\\vec{b} \\times \\vec{a}$) e si calcola mediante il determinante formale:\n\\[\n\\vec{a} \\times \\vec{b} = \n\\begin{vmatrix}\n\\hat{i} & \\hat{j} & \\hat{k} \\\\\na_x & a_y & a_z \\\\\nb_x & b_y & b_z\n\\end{vmatrix}\n\\]\nI versori base soddisfano relazioni del tipo $\\hat{i} \\times \\hat{j} = \\hat{k}$.",
+      "body": "Il prodotto vettoriale di due vettori $\\vec{a}$ e $\\vec{b}$ che formano un angolo $\\alpha$ è il vettore $\\vec{a} \\times \\vec{b}$ ortogonale al piano di $\\vec{a}$ e $\\vec{b}$, di modulo $|\\vec{a} \\times \\vec{b}| = a b \\sin\\alpha$, pari all'area del parallelogramma costruito sui due vettori. In componenti\n\\[\n\\vec{a} \\times \\vec{b} =\n\\begin{vmatrix}\n\\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\\na_x & a_y & a_z \\\\\nb_x & b_y & b_z\n\\end{vmatrix}.\n\\]",
       "refs": [],
       "file": "Fisica/chapters/00_generale.tex",
-      "line": 108
+      "line": 132
     },
     {
       "course": "fisica",
@@ -17438,14 +17498,14 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_derivata_unidimensionale",
-      "number": "1.6",
+      "number": "1.10",
       "page": 7,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Sia $f: \\mathbb{R} \\to \\mathbb{R}$. Si definisce la derivata prima in $x_0$ come:\n\\[\nf'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0}\n\\]",
+      "body": "La derivata di una funzione $f(x)$ nel punto $x_0$ è\n\\[\nf'(x_0) = \\lim_{x_1 \\to x_0} \\frac{f(x_1) - f(x_0)}{x_1 - x_0}.\n\\]",
       "refs": [],
       "file": "Fisica/chapters/00_generale.tex",
-      "line": 127
+      "line": 168
     },
     {
       "course": "fisica",
@@ -17453,14 +17513,14 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_derivata_direzionale",
-      "number": "1.7",
-      "page": 7,
+      "number": "1.11",
+      "page": 8,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Sia $f(x,y)$ una funzione a due variabili e $\\vec{v} = (v_x, v_y)$ un versore. La \\textbf{derivata direzionale} lungo $\\vec{v}$ è:\n\\[\nD_{\\vec{v}}f = \\lim_{h \\to 0} \\frac{f(x_0 + h v_x, y_0 + h v_y) - f(x_0, y_0)}{h}\n\\]",
+      "body": "Sia $\\vec{v} = (v_x, v_y)$ un vettore. La derivata direzionale di $f$ nel punto $(x_0, y_0)$ lungo $\\vec{v}$ è\n\\[\nD_{\\vec{v}} f = \\lim_{h \\to 0} \\frac{f(x_0 + h v_x, y_0 + h v_y) - f(x_0, y_0)}{h}.\n\\]",
       "refs": [],
       "file": "Fisica/chapters/00_generale.tex",
-      "line": 160
+      "line": 202
     },
     {
       "course": "fisica",
@@ -17468,14 +17528,29 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_gradiente",
-      "number": "1.8",
-      "page": 7,
+      "number": "1.12",
+      "page": 8,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Si definiscono le derivate parziali lungo gli assi e l'operatore \\textbf{gradiente} $\\vec{\\nabla}f$:\n\\begin{align*}\n\\frac{\\partial f}{\\partial x} &= \\lim_{x \\to x_0} \\frac{f(x, y_0) - f(x_0, y_0)}{x - x_0}, \\quad \\frac{\\partial f}{\\partial y} = \\lim_{y \\to y_0} \\frac{f(x_0, y) - f(x_0, y_0)}{y - y_0} \\\\\n\\vec{\\nabla}f(x,y) &= \\left( \\frac{\\partial f}{\\partial x}, \\frac{\\partial f}{\\partial y} \\right)\n\\end{align*}\nSussiste la relazione $D_{\\vec{v}}f = \\vec{\\nabla}f \\cdot \\hat{v}$.",
+      "body": "Il gradiente di $f(x, y)$ è il vettore delle derivate parziali\n\\[\n\\vec{\\nabla} f(x, y) = \\left( \\frac{\\partial f}{\\partial x}, \\frac{\\partial f}{\\partial y} \\right),\n\\]\n\\[\n\\frac{\\partial f}{\\partial x} = \\lim_{x_1 \\to x_0} \\frac{f(x_1, y_0) - f(x_0, y_0)}{x_1 - x_0}, \\qquad \\frac{\\partial f}{\\partial y} = \\lim_{y_1 \\to y_0} \\frac{f(x_0, y_1) - f(x_0, y_0)}{y_1 - y_0}.\n\\]",
       "refs": [],
       "file": "Fisica/chapters/00_generale.tex",
-      "line": 167
+      "line": 209
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": null,
+      "label": "f1_prop_derivata_direzionale_gradiente",
+      "number": "1.1",
+      "page": 8,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "La derivata direzionale lungo $\\vec{v}$ è il prodotto scalare del gradiente per il versore di $\\vec{v}$:\n\\[\nD_{\\vec{v}} f = \\vec{\\nabla} f \\cdot \\hat{v}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/00_generale.tex",
+      "line": 226
     },
     {
       "course": "fisica",
@@ -17483,14 +17558,14 @@
       "env": "prop",
       "title": null,
       "label": "f1_prop_differenziale_totale",
-      "number": "1.1",
-      "page": 8,
+      "number": "1.2",
+      "page": 9,
       "noAnki": false,
       "fondamentale": false,
-      "body": "L'operatore $\\vec{\\nabla}$ in coordinate cartesiane è definito come $\\vec{\\nabla} \\equiv \\left( \\frac{\\partial}{\\partial x}, \\frac{\\partial}{\\partial y}, \\frac{\\partial}{\\partial z} \\right)$. \nIl differenziale esatto della funzione scalare $f$ si esprime come prodotto scalare tra il gradiente e lo spostamento infinitesimo $d\\vec{l}$:\n\\[\ndf = f(B) - f(A) = \\vec{\\nabla}f \\cdot d\\vec{l}\n\\]\nA seconda del sistema di coordinate, lo spostamento infinitesimo $d\\vec{l}$ e il gradiente assumono le seguenti forme:\n\\begin{align*}\n& \\text{Cartesiane:} && d\\vec{l} = (dx, dy, dz) \\\\\n& && df = \\frac{\\partial f}{\\partial x} dx + \\frac{\\partial f}{\\partial y} dy + \\frac{\\partial f}{\\partial z} dz \\\\\n& \\text{Polari Sferiche:} && d\\vec{l} = (dr, r d\\theta, r \\sin\\theta d\\gamma) \\\\\n& && \\vec{\\nabla}f = \\left( \\frac{\\partial f}{\\partial r}, \\frac{1}{r} \\frac{\\partial f}{\\partial \\theta}, \\frac{1}{r \\sin\\theta} \\frac{\\partial f}{\\partial \\gamma} \\right) \\\\\n& && df = \\frac{\\partial f}{\\partial r} dr + \\frac{1}{r} \\frac{\\partial f}{\\partial \\theta} (r d\\theta) + \\frac{1}{r \\sin\\theta} \\frac{\\partial f}{\\partial \\gamma} (r \\sin\\theta d\\gamma) \\\\\n& \\text{Cilindriche:} && d\\vec{l} = (d\\rho, \\rho d\\theta, dz) \\\\\n& && \\vec{\\nabla}f = \\left( \\frac{\\partial f}{\\partial \\rho}, \\frac{1}{\\rho} \\frac{\\partial f}{\\partial \\theta}, \\frac{\\partial f}{\\partial z} \\right)\n\\end{align*}",
+      "body": "Il prodotto scalare del gradiente per lo spostamento infinitesimo è il differenziale di $f$:\n\\[\n\\vec{\\nabla} f \\cdot d\\vec{l} = \\left( \\frac{\\partial f}{\\partial x}\\,\\hat{\\imath} + \\frac{\\partial f}{\\partial y}\\,\\hat{\\jmath} + \\frac{\\partial f}{\\partial z}\\,\\hat{k} \\right) \\cdot \\left( dx\\,\\hat{\\imath} + dy\\,\\hat{\\jmath} + dz\\,\\hat{k} \\right) = \\frac{\\partial f}{\\partial x}\\, dx + \\frac{\\partial f}{\\partial y}\\, dy + \\frac{\\partial f}{\\partial z}\\, dz = df.\n\\]\nIn coordinate polari\n\\[\n\\vec{\\nabla} f \\cdot d\\vec{l} = \\nabla_r f\\, dr + \\nabla_\\theta f\\, r\\, d\\theta + \\nabla_\\varphi f\\, r\\sin\\theta\\, d\\varphi = \\frac{\\partial f}{\\partial r}\\, dr + \\frac{\\partial f}{\\partial \\theta}\\, d\\theta + \\frac{\\partial f}{\\partial \\varphi}\\, d\\varphi,\n\\]\ncon $\\nabla_r f = \\frac{\\partial f}{\\partial r}$, $\\nabla_\\theta f = \\frac{1}{r} \\frac{\\partial f}{\\partial \\theta}$, $\\nabla_\\varphi f = \\frac{1}{r\\sin\\theta} \\frac{\\partial f}{\\partial \\varphi}$. Integrando tra due punti $A$ e $B$:\n\\[\n\\int_A^B \\vec{\\nabla} f \\cdot d\\vec{l} = f(x_B, y_B, z_B) - f(x_A, y_A, z_A) = f(r_B, \\theta_B, \\varphi_B) - f(r_A, \\theta_A, \\varphi_A).\n\\]",
       "refs": [],
       "file": "Fisica/chapters/00_generale.tex",
-      "line": 194
+      "line": 258
     },
     {
       "course": "fisica",
@@ -17498,29 +17573,29 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_elementi_volume",
-      "number": "1.9",
-      "page": 8,
+      "number": "1.13",
+      "page": 9,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Gli elementi di volume $dV$ nei principali sistemi di coordinate sono definiti come segue:\n\\begin{align*}\n& \\text{Cartesiane:} && dV = dx \\, dy \\, dz \\\\\n& \\text{Polari sferiche:} && dV = r^2 \\sin\\theta \\, dr \\, d\\theta \\, d\\gamma \\\\\n& \\text{Cilindriche:} && dV = \\rho \\, d\\rho \\, d\\theta \\, dz\n\\end{align*}",
+      "body": "L'elemento di volume nei tre sistemi di coordinate è\n\\[\ndV = dx\\, dy\\, dz, \\qquad dV = r^2 \\sin\\theta\\, dr\\, d\\theta\\, d\\varphi, \\qquad dV = \\rho\\, d\\rho\\, d\\varphi\\, dz.\n\\]",
       "refs": [],
       "file": "Fisica/chapters/00_generale.tex",
-      "line": 215
+      "line": 275
     },
     {
       "course": "fisica",
       "type": "Definizione",
       "env": "defn",
       "title": null,
-      "label": "f1_defn_legge_oraria_traiettoria",
+      "label": "f1_defn_traiettoria",
       "number": "2.1",
       "page": 11,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Si definisce \\textbf{legge oraria} del moto (o vettore posizione) la funzione vettoriale \n\\[ \\mathbf{r}: \\mathbb{R} \\to \\mathbb{R}^3,\\quad t \\mapsto \\mathbf{r}(t) \\]\nche descrive la posizione di un punto materiale nello spazio rispetto al tempo in un determinato sistema di riferimento.\nSi definisce \\textbf{traiettoria} il luogo geometrico dei punti occupati dal punto materiale durante il suo moto.",
+      "body": "La traiettoria è il luogo dei punti che un oggetto occupa durante il moto.",
       "refs": [],
       "file": "Fisica/chapters/01_cinematica.tex",
-      "line": 6
+      "line": 42
     },
     {
       "course": "fisica",
@@ -17529,13 +17604,13 @@
       "title": null,
       "label": "f1_defn_velocita_istantanea",
       "number": "2.2",
-      "page": 11,
+      "page": 12,
       "noAnki": false,
       "fondamentale": false,
-      "body": "La \\textbf{velocità istantanea} descrive il rapporto tra spazio e tempo istante per istante. In simboli: \n\\[ \\mathbf{v}(\\overline{t}) = \\lim_{} \\]\n\\[\n\\mathbf{v}(t) = \\lim_{d t \\to 0} \\frac{d\\mathbf{r}}{d t} = \\frac{d\\mathbf{r}}{dt}.\n\\]",
+      "body": "La velocità istantanea descrive il rapporto tra spazio e tempo istante per istante:\n\\[\n\\vec{v}(t_1) = \\lim_{t_2 \\to t_1} \\frac{\\vec{r}(t_2) - \\vec{r}(t_1)}{t_2 - t_1} = \\frac{d\\vec{r}}{dt}(t_1).\n\\]\nÈ un vettore tangente alla traiettoria nel punto occupato all'istante $t_1$ e si misura in $\\mathrm{m/s}$.",
       "refs": [],
       "file": "Fisica/chapters/01_cinematica.tex",
-      "line": 43
+      "line": 91
     },
     {
       "course": "fisica",
@@ -17544,88 +17619,88 @@
       "title": null,
       "label": "f1_defn_velocita_media",
       "number": "2.3",
-      "page": 11,
+      "page": 12,
       "noAnki": false,
       "fondamentale": false,
-      "body": "La \\textbf{velocità media} è il rapporto tra lo spostamento e l'intervallo di tempo:\n\\[\n\\mathbf{v} = \\frac{d\\mathbf{r}}{d t}.\n\\]",
+      "body": "La velocità media descrive il rapporto tra spazio e tempo in media:\n\\[\n\\bar{\\vec{v}} = \\frac{\\Delta\\vec{r}}{\\Delta t}.\n\\]",
       "refs": [],
       "file": "Fisica/chapters/01_cinematica.tex",
-      "line": 51
+      "line": 99
     },
     {
       "course": "fisica",
       "type": "Definizione",
       "env": "defn",
       "title": null,
-      "label": "f1_defn_velocita_accelerazione",
+      "label": "f1_defn_accelerazione_istantanea",
       "number": "2.4",
       "page": 12,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Si definiscono le seguenti grandezze vettoriali:\n\\begin{align*}\n\\text{Velocità media:} \\quad & \\bar{\\vec{v}} = \\frac{\\Delta\\mathbf{r}}{\\Delta t} \\\\\n\\text{Velocità istantanea:} \\quad & \\vec{v}(t) = \\frac{d\\mathbf{r}}{dt} \\\\\n\\text{Accelerazione media:} \\quad & \\bar{\\vec{a}} = \\frac{\\Delta\\vec{v}}{\\Delta t} \\\\\n\\text{Accelerazione istantanea:} \\quad & \\vec{a}(t) = \\frac{d\\vec{v}}{dt} = \\frac{d^2\\mathbf{r}}{dt^2}\n\\end{align*}",
+      "body": "L'accelerazione istantanea descrive il rapporto tra velocità e tempo istante per istante:\n\\[\n\\vec{a}(t_1) = \\lim_{t_2 \\to t_1} \\frac{\\vec{v}(t_2) - \\vec{v}(t_1)}{t_2 - t_1} = \\frac{d\\vec{v}}{dt}(t_1),\n\\]\ne si misura in $\\mathrm{m/s^2}$.",
       "refs": [],
       "file": "Fisica/chapters/01_cinematica.tex",
-      "line": 59
+      "line": 106
     },
     {
       "course": "fisica",
       "type": "Definizione",
       "env": "defn",
       "title": null,
-      "label": "f1_defn_moto_rettilineo_uniforme",
+      "label": "f1_defn_accelerazione_media",
       "number": "2.5",
       "page": 12,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Il \\textbf{moto rettilineo uniforme} è caratterizzato da accelerazione nulla. Siano $x_0$ e $t_0$ rispettivamente posizione e tempo iniziali. La legge oraria è:\n\\[\na(t) = 0, \\quad v(t) = v_0, \\quad x(t) = x_0 + v_0(t - t_0)\n\\]",
+      "body": "L'accelerazione media descrive il rapporto tra velocità e tempo in media:\n\\[\n\\bar{\\vec{a}} = \\frac{\\Delta\\vec{v}}{\\Delta t}.\n\\]",
       "refs": [],
       "file": "Fisica/chapters/01_cinematica.tex",
-      "line": 90
-    },
-    {
-      "course": "fisica",
-      "type": "Definizione",
-      "env": "defn",
-      "title": null,
-      "label": "f1_defn_moto_uniformemente_accelerato",
-      "number": "2.6",
-      "page": 12,
-      "noAnki": false,
-      "fondamentale": false,
-      "body": "Il \\textbf{moto uniformemente accelerato} è caratterizzato da accelerazione costante $a_0$. La legge oraria è:\n\\[\na(t) = a_0, \\quad v(t) = v_0 + a_0(t - t_0), \\quad x(t) = x_0 + v_0(t - t_0) + \\frac{1}{2}a_0(t - t_0)^2\n\\]",
-      "refs": [],
-      "file": "Fisica/chapters/01_cinematica.tex",
-      "line": 97
-    },
-    {
-      "course": "fisica",
-      "type": "Definizione",
-      "env": "defn",
-      "title": null,
-      "label": "f1_defn_moto_proiettile",
-      "number": "2.7",
-      "page": 15,
-      "noAnki": false,
-      "fondamentale": false,
-      "body": "Si definisce moto del proiettile il moto bidimensionale di un corpo soggetto unicamente all'accelerazione di gravità $\\vec{g}$. Posto il lancio in $(0,h)$ con velocità iniziale $\\vec{v}_0$ (di componenti $v_{0x} = v_0 \\cos\\alpha$ e $v_{0y} = v_0 \\sin\\alpha$), le equazioni del moto sono:\n\\[\n\\vec{a} = \\begin{cases} a_x = 0 \\\\ a_y = -g \\end{cases}, \\quad \n\\vec{v}(t) = \\begin{cases} v_x(t) = v_{0x} \\\\ v_y(t) = v_{0y} - gt \\end{cases}, \\quad \n\\mathbf{r}(t) = \\begin{cases} x(t) = v_{0x} t \\\\ y(t) = h + v_{0y} t - \\frac{1}{2} g t^2 \\end{cases}\n\\]",
-      "refs": [],
-      "file": "Fisica/chapters/01_cinematica.tex",
-      "line": 253
+      "line": 114
     },
     {
       "course": "fisica",
       "type": "Proposizione",
       "env": "prop",
       "title": null,
-      "label": "f1_prop_traiettoria_proiettile",
+      "label": "f1_prop_moto_rettilineo_uniforme",
       "number": "2.1",
-      "page": 15,
+      "page": 13,
       "noAnki": false,
       "fondamentale": false,
-      "body": "L'equazione della traiettoria nel piano $(x,y)$ si ottiene eliminando il parametro $t = \\frac{x}{v_{0x}}$:\n\\[\ny(x) = h + x \\tan\\alpha - \\frac{g}{2 v_{0}^2 \\cos^2\\alpha} x^2\n\\]\nLe coordinate del vertice della parabola (altezza massima) sono:\n\\[\nx_{\\max} = \\frac{v_{0x} v_{0y}}{g}, \\quad y_{\\max} = h + \\frac{v_{0y}^2}{2g}\n\\]\nLa gittata $D$ (distanza orizzontale per cui $y=0$) si calcola come:\n\\[\nD = v_{0x} \\frac{v_{0y} + \\sqrt{v_{0y}^2 + 2hg}}{g}\n\\]\nNel caso particolare $h=0$, la gittata si riduce a $D = \\frac{v_0^2}{g} \\sin(2\\alpha)$, la quale risulta massima per $\\alpha = \\frac{\\pi}{4}$.",
+      "body": "Nel moto rettilineo uniforme con $x(t_0) = x_0$ si ha\n\\[\n\\begin{cases}\nx(t) = x_0 + v_0 (t - t_0) & \\text{(legge oraria)} \\\\\nv(t) = v_0 \\\\\na = 0\n\\end{cases}\n\\]",
       "refs": [],
       "file": "Fisica/chapters/01_cinematica.tex",
-      "line": 262
+      "line": 170
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": null,
+      "label": "f1_prop_moto_uniformemente_accelerato",
+      "number": "2.2",
+      "page": 13,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Nel moto uniformemente accelerato con $x(t_0) = x_0$ e $v(t_0) = v_0$ si ha\n\\[\n\\begin{cases}\nx(t) = x_0 + v_0 (t - t_0) + \\frac{1}{2} a_0 (t - t_0)^2 & \\text{(legge oraria)} \\\\\nv(t) = v_0 + a_0 (t - t_0) \\\\\na(t) = a_0\n\\end{cases}\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/01_cinematica.tex",
+      "line": 201
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": null,
+      "label": "f1_prop_moto_proiettile",
+      "number": "2.3",
+      "page": 17,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Nel moto del proiettile\n\\[\n\\begin{cases}\na_x = 0 \\\\\na_y = -g\n\\end{cases}\n\\qquad\n\\begin{cases}\nv_x(t) = v_x^0 \\\\\nv_y(t) = v_y^0 - gt\n\\end{cases}\n\\qquad\n\\begin{cases}\nx(t) = v_x^0 t \\\\\ny(t) = h + v_y^0 t - \\frac{1}{2} g t^2\n\\end{cases}\n\\]\nEliminando $t = \\frac{x}{v_x^0}$ si ottiene la traiettoria, una parabola:\n\\[\ny = h + v_y^0 \\frac{x}{v_x^0} - \\frac{1}{2} g \\frac{x^2}{(v_x^0)^2}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/01_cinematica.tex",
+      "line": 417
     },
     {
       "course": "fisica",
@@ -17633,29 +17708,59 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_velocita_angolare",
-      "number": "2.8",
-      "page": 17,
+      "number": "2.6",
+      "page": 21,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Si definisce vettore \\textbf{velocità angolare} $\\vec{\\omega}$ il vettore di modulo $\\dot{\\theta}$, direzione ortogonale al piano di rotazione (coincidente con l'asse di rotazione) e verso determinato dalla regola della mano destra. Sussistono le relazioni:\n\\[\n\\frac{d\\hat{r}}{dt} = \\vec{\\omega} \\times \\hat{r} = \\dot{\\theta}\\hat{\\theta}, \\quad \\frac{d\\hat{\\theta}}{dt} = \\vec{\\omega} \\times \\hat{\\theta} = -\\dot{\\theta}\\hat{r}\n\\]",
+      "body": "Il vettore velocità angolare $\\vec{\\omega}$ ha modulo $\\dot{\\theta}$, direzione ortogonale al piano in cui avviene la rotazione e verso uscente se il punto ruota in senso antiorario, entrante se ruota in senso orario.",
       "refs": [],
       "file": "Fisica/chapters/01_cinematica.tex",
-      "line": 392
+      "line": 655
     },
     {
       "course": "fisica",
       "type": "Proposizione",
       "env": "prop",
       "title": null,
-      "label": "f1_prop_cinematica_polare",
-      "number": "2.2",
-      "page": 18,
+      "label": "f1_prop_moto_circolare_uniforme",
+      "number": "2.4",
+      "page": 21,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Sia data la posizione vettoriale $\\mathbf{r}(t) = r\\hat{r}$. La derivazione rispetto al tempo restituisce la velocità:\n\\[\n\\vec{v} = \\frac{d}{dt}(r\\hat{r}) = \\dot{r}\\hat{r} + r\\dot{\\theta}\\hat{\\theta} = \\dot{r}\\hat{r} + \\vec{\\omega} \\times \\mathbf{r}\n\\]\nDerivando ulteriormente, si ottiene l'espressione rigorosa dell'accelerazione $\\vec{a}$:\n\\begin{align*}\n\\vec{a} &= \\frac{d\\vec{v}}{dt} = \\ddot{r}\\hat{r} + \\dot{r}\\frac{d\\hat{r}}{dt} + \\frac{d\\vec{\\omega}}{dt} \\times \\mathbf{r} + \\vec{\\omega} \\times \\frac{d\\mathbf{r}}{dt} \\\\\n&= \\ddot{r}\\hat{r} + \\dot{r}\\omega\\hat{\\theta} + \\dot{\\omega}\\hat{k} \\times r\\hat{r} + \\vec{\\omega} \\times (\\dot{r}\\hat{r} + \\vec{\\omega} \\times \\mathbf{r}) \\\\\n&= \\ddot{r}\\hat{r} + \\dot{r}\\omega\\hat{\\theta} + \\dot{\\omega}r\\hat{\\theta} + \\dot{r}\\omega\\hat{\\theta} - \\omega^2r\\hat{r}\n\\end{align*}\nRiordinando e raggruppando i termini lungo le componenti radiale e trasversale, si isolano i contributi fisici fondamentali:\n\\[\n\\vec{a} = \\underbrace{\\ddot{r}\\hat{r}}_{\\text{acc. radiale}} + \\underbrace{\\dot{\\omega}r\\hat{\\theta}}_{\\text{acc. trasversale}} + \\underbrace{2\\omega\\dot{r}\\hat{\\theta}}_{\\text{acc. di Coriolis}} - \\underbrace{\\omega^2 r\\hat{r}}_{\\text{acc. centripeta}}\n\\]",
+      "body": "Nel moto circolare uniforme\n\\[\n\\vec{a} = \\vec{a}_c = -\\omega^2 \\vec{r}, \\qquad \\vec{v} = \\vec{\\omega} \\times \\vec{r} = \\omega r\\,\\hat{\\theta}, \\qquad v = \\omega r, \\qquad a_c = \\omega^2 r = \\frac{v^2}{r}.\n\\]\nCon $\\theta(t) = \\omega t + \\theta_0$ la legge oraria è\n\\[\n\\begin{cases}\nx(t) = r\\cos(\\omega t + \\theta_0) \\\\\ny(t) = r\\sin(\\omega t + \\theta_0)\n\\end{cases}\n\\]\nche per $\\theta_0 = 0$ diventa $x(t) = r\\cos(\\omega t)$, $y(t) = r\\sin(\\omega t)$. Il periodo, la frequenza e la pulsazione sono legati da\n\\[\nT = \\frac{2\\pi}{\\omega}, \\qquad \\nu = \\frac{1}{T} = \\frac{\\omega}{2\\pi}, \\qquad \\omega = 2\\pi\\nu.\n\\]",
       "refs": [],
       "file": "Fisica/chapters/01_cinematica.tex",
-      "line": 416
+      "line": 696
+    },
+    {
+      "course": "fisica",
+      "type": "Teorema",
+      "env": "thm",
+      "title": "Principio di inerzia",
+      "label": "f1_thm_principio_inerzia",
+      "number": "3.1",
+      "page": 27,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Un corpo in quiete o in moto rettilineo uniforme rimane nel suo stato di moto finché una forza non lo modifica.",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 17
+    },
+    {
+      "course": "fisica",
+      "type": "Teorema",
+      "env": "thm",
+      "title": "Legge di Newton",
+      "label": "f1_thm_legge_newton",
+      "number": "3.2",
+      "page": 27,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "\\[\n\\vec{F} = m\\vec{a},\n\\]\ndove $m$ è la massa inerziale del corpo.",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 21
     },
     {
       "course": "fisica",
@@ -17664,13 +17769,13 @@
       "title": null,
       "label": "f1_defn_sistema_inerziale",
       "number": "3.1",
-      "page": 23,
+      "page": 28,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Un sistema di riferimento si dice inerziale se e solo se in esso vale il Principio di Inerzia.",
+      "body": "Un sistema di riferimento è inerziale se in esso vale il principio di inerzia.",
       "refs": [],
       "file": "Fisica/chapters/02_dinamica.tex",
-      "line": 54
+      "line": 59
     },
     {
       "course": "fisica",
@@ -17678,14 +17783,29 @@
       "env": "prop",
       "title": null,
       "label": "f1_prop_newton_inerziale",
-      "number": "3.1",
-      "page": 24,
+      "number": "3.3",
+      "page": 28,
       "noAnki": false,
       "fondamentale": false,
-      "body": "In un sistema di riferimento inerziale è valida la Legge di Newton.",
+      "body": "In un sistema inerziale vale la legge di Newton.",
       "refs": [],
       "file": "Fisica/chapters/02_dinamica.tex",
-      "line": 71
+      "line": 75
+    },
+    {
+      "course": "fisica",
+      "type": "Teorema",
+      "env": "thm",
+      "title": "Principio di azione e reazione",
+      "label": "f1_thm_azione_reazione",
+      "number": "3.4",
+      "page": 29,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Dati due corpi isolati $A$ e $B$, se $A$ esercita una forza su $B$, allora $B$ esercita su $A$ una forza uguale e contraria:\n\\[\n\\vec{F}_{BA} = -\\vec{F}_{AB}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 191
     },
     {
       "course": "fisica",
@@ -17694,13 +17814,28 @@
       "title": null,
       "label": "f1_defn_quantita_moto",
       "number": "3.2",
-      "page": 25,
+      "page": 30,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Si definisce quantità di moto il vettore $\\vec{P} = m\\vec{v}$. L'unità di misura nel SI è il $\\text{N}\\cdot\\text{s}$.",
+      "body": "La quantità di moto di un punto materiale è $\\vec{p} = m\\vec{v}$.",
       "refs": [],
       "file": "Fisica/chapters/02_dinamica.tex",
-      "line": 241
+      "line": 208
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_unita_quantita_moto",
+      "number": "3.3",
+      "page": 30,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "La quantità di moto si misura in $\\mathrm{N\\,s}$.",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 232
     },
     {
       "course": "fisica",
@@ -17708,29 +17843,59 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_momento_angolare",
-      "number": "3.3",
-      "page": 26,
+      "number": "3.4",
+      "page": 30,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Si definisce momento angolare rispetto a un polo $\\Omega$ il vettore $\\vec{L}_\\Omega = \\mathbf{r} \\times \\vec{P} = \\mathbf{r} \\times m\\vec{v}$. L'unità di misura nel SI è il $\\text{N}\\cdot\\text{m}\\cdot\\text{s}$. Il momento meccanico $\\vec{M}_\\Omega = \\mathbf{r} \\times \\vec{F}$ si misura in $\\text{N}\\cdot\\text{m}$.",
+      "body": "Il momento angolare di un punto materiale rispetto al polo $\\Omega$ è\n\\[\n\\vec{L}_\\Omega = \\vec{r}\\,' \\times \\vec{p} = \\vec{r}\\,' \\times m\\vec{v},\n\\]\ndove $\\vec{r}\\,' = \\vec{r} - \\vec{r}_\\Omega$ è la posizione del punto rispetto al polo.",
       "refs": [],
       "file": "Fisica/chapters/02_dinamica.tex",
-      "line": 264
+      "line": 238
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": null,
+      "label": "f1_prop_momento_meccanico",
+      "number": "3.5",
+      "page": 31,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Il momento meccanico rispetto al polo $\\Omega$, di velocità $\\vec{v}_\\Omega$, è legato al momento angolare da\n\\[\n\\vec{M}_\\Omega = \\frac{d\\vec{L}_\\Omega}{dt} + \\vec{v}_\\Omega \\times \\vec{p}.\n\\]\nSe il polo è fermo, $\\vec{v}_\\Omega = \\vec{0}$, si ha $\\vec{M}_\\Omega = \\frac{d\\vec{L}_\\Omega}{dt}$.",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 268
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_unita_momenti",
+      "number": "3.5",
+      "page": 31,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Il momento meccanico si misura in $\\mathrm{N\\,m}$, il momento angolare in $\\mathrm{N\\,m\\,s}$.",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 300
     },
     {
       "course": "fisica",
       "type": "Teorema",
       "env": "thm",
-      "title": "Teorema dell'Impulso",
+      "title": "Teorema dell'impulso",
       "label": "f1_thm_impulso",
-      "number": "3.2",
-      "page": 27,
+      "number": "3.6",
+      "page": 32,
       "noAnki": false,
       "fondamentale": false,
-      "body": "L'impulso $\\vec{I}$ generato da una forza $\\vec{F}(t)$ in un intervallo di tempo $\\Delta t$ è pari alla variazione della quantità di moto del sistema.\n\\begin{center}\n\\begin{tikzpicture}[>=stealth, scale=0.9]\n    \\draw[->] (-1,0) -- (6,0) node[right] {$t$};\n    \\draw[->] (0,-0.5) -- (0,4) node[left] {$F$};\n    \n    \\fill[blue!10] (1.5,0) plot[smooth, tension=0.7] coordinates {(1.5,0.1) (2.5, 3.5) (3.5,0.1)} -- cycle;\n    \\draw[thick, blue] plot[smooth, tension=0.7] coordinates {(0.5,0.1) (1.5, 0.1) (2.5, 3.5) (3.5, 0.1) (4.5, 0.1)};\n    \n    \\draw[dashed] (1.5, 0.1) -- (1.5, -0.1);\n    \\draw[dashed] (3.5, 0.1) -- (3.5, -0.1);\n    \\draw[<->] (1.5, -0.3) -- (3.5, -0.3) node[midway, below] {$\\Delta t$};\n    \\draw[<-] (2.6, 3.5) -- (4, 3.5) node[right] {Forza Impulsiva};\n\\end{tikzpicture}\n\\end{center}\nDimostrazione per integrazione dell'equazione del moto:\n\\[\n\\vec{F}(t) = \\frac{d\\vec{P}}{dt} \\implies \\int_0^{\\Delta t} \\vec{F}(t) dt = \\int_0^{\\Delta t} d\\vec{P} = \\vec{P}_f - \\vec{P}_i \\implies \\vec{I} = \\vec{P}_f - \\vec{P}_i.\n\\]\nIl termine $\\frac{\\vec{P}_f - \\vec{P}_i}{\\Delta t}$ rappresenta il valore medio della forza nell'intervallo temporale.",
+      "body": "Da $\\vec{F}(t) = \\frac{d\\vec{p}}{dt}$ si ha\n\\[\n\\int_0^{\\Delta t} \\vec{F}(t)\\, dt = \\int_0^{\\Delta t} d\\vec{p} = \\vec{p}_f - \\vec{p}_i.\n\\]\nL'integrale è l'impulso della forza, $\\vec{I} = \\vec{p}_f - \\vec{p}_i$, e $\\frac{\\vec{p}_f - \\vec{p}_i}{\\Delta t}$ è il valore medio della forza nell'intervallo.",
       "refs": [],
       "file": "Fisica/chapters/02_dinamica.tex",
-      "line": 321
+      "line": 318
     },
     {
       "course": "fisica",
@@ -17738,14 +17903,14 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_corpo_elastico",
-      "number": "3.4",
-      "page": 27,
+      "number": "3.6",
+      "page": 32,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Un corpo si definisce perfettamente elastico se, al cessare della forza deformante, riacquista l'esatta configurazione geometrica iniziale.",
+      "body": "Un corpo è perfettamente elastico se, rimuovendo una forza che tende ad alterarne la forma, ritorna alla forma iniziale.",
       "refs": [],
       "file": "Fisica/chapters/02_dinamica.tex",
-      "line": 346
+      "line": 328
     },
     {
       "course": "fisica",
@@ -17753,14 +17918,29 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_corpo_anelastico",
-      "number": "3.5",
-      "page": 28,
+      "number": "3.7",
+      "page": 32,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Un corpo si definisce perfettamente anelastico (o plastico) se conserva permanentemente la deformazione impressa.",
+      "body": "Un corpo è perfettamente anelastico se, rimuovendo una forza che tende ad alterarne la forma, rimane nella nuova forma.",
       "refs": [],
       "file": "Fisica/chapters/02_dinamica.tex",
-      "line": 350
+      "line": 332
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": "Legge di Hooke",
+      "label": "f1_prop_legge_hooke",
+      "number": "3.7",
+      "page": 32,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "La forza elastica di una molla di lunghezza a riposo $l_0$, portata alla lunghezza $x$, è\n\\[\nF_e = -k(x - l_0),\n\\]\ndove $k$ è la costante elastica. Se $x > l_0$ (allungamento) $F_e < 0$; se $x < l_0$ (compressione) $F_e > 0$.",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 370
     },
     {
       "course": "fisica",
@@ -17768,89 +17948,29 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_costante_elastica",
-      "number": "3.6",
-      "page": 28,
-      "noAnki": false,
-      "fondamentale": false,
-      "body": "La costante elastica $k$ si misura in $\\text{N/m}$.",
-      "refs": [],
-      "file": "Fisica/chapters/02_dinamica.tex",
-      "line": 425
-    },
-    {
-      "course": "fisica",
-      "type": "Definizione",
-      "env": "defn",
-      "title": null,
-      "label": "f1_defn_forza_centrifuga",
-      "number": "3.7",
-      "page": 42,
-      "noAnki": false,
-      "fondamentale": false,
-      "body": "Si definisce forza centrifuga il termine $\\vec{F}_C = -m\\vec{a}_C = m\\omega^2 r \\hat{r}$.",
-      "refs": [],
-      "file": "Fisica/chapters/02_dinamica.tex",
-      "line": 1415
-    },
-    {
-      "course": "fisica",
-      "type": "Definizione",
-      "env": "defn",
-      "title": null,
-      "label": "f1_defn_forza_coriolis",
       "number": "3.8",
-      "page": 42,
+      "page": 33,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Si definisce forza di Coriolis il termine $\\vec{F}_{COR} = -m\\vec{a}_{COR}$.",
+      "body": "La costante elastica si misura in $\\mathrm{N/m}$.",
       "refs": [],
       "file": "Fisica/chapters/02_dinamica.tex",
-      "line": 1418
+      "line": 397
     },
     {
       "course": "fisica",
-      "type": "Definizione",
-      "env": "defn",
-      "title": null,
-      "label": "f1_defn_energia_cinetica",
-      "number": "4.1",
-      "page": 47,
+      "type": "Proposizione",
+      "env": "prop",
+      "title": "Legge di gravitazione universale",
+      "label": "f1_prop_gravitazione_universale",
+      "number": "3.8",
+      "page": 39,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Si definisce energia cinetica la grandezza scalare $T = \\frac{1}{2}mv^2$.",
+      "body": "\\[\n\\vec{F}_G = -G\\, \\frac{m_1 m_2}{r^2}\\, \\hat{r} = -G\\, \\frac{m_1 m_2}{r^3}\\, \\vec{r},\n\\]\ndove $G = 6.67 \\times 10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$ è la costante di gravitazione universale.",
       "refs": [],
-      "file": "Fisica/chapters/03_lavoroEnergia.tex",
-      "line": 39
-    },
-    {
-      "course": "fisica",
-      "type": "Teorema",
-      "env": "thm",
-      "title": "Teorema delle Forze Vive",
-      "label": "f1_thm_forze_vive",
-      "number": "4.1",
-      "page": 47,
-      "noAnki": false,
-      "fondamentale": false,
-      "body": "Il lavoro totale compiuto dalle forze agenti su un punto materiale è pari alla variazione della sua energia cinetica:\n\\[\n\\mathcal{L}_{AB} = T_B - T_A.\n\\]",
-      "refs": [],
-      "file": "Fisica/chapters/03_lavoroEnergia.tex",
-      "line": 43
-    },
-    {
-      "course": "fisica",
-      "type": "Teorema",
-      "env": "thm",
-      "title": "Conservazione dell'Energia Meccanica",
-      "label": "f1_thm_energia_meccanica",
-      "number": "4.2",
-      "page": 48,
-      "noAnki": false,
-      "fondamentale": false,
-      "body": "Se il sistema è soggetto unicamente a forze conservative, definendo l'energia meccanica totale $E = T + U$, si ha che l'energia si conserva.\nDimostrazione:\n\\[\n\\mathcal{L}_{AB} = T_B - T_A = U_A - U_B \\implies T_A + U_A = T_B + U_B \\implies E_A = E_B.\n\\]",
-      "refs": [],
-      "file": "Fisica/chapters/03_lavoroEnergia.tex",
-      "line": 92
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 736
     },
     {
       "course": "fisica",
@@ -17858,14 +17978,29 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_campo_gravitazionale",
-      "number": "5.1",
-      "page": 58,
+      "number": "3.9",
+      "page": 40,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Si definisce campo gravitazionale generato da una massa puntiforme $m_1$ in un punto individuato dal vettore posizione $\\mathbf{r}$ (assumendo $m_1$ nell'origine) il vettore:\n\\[\n\\vec{g}(\\mathbf{r}) = -G\\frac{m_1}{r^2} \\hat{r} = -G\\frac{m_1}{r^3} \\mathbf{r}.\n\\]",
+      "body": "Il campo gravitazionale generato da una massa puntiforme $m_1$, posta nell'origine, è\n\\[\n\\vec{g}(\\vec{r}) = -G\\, \\frac{m_1}{r^2}\\, \\hat{r} = -G\\, \\frac{m_1}{r^3}\\, \\vec{r}.\n\\]",
       "refs": [],
-      "file": "Fisica/chapters/04_gravitazione.tex",
-      "line": 116
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 835
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_flusso",
+      "number": "3.10",
+      "page": 41,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Il flusso di un campo vettoriale $\\vec{v}$ attraverso l'elemento di superficie $d\\vec{S} = \\hat{n}\\, dS$ e attraverso una superficie $S$ sono\n\\[\nd\\Phi_S(\\vec{v}) = \\vec{v} \\cdot \\hat{n}\\, dS = \\vec{v} \\cdot d\\vec{S}, \\qquad \\Phi_S(\\vec{v}) = \\int_S \\vec{v} \\cdot d\\vec{S}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 876
     },
     {
       "course": "fisica",
@@ -17873,14 +18008,359 @@
       "env": "thm",
       "title": "Teorema di Gauss",
       "label": "f1_thm_gauss_gravitazione",
-      "number": "5.1",
+      "number": "3.9",
+      "page": 42,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Fissata una superficie chiusa $S$, il flusso del campo gravitazionale attraverso $S$ è\n\\[\n\\Phi_S(\\vec{g}) = -4\\pi G \\sum_{i=1}^n m_i = -4\\pi G M^{(int)},\n\\]\ndove la somma è estesa alle $n$ masse interne a $S$ e $M^{(int)}$ è la massa totale racchiusa.",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 957
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": "Piccole oscillazioni",
+      "label": "f1_prop_pendolo",
+      "number": "3.10",
+      "page": 45,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Per piccoli angoli $\\sin\\theta \\simeq \\theta$ e l'equazione del pendolo diventa\n\\[\n\\ddot{\\theta} + \\frac{g}{l}\\, \\theta = 0, \\qquad \\omega^2 = \\frac{g}{l}, \\qquad \\omega = \\sqrt{\\frac{g}{l}}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 1108
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": "Attrito statico",
+      "label": "f1_prop_attrito_statico",
+      "number": "3.11",
+      "page": 47,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Finché il corpo è fermo, la forza di attrito statico (o radente) soddisfa\n\\[\nF_A^S \\le F_A^{MAX} = \\mu_S N,\n\\]\ndove il coefficiente di attrito statico $\\mu_S$ dipende dal corpo e dal piano.",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 1237
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": "Attrito dinamico",
+      "label": "f1_prop_attrito_dinamico",
+      "number": "3.12",
+      "page": 47,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Durante il moto la forza di attrito dinamico vale\n\\[\nF_A^D = \\mu_D N, \\qquad \\mu_D < \\mu_S,\n\\]\ndove $\\mu_D$ è il coefficiente di attrito dinamico.",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 1257
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_forza_centrifuga",
+      "number": "3.11",
+      "page": 53,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "La forza centrifuga è\n\\[\n\\vec{F}_c = -m\\vec{a}_c = m\\omega^2 r\\, \\hat{r}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 1618
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_forza_coriolis",
+      "number": "3.12",
+      "page": 54,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "La forza di Coriolis è\n\\[\n\\vec{F}_{cor} = -m\\vec{a}_{cor}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/02_dinamica.tex",
+      "line": 1648
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_lavoro",
+      "number": "4.1",
       "page": 59,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Fissata una superficie chiusa $S$, il flusso del campo gravitazionale attraverso di essa dipende unicamente dalla massa totale in essa racchiusa:\n\\[\n\\Phi_S(\\vec{g}) = -4\\pi G M^{(int)}.\n\\]",
+      "body": "Il lavoro della forza $\\vec{F}$ lungo la curva $\\gamma$ è l'integrale di linea\n\\[\n\\mathcal{L} = \\int_\\gamma \\vec{F} \\cdot d\\vec{l}.\n\\]",
       "refs": [],
-      "file": "Fisica/chapters/04_gravitazione.tex",
-      "line": 188
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 21
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_energia_cinetica",
+      "number": "4.2",
+      "page": 59,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "L'energia cinetica di un punto materiale è\n\\[\nT = \\frac{1}{2}\\, m v^2.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 36
+    },
+    {
+      "course": "fisica",
+      "type": "Teorema",
+      "env": "thm",
+      "title": "Teorema delle forze vive, o dell'energia cinetica",
+      "label": "f1_thm_forze_vive",
+      "number": "4.1",
+      "page": 59,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Il lavoro della forza risultante lungo $\\gamma$ è uguale alla variazione dell'energia cinetica:\n\\[\n\\mathcal{L}_\\gamma = T_B - T_A.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 43
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_energia_potenziale",
+      "number": "4.3",
+      "page": 60,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Se $\\vec{F} = -\\vec{\\nabla} U$, la funzione $U$ è l'energia potenziale e la forza è detta conservativa.",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 82
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": null,
+      "label": "f1_prop_forza_conservativa",
+      "number": "4.2",
+      "page": 61,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Sia $\\vec{F}$ definita su un dominio semplicemente connesso, cioè un dominio senza buchi. Se\n\\[\n\\frac{\\partial F_x}{\\partial y} = \\frac{\\partial F_y}{\\partial x}, \\qquad \\frac{\\partial F_z}{\\partial x} = \\frac{\\partial F_x}{\\partial z}, \\qquad \\frac{\\partial F_y}{\\partial z} = \\frac{\\partial F_z}{\\partial y},\n\\]\nallora $\\vec{F}$ è conservativa.",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 91
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_energia_meccanica",
+      "number": "4.4",
+      "page": 61,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "L'energia meccanica totale è $E = T + U$.",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 103
+    },
+    {
+      "course": "fisica",
+      "type": "Teorema",
+      "env": "thm",
+      "title": "Conservazione dell'energia meccanica",
+      "label": "f1_thm_energia_meccanica",
+      "number": "4.3",
+      "page": 61,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Se sul corpo agisce un campo di forze conservative, l'energia meccanica totale si conserva.",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 107
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": null,
+      "label": "f1_prop_energia_potenziale_elastica",
+      "number": "4.4",
+      "page": 62,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "La forza elastica è conservativa, con energia potenziale elastica\n\\[\nU = \\frac{1}{2}\\, k x^2.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 162
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": null,
+      "label": "f1_prop_energia_potenziale_gravitazionale",
+      "number": "4.5",
+      "page": 63,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "La forza gravitazionale è conservativa, con energia potenziale gravitazionale\n\\[\nU = -G\\, \\frac{m_1 m_2}{r}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 237
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": null,
+      "label": "f1_prop_energia_potenziale_peso",
+      "number": "4.6",
+      "page": 63,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "La forza peso è conservativa, con energia potenziale\n\\[\nU = mgy.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 267
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_joule",
+      "number": "4.5",
+      "page": 64,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Il lavoro e l'energia si misurano in joule: $[\\mathrm{J}] = [\\mathrm{N}][\\mathrm{m}]$.",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 297
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_equilibrio",
+      "number": "4.6",
+      "page": 64,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Un punto di equilibrio è\n\\begin{itemize}\n    \\item stabile se, spostando di poco la massa, essa tende a tornare nella posizione di equilibrio;\n    \\item instabile se, spostando di poco la massa, essa si allontana dalla posizione di equilibrio;\n    \\item indifferente se, spostando la massa, essa resta sempre in equilibrio.\n\\end{itemize}",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 324
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": null,
+      "label": "f1_prop_stabilita_equilibrio",
+      "number": "4.7",
+      "page": 64,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "I punti di massimo dell'energia potenziale sono punti di equilibrio instabile, i punti di minimo sono punti di equilibrio stabile e i punti di flesso a tangente orizzontale sono punti di equilibrio instabile. Dove il grafico dell'energia potenziale è costante l'equilibrio è indifferente.",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 333
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": "Leggi di Keplero",
+      "label": "f1_prop_leggi_keplero",
+      "number": "4.8",
+      "page": 66,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "\\leavevmode\n\\begin{enumerate}\n    \\item I pianeti si muovono su orbite piane ed ellittiche, di cui il Sole occupa uno dei due fuochi.\n    \\item Il moto ha velocità areolare costante.\n    \\item Il rapporto $\\frac{T^2}{a^3}$ tra il quadrato del periodo di rivoluzione e il cubo del semiasse maggiore è costante.\n\\end{enumerate}",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 448
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_massa_ridotta",
+      "number": "4.7",
+      "page": 67,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "La massa ridotta del sistema dei due corpi è\n\\[\n\\mu = \\frac{m_T m_S}{m_S + m_T}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/03_lavoroEnergia.tex",
+      "line": 477
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_corpo_rigido",
+      "number": "5.1",
+      "page": 75,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Un corpo rigido è un sistema di punti materiali le cui distanze reciproche sono fisse.",
+      "refs": [],
+      "file": "Fisica/chapters/05_corpoRigido.tex",
+      "line": 5
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_gradi_liberta",
+      "number": "5.2",
+      "page": 75,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Il numero di gradi di libertà di un corpo è il numero di informazioni necessarie per descriverne il moto.",
+      "refs": [],
+      "file": "Fisica/chapters/05_corpoRigido.tex",
+      "line": 20
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": null,
+      "label": "f1_prop_gradi_liberta_corpo_rigido",
+      "number": "5.1",
+      "page": 75,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Il numero di gradi di libertà di un corpo rigido è $6$.",
+      "refs": [],
+      "file": "Fisica/chapters/05_corpoRigido.tex",
+      "line": 37
     },
     {
       "course": "fisica",
@@ -17888,89 +18368,134 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_centro_massa",
-      "number": "6.1",
-      "page": 65,
+      "number": "5.3",
+      "page": 76,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Si definisce centro di massa per distribuzioni discrete e continue i rispettivi vettori:\n\\[\n\\mathbf{r}_C = \\frac{\\sum_{i} m_i \\mathbf{r}_i}{\\sum_{i} m_i}, \\qquad \\mathbf{r}_C = \\frac{\\int_V \\mathbf{r} \\rho dV}{\\int_V \\rho dV}.\n\\]",
+      "body": "Il centro di massa di un sistema di masse discrete è il punto individuato da\n\\[\n\\vec{r}_C = \\frac{\\sum_i m_i \\vec{r}_i}{\\sum_i m_i}.\n\\]\nSe le masse sono distribuite in modo continuo con densità $\\rho$,\n\\[\n\\vec{r}_C = \\frac{\\int_V \\rho\\, \\vec{r}\\, dV}{\\int_V \\rho\\, dV}.\n\\]",
       "refs": [],
-      "file": "Fisica/chapters/05_sistemiPunti.tex",
-      "line": 34
+      "file": "Fisica/chapters/05_corpoRigido.tex",
+      "line": 66
     },
     {
       "course": "fisica",
-      "type": "Teorema",
-      "env": "thm",
-      "title": "Primo Teorema di König",
-      "label": "f1_thm_konig_momento_angolare",
-      "number": "6.1",
-      "page": 68,
+      "type": "Proposizione",
+      "env": "prop",
+      "title": "Equazioni cardinali",
+      "label": "f1_prop_equazioni_cardinali",
+      "number": "5.2",
+      "page": 76,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Il momento angolare totale di un sistema è pari alla somma del momento angolare del centro di massa e del momento angolare intrinseco rispetto al centro di massa:\n\\[\n\\vec{L} = \\mathbf{r}_c \\times M \\vec{v}_c + \\vec{L}'\n\\]",
+      "body": "Il moto di un sistema di punti materiali, in particolare di un corpo rigido, è governato dalle equazioni\n\\[\n\\begin{cases}\n\\vec{F}^{(e)} = M \\vec{a}_C \\\\[1mm]\n\\vec{M}^{(e)} = \\dfrac{d\\vec{L}}{dt} + \\vec{v}_O \\times \\vec{P}\n\\end{cases}\n\\]",
       "refs": [],
-      "file": "Fisica/chapters/05_sistemiPunti.tex",
-      "line": 202
-    },
-    {
-      "course": "fisica",
-      "type": "Teorema",
-      "env": "thm",
-      "title": "Secondo Teorema di König",
-      "label": "f1_thm_konig_energia_cinetica",
-      "number": "6.2",
-      "page": 69,
-      "noAnki": false,
-      "fondamentale": false,
-      "body": "L'energia cinetica totale di un sistema è pari alla somma dell'energia cinetica di traslazione del centro di massa e dell'energia cinetica interna:\n\\[\nT = \\frac{1}{2} M v_c^2 + T'\n\\]",
-      "refs": [],
-      "file": "Fisica/chapters/05_sistemiPunti.tex",
-      "line": 218
-    },
-    {
-      "course": "fisica",
-      "type": "Definizione",
-      "env": "defn",
-      "title": null,
-      "label": "f1_defn_impulso",
-      "number": "6.2",
-      "page": 73,
-      "noAnki": false,
-      "fondamentale": false,
-      "body": "Si definisce impulso di una forza $\\vec{f}(t)$ nell'intervallo $[0, t]$ il vettore\n\\[\n\\vec{I} = \\int_0^t \\vec{f}(t)\\, dt.\n\\]",
-      "refs": [],
-      "file": "Fisica/chapters/05_sistemiPunti.tex",
-      "line": 621
+      "file": "Fisica/chapters/05_corpoRigido.tex",
+      "line": 94
     },
     {
       "course": "fisica",
       "type": "Proposizione",
       "env": "prop",
       "title": null,
-      "label": "f1_prop_urto_quantita_moto",
-      "number": "6.3",
-      "page": 74,
+      "label": "f1_prop_equilibrio_corpo_rigido",
+      "number": "5.3",
+      "page": 78,
       "noAnki": false,
       "fondamentale": false,
-      "body": "In un urto la quantità di moto totale del sistema si conserva:\n\\[\n\\Delta\\vec{p}_1 + \\Delta\\vec{p}_2 = \\vec{0} \\iff \\vec{p}_{1i} + \\vec{p}_{2i} = \\vec{p}_{1f} + \\vec{p}_{2f}.\n\\]",
+      "body": "Le condizioni di equilibrio di un corpo rigido sono\n\\[\n\\begin{cases}\n\\vec{F}^{(e)} = \\vec{0} \\\\\n\\vec{M}^{(e)} = \\vec{0}\n\\end{cases}\n\\]",
       "refs": [],
-      "file": "Fisica/chapters/05_sistemiPunti.tex",
-      "line": 637
+      "file": "Fisica/chapters/05_corpoRigido.tex",
+      "line": 208
+    },
+    {
+      "course": "fisica",
+      "type": "Teorema",
+      "env": "thm",
+      "title": "Primo teorema di König",
+      "label": "f1_thm_konig_momento_angolare",
+      "number": "5.4",
+      "page": 82,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Il momento angolare di un sistema è la somma del momento angolare del centro di massa, in cui è concentrata tutta la massa, e del momento angolare $\\vec{L}\\,'$ rispetto al centro di massa:\n\\[\n\\vec{L} = \\vec{r}_C \\times M\\vec{v}_C + \\vec{L}\\,'.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/05_corpoRigido.tex",
+      "line": 427
+    },
+    {
+      "course": "fisica",
+      "type": "Teorema",
+      "env": "thm",
+      "title": "Secondo teorema di König",
+      "label": "f1_thm_konig_energia_cinetica",
+      "number": "5.5",
+      "page": 82,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "L'energia cinetica di un sistema è la somma dell'energia cinetica del centro di massa e dell'energia cinetica $T'$ rispetto al centro di massa:\n\\[\nT = \\frac{1}{2}\\, M v_C^2 + T'.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/05_corpoRigido.tex",
+      "line": 442
     },
     {
       "course": "fisica",
       "type": "Definizione",
       "env": "defn",
       "title": null,
-      "label": "f1_defn_urto_elastico",
-      "number": "6.3",
-      "page": 74,
+      "label": "f1_defn_matrice_inerzia",
+      "number": "5.4",
+      "page": 88,
       "noAnki": false,
       "fondamentale": false,
-      "body": "Un urto si dice elastico se si conserva anche l'energia cinetica totale $T$:\n\\[\n\\begin{cases}\n\\vec{p}_{1i} + \\vec{p}_{2i} = \\vec{p}_{1f} + \\vec{p}_{2f} \\\\\nT_{1i} + T_{2i} = T_{1f} + T_{2f}\n\\end{cases}\n\\]",
+      "body": "Il momento angolare di un corpo rigido è legato alla velocità angolare dalla matrice d'inerzia:\n\\[\n\\begin{pmatrix} L_x \\\\ L_y \\\\ L_z \\end{pmatrix}\n=\n\\begin{pmatrix}\nI_{xx} & I_{xy} & I_{xz} \\\\\nI_{yx} & I_{yy} & I_{yz} \\\\\nI_{zx} & I_{zy} & I_{zz}\n\\end{pmatrix}\n\\begin{pmatrix} \\omega_x \\\\ \\omega_y \\\\ \\omega_z \\end{pmatrix}.\n\\]\n$I_{xx}$, $I_{yy}$, $I_{zz}$ sono detti momenti di inerzia; $I_{xy}$, $I_{xz}$, $I_{yz}$ sono detti prodotti di inerzia.",
       "refs": [],
-      "file": "Fisica/chapters/05_sistemiPunti.tex",
-      "line": 644
+      "file": "Fisica/chapters/05_corpoRigido.tex",
+      "line": 883
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_assi_principali_inerzia",
+      "number": "5.5",
+      "page": 88,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Gli assi principali di inerzia sono gli assi $u$, $v$, $w$ in cui la matrice d'inerzia è diagonale:\n\\[\n\\begin{pmatrix} L_u \\\\ L_v \\\\ L_w \\end{pmatrix}\n=\n\\begin{pmatrix}\nI_{uu} & 0 & 0 \\\\\n0 & I_{vv} & 0 \\\\\n0 & 0 & I_{ww}\n\\end{pmatrix}\n\\begin{pmatrix} \\omega_u \\\\ \\omega_v \\\\ \\omega_w \\end{pmatrix}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/05_corpoRigido.tex",
+      "line": 909
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_momento_inerzia",
+      "number": "5.6",
+      "page": 89,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Il momento d'inerzia di un corpo rispetto a un asse è\n\\[\nI = \\sum_i m_i r_i^2,\n\\]\ndove $r_i$ è la distanza della massa $m_i$ dall'asse; per una distribuzione continua $I = \\int r_\\perp^2\\, dm$.",
+      "refs": [],
+      "file": "Fisica/chapters/05_corpoRigido.tex",
+      "line": 973
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": null,
+      "label": "f1_prop_konig_corpo_rigido",
+      "number": "5.6",
+      "page": 90,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Per un corpo rigido che ruota con velocità angolare $\\vec{\\omega}$ attorno a un asse principale di inerzia passante per il centro di massa, i teoremi di König danno\n\\[\n\\begin{cases}\n\\vec{L} = \\vec{r}_C \\times M\\vec{v}_C + I\\vec{\\omega} \\\\[1mm]\nT = \\dfrac{1}{2}\\, M v_C^2 + \\dfrac{1}{2}\\, I\\omega^2\n\\end{cases}\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/05_corpoRigido.tex",
+      "line": 981
     },
     {
       "course": "fisica",
@@ -17978,14 +18503,59 @@
       "env": "thm",
       "title": "Huygens-Steiner",
       "label": "f1_thm_huygens_steiner",
-      "number": "7.1",
-      "page": 86,
+      "number": "5.7",
+      "page": 95,
       "noAnki": false,
       "fondamentale": false,
       "body": "Il momento d'inerzia di un corpo di massa $M$ rispetto a un asse è uguale al momento d'inerzia rispetto all'asse parallelo passante per il centro di massa, più $M d^2$, dove $d$ è la distanza tra i due assi:\n\\[\nI_O = I_G + M d^2.\n\\]",
       "refs": [],
-      "file": "Fisica/chapters/06_corpoRigido.tex",
-      "line": 565
+      "file": "Fisica/chapters/05_corpoRigido.tex",
+      "line": 1274
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_impulso",
+      "number": "6.1",
+      "page": 101,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Si definisce impulso di una forza $\\vec{f}(t)$ nell'intervallo $[0, t]$ il vettore\n\\[\n\\vec{I} = \\int_0^t \\vec{f}(t)\\, dt.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/06_urti.tex",
+      "line": 5
+    },
+    {
+      "course": "fisica",
+      "type": "Proposizione",
+      "env": "prop",
+      "title": null,
+      "label": "f1_prop_urto_quantita_moto",
+      "number": "6.1",
+      "page": 101,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "In un urto la quantità di moto totale del sistema si conserva:\n\\[\n\\Delta\\vec{p}_1 + \\Delta\\vec{p}_2 = \\vec{0} \\iff \\vec{p}_{1i} + \\vec{p}_{2i} = \\vec{p}_{1f} + \\vec{p}_{2f}.\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/06_urti.tex",
+      "line": 21
+    },
+    {
+      "course": "fisica",
+      "type": "Definizione",
+      "env": "defn",
+      "title": null,
+      "label": "f1_defn_urto_elastico",
+      "number": "6.2",
+      "page": 101,
+      "noAnki": false,
+      "fondamentale": false,
+      "body": "Un urto si dice elastico se si conserva anche l'energia cinetica totale $T$:\n\\[\n\\begin{cases}\n\\vec{p}_{1i} + \\vec{p}_{2i} = \\vec{p}_{1f} + \\vec{p}_{2f} \\\\\nT_{1i} + T_{2i} = T_{1f} + T_{2f}\n\\end{cases}\n\\]",
+      "refs": [],
+      "file": "Fisica/chapters/06_urti.tex",
+      "line": 28
     },
     {
       "course": "fisica",
@@ -17993,8 +18563,8 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_pressione",
-      "number": "8.1",
-      "page": 91,
+      "number": "7.1",
+      "page": 105,
       "noAnki": false,
       "fondamentale": false,
       "body": "Si definisce pressione il rapporto tra la componente normale della forza esercitata su una superficie e l'area della superficie:\n\\[\nP = \\frac{dF_N}{dS}, \\qquad [P] = \\mathrm{Pa} = \\frac{\\mathrm{N}}{\\mathrm{m^2}}.\n\\]",
@@ -18008,8 +18578,8 @@
       "env": "prop",
       "title": "Legge di Pascal",
       "label": "f1_prop_legge_pascal",
-      "number": "8.1",
-      "page": 91,
+      "number": "7.1",
+      "page": 105,
       "noAnki": false,
       "fondamentale": false,
       "body": "In un fluido in quiete la pressione agisce in modo uguale in tutte le direzioni ed è perpendicolare alla superficie sulla quale si esercita.",
@@ -18023,8 +18593,8 @@
       "env": "prop",
       "title": "Equazioni della statica dei fluidi",
       "label": "f1_prop_statica_fluidi",
-      "number": "8.2",
-      "page": 92,
+      "number": "7.2",
+      "page": 106,
       "noAnki": false,
       "fondamentale": false,
       "body": "In un fluido in quiete di densità $\\rho$, soggetto alle forze di volume $\\vec{G}$ per unità di massa,\n\\[\n\\frac{\\partial P}{\\partial x} = \\rho G_x, \\qquad \\frac{\\partial P}{\\partial y} = \\rho G_y, \\qquad \\frac{\\partial P}{\\partial z} = \\rho G_z.\n\\]",
@@ -18038,8 +18608,8 @@
       "env": "thm",
       "title": "Legge di Stevino",
       "label": "f1_thm_stevino",
-      "number": "8.3",
-      "page": 92,
+      "number": "7.3",
+      "page": 106,
       "noAnki": false,
       "fondamentale": false,
       "body": "In un fluido incomprimibile in quiete nel campo di gravità, se il punto $A$ si trova a una profondità $h$ sotto il punto $B$,\n\\[\nP_A = P_B + \\rho g h.\n\\]",
@@ -18053,8 +18623,8 @@
       "env": "prop",
       "title": "Equazione di continuità",
       "label": "f1_prop_continuita",
-      "number": "8.4",
-      "page": 95,
+      "number": "7.4",
+      "page": 109,
       "noAnki": false,
       "fondamentale": false,
       "body": "In un fluido incomprimibile in moto stazionario la portata in volume è costante lungo il condotto:\n\\[\nS_1 v_1 = S_2 v_2, \\qquad Q = S v = \\text{costante}.\n\\]",
@@ -18068,8 +18638,8 @@
       "env": "thm",
       "title": "Teorema di Bernoulli",
       "label": "f1_thm_bernoulli",
-      "number": "8.5",
-      "page": 96,
+      "number": "7.5",
+      "page": 110,
       "noAnki": false,
       "fondamentale": false,
       "body": "Lungo un tubo di flusso di un fluido ideale in moto stazionario\n\\[\nP_1 + \\rho g z_1 + \\frac{1}{2} \\rho v_1^2 = P_2 + \\rho g z_2 + \\frac{1}{2} \\rho v_2^2, \\qquad P + \\rho g z + \\frac{1}{2} \\rho v^2 = \\text{costante}.\n\\]",
@@ -18083,8 +18653,8 @@
       "env": "thm",
       "title": "Legge di Poiseuille",
       "label": "f1_thm_poiseuille",
-      "number": "8.6",
-      "page": 98,
+      "number": "7.6",
+      "page": 112,
       "noAnki": false,
       "fondamentale": false,
       "body": "La portata di un liquido di viscosità $\\eta$ in un condotto cilindrico di raggio $R$ e lunghezza $l$, ai cui estremi c'è la differenza di pressione $\\Delta P$, è\n\\[\nQ = \\frac{\\pi}{8}\\, \\frac{\\Delta P R^4}{\\eta l}.\n\\]",
@@ -18098,8 +18668,8 @@
       "env": "prop",
       "title": null,
       "label": "f1_prop_energia_cinetica_media",
-      "number": "9.1",
-      "page": 100,
+      "number": "8.1",
+      "page": 114,
       "noAnki": false,
       "fondamentale": false,
       "body": "L'energia cinetica media delle molecole di un gas ideale è proporzionale alla temperatura assoluta:\n\\[\nK_m = \\frac{3}{2}\\, k T, \\qquad k = \\frac{R}{N_A} = 1.38 \\cdot 10^{-23}\\,\\mathrm{J/K},\n\\]\ndove $k$ è la \\textbf{costante di Boltzmann}.",
@@ -18113,8 +18683,8 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_calorimetro",
-      "number": "9.1",
-      "page": 103,
+      "number": "8.1",
+      "page": 117,
       "noAnki": false,
       "fondamentale": false,
       "body": "Il \\textbf{calorimetro} è lo strumento che si usa per la misura del calore $Q$. Il calore si misura anche in calorie, con\n\\[\n1\\,\\mathrm{cal} = 4.186\\,\\mathrm{J}.\n\\]",
@@ -18128,8 +18698,8 @@
       "env": "thm",
       "title": "Primo principio della termodinamica",
       "label": "f1_thm_primo_principio",
-      "number": "9.2",
-      "page": 104,
+      "number": "8.2",
+      "page": 118,
       "noAnki": false,
       "fondamentale": false,
       "body": "In una trasformazione da uno stato $A$ a uno stato $B$\n\\[\nQ - L = \\Delta U = U(B) - U(A),\n\\]\ne in forma infinitesima $\\delta Q - \\delta L = dU$.",
@@ -18143,8 +18713,8 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_calore_specifico",
-      "number": "9.2",
-      "page": 106,
+      "number": "8.2",
+      "page": 120,
       "noAnki": false,
       "fondamentale": false,
       "body": "Il \\textbf{calore specifico} $c$ di una sostanza è la quantità di calore che va fornita alla massa unitaria per innalzarne di $1\\,^\\circ\\mathrm{C}$ la temperatura:\n\\[\nc = \\frac{1}{m}\\, \\frac{\\delta Q}{dT} = \\frac{1}{m}\\, \\frac{dU}{dT}.\n\\]\nLa quantità $C = mc$ è la \\textbf{capacità termica} del corpo.",
@@ -18158,8 +18728,8 @@
       "env": "prop",
       "title": "Relazione di Mayer",
       "label": "f1_prop_mayer",
-      "number": "9.3",
-      "page": 108,
+      "number": "8.3",
+      "page": 122,
       "noAnki": false,
       "fondamentale": false,
       "body": "Per un gas perfetto $c_P - c_V = R$, quindi\n\\[\nc_P = \\frac{5}{2} R \\ \\text{(monoatomico)}, \\qquad c_P = \\frac{7}{2} R \\ \\text{(biatomico)}, \\qquad c_P = 4R \\ \\text{(poliatomico)}.\n\\]",
@@ -18173,8 +18743,8 @@
       "env": "prop",
       "title": "Equazioni dell'adiabatica",
       "label": "f1_prop_adiabatica",
-      "number": "9.4",
-      "page": 108,
+      "number": "8.4",
+      "page": 122,
       "noAnki": false,
       "fondamentale": false,
       "body": "In una trasformazione adiabatica reversibile di un gas perfetto\n\\[\nP V^\\gamma = \\text{cost}, \\qquad T V^{\\gamma - 1} = \\text{cost}, \\qquad \\gamma = \\frac{c_P}{c_V},\n\\]\ncon $\\gamma = \\frac{5}{3}$ per un gas monoatomico e $\\gamma = \\frac{7}{5}$ per un gas biatomico.",
@@ -18188,8 +18758,8 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_macchina_termica",
-      "number": "9.3",
-      "page": 110,
+      "number": "8.3",
+      "page": 124,
       "noAnki": false,
       "fondamentale": false,
       "body": "Una \\textbf{macchina termica} è un sistema che, compiendo trasformazioni cicliche, assorbe il calore $Q_{ass}$ da una sorgente calda a temperatura $T_C$, cede il calore $Q_{ced}$ a una sorgente fredda a temperatura $T_F$ e produce il lavoro\n\\[\nL = Q_{ass} - Q_{ced}.\n\\]",
@@ -18203,8 +18773,8 @@
       "env": "thm",
       "title": "Secondo principio della termodinamica",
       "label": "f1_thm_secondo_principio",
-      "number": "9.5",
-      "page": 111,
+      "number": "8.5",
+      "page": 125,
       "noAnki": false,
       "fondamentale": false,
       "body": "Il secondo principio si può enunciare nei due modi seguenti.\n\\begin{itemize}\n    \\item (\\textbf{Kelvin}) È impossibile realizzare una macchina termica il cui solo risultato sia quello di produrre lavoro scambiando calore con una sola sorgente.\n    \\item (\\textbf{Clausius}) È impossibile realizzare una macchina il cui solo risultato sia quello di trasferire calore da una sorgente fredda a una sorgente calda.\n\\end{itemize}",
@@ -18218,8 +18788,8 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_rendimento",
-      "number": "9.4",
-      "page": 111,
+      "number": "8.4",
+      "page": 125,
       "noAnki": false,
       "fondamentale": false,
       "body": "Il \\textbf{rendimento} di una macchina termica è\n\\[\n\\eta = \\frac{L}{Q_{ass}} = \\frac{Q_{ass} - Q_{ced}}{Q_{ass}} = 1 - \\frac{Q_{ced}}{Q_{ass}}.\n\\]",
@@ -18233,8 +18803,8 @@
       "env": "prop",
       "title": null,
       "label": "f1_prop_rendimento_carnot",
-      "number": "9.6",
-      "page": 112,
+      "number": "8.6",
+      "page": 126,
       "noAnki": false,
       "fondamentale": false,
       "body": "Il rendimento della macchina di Carnot è\n\\[\n\\eta_C = 1 - \\frac{Q_{ced}}{Q_{ass}} = 1 - \\frac{T_F}{T_C}.\n\\]",
@@ -18248,8 +18818,8 @@
       "env": "thm",
       "title": "Teorema di Carnot",
       "label": "f1_thm_carnot",
-      "number": "9.7",
-      "page": 112,
+      "number": "8.7",
+      "page": 126,
       "noAnki": false,
       "fondamentale": false,
       "body": "Tra tutte le macchine che operano tra due sorgenti alle temperature $T_C$ e $T_F$, quelle che eseguono trasformazioni reversibili hanno il rendimento massimo, e tutte le macchine reversibili che operano tra le stesse due sorgenti hanno lo stesso rendimento $\\eta_C = 1 - \\frac{T_F}{T_C}$. Per una macchina reale\n\\[\n\\eta_R \\leq \\eta_C.\n\\]",
@@ -18263,8 +18833,8 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_efficienza_frigorifero",
-      "number": "9.5",
-      "page": 113,
+      "number": "8.5",
+      "page": 127,
       "noAnki": false,
       "fondamentale": false,
       "body": "Il \\textbf{coefficiente di prestazione} (o efficienza) di una macchina frigorifera è\n\\[\n\\varepsilon_F = \\frac{Q_{ass}}{L}.\n\\]",
@@ -18278,8 +18848,8 @@
       "env": "defn",
       "title": null,
       "label": "f1_defn_entropia",
-      "number": "9.6",
-      "page": 114,
+      "number": "8.6",
+      "page": 128,
       "noAnki": false,
       "fondamentale": false,
       "body": "La variazione di \\textbf{entropia} associata allo scambio reversibile del calore $Q$ alla temperatura $T$ è\n\\[\n\\Delta S = \\frac{Q}{T}, \\qquad [S] = \\frac{\\mathrm{J}}{\\mathrm{K}}.\n\\]",
@@ -18293,8 +18863,8 @@
       "env": "prop",
       "title": null,
       "label": "f1_prop_entropia_macchina_reversibile",
-      "number": "9.8",
-      "page": 114,
+      "number": "8.8",
+      "page": 128,
       "noAnki": false,
       "fondamentale": false,
       "body": "In una macchina reversibile l'entropia non varia.",
@@ -18308,8 +18878,8 @@
       "env": "prop",
       "title": null,
       "label": "f1_prop_entropia_macchina_reale",
-      "number": "9.9",
-      "page": 115,
+      "number": "8.9",
+      "page": 129,
       "noAnki": false,
       "fondamentale": false,
       "body": "In una macchina reale l'entropia aumenta. In una qualunque trasformazione irreversibile l'entropia aumenta.",
@@ -18323,8 +18893,8 @@
       "env": "thm",
       "title": null,
       "label": "f1_thm_entropia_universo",
-      "number": "9.10",
-      "page": 115,
+      "number": "8.10",
+      "page": 129,
       "noAnki": false,
       "fondamentale": false,
       "body": "L'entropia dell'universo aumenta ogni qual volta nell'universo avviene una trasformazione irreversibile: l'entropia totale dell'universo è in continuo aumento.",
@@ -18338,8 +18908,8 @@
       "env": "thm",
       "title": null,
       "label": "f1_thm_entropia_variazione",
-      "number": "9.11",
-      "page": 115,
+      "number": "8.11",
+      "page": 129,
       "noAnki": false,
       "fondamentale": false,
       "body": "Lungo una trasformazione reversibile da $A$ a $B$\n\\[\nS(B) - S(A) = \\sum_{i=1}^{N} \\frac{Q_i}{T_i}.\n\\]",
@@ -18353,8 +18923,8 @@
       "env": "prop",
       "title": null,
       "label": "f1_prop_entropia_funzione_stato",
-      "number": "9.12",
-      "page": 115,
+      "number": "8.12",
+      "page": 129,
       "noAnki": false,
       "fondamentale": false,
       "body": "L'entropia è una funzione di stato.",
