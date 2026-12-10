@@ -73,10 +73,11 @@ function toast(text, { action, onAction, sticky = false } = {}) {
 // #/                       home
 // #/dispense[/slug[/pag]]  elenco PDF o visualizzatore
 // #/dispense/slug?ref=thm.1.4  dispensa con quell'enunciato fissato nella colonna dei riferimenti
+// #/cerca[?q=..&corso=..]   ricerca nel testo di tutte le dispense (risultato -> #/dispense/slug/pag?cerca=..)
 // #/enunciati[?q=..]       indice di definizioni e teoremi
 // #/grafo[?corso=..&nodo=..]  grafo 3D delle dipendenze
 // #/docs
-const ROUTES = ['home', 'dispense', 'enunciati', 'grafo', 'docs'];
+const ROUTES = ['home', 'dispense', 'cerca', 'enunciati', 'grafo', 'docs'];
 
 function parseHash() {
     const raw = location.hash.replace(/^#\/?/, '');
@@ -97,6 +98,7 @@ function route() {
     if (name === 'home') library.renderHome();
     if (name === 'dispense') library.renderDispense(args[0], args[1], query);
     if (name === 'enunciati') library.renderEnunciati(query);
+    if (name === 'cerca') library.renderCerca(query);
     if (name === 'grafo') renderGraph(library, query.get('corso'), query.get('nodo'));
     else pauseGraph();
     // lo sfondo e' decorativo: un suo errore non deve mai fermare il resto

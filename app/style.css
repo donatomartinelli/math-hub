@@ -289,6 +289,16 @@ body.reading.study-on .workspace { max-width: 1760px; }
 @media (max-width: 1279px) { .bg-field { opacity: 0.34; -webkit-mask-image: none; mask-image: none; } }
 .topbar, .navbar, .workspace, .footer { position: relative; z-index: 1; }
 
+/* --- CERCA --- */
+.search-group { margin: var(--space-5) 0; }
+.search-group-head { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: baseline; border-bottom: 1px solid var(--line-bright); padding-bottom: var(--space-2); }
+.search-hits { list-style: none; }
+.search-hits li { display: grid; grid-template-columns: 8ch 1fr; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+.search-page { white-space: nowrap; }
+.search-snippet { color: var(--fg-muted); font-size: var(--font-sm); overflow-wrap: anywhere; }
+.search-snippet mark { background: var(--fg); color: var(--bg); padding: 0 2px; }
+@media (max-width: 700px) { .search-hits li { grid-template-columns: 1fr; gap: var(--space-1); } }
+
 /* --- ENUNCIATI --- */
 .stmt-list { list-style: none; }
 .stmt-list li { border-bottom: 1px solid var(--line); }

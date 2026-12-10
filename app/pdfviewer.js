@@ -2,6 +2,8 @@
 // Pagine disegnate solo quando entrano in vista, livello di testo selezionabile, link interni,
 // indice dai segnalibri del PDF, ricerca, zoom e scorciatoie da tastiera.
 // pdf.js 4.10.38 copiato in vendor/ (serve offline e nell'app per Windows)
+import { norm, parseQuery } from './search.js';
+
 const PDFJS_BASE = new URL('./vendor/pdfjs/', import.meta.url).href;
 let pdfjsPromise = null;
 const loadPdfjs = () => pdfjsPromise ||= import(`${PDFJS_BASE}pdf.min.mjs`).then(lib => {
@@ -472,26 +474,30 @@ export class PdfViewer {
     // --- ricerca ----------------------------------------------------------------
     async buildIndex() {
         if (this.index) return this.index;
+        // testo gia' estratto dalla CI (library/search.json): niente da indicizzare qui
+        const given = await this.textSource?.().catch(() => null);
+        if (given && given.length === this.doc?.numPages) return (this.index = given);
         const doc = this.doc, out = [];
         for (let i = 1; i <= doc.numPages; i++) {
             if (doc !== this.doc) return null;
             if (i % 20 === 1) this.searchInfo.textContent = `indicizzo ${i}/${doc.numPages}`;
             const page = await doc.getPage(i);
             const tc = await page.getTextContent();
-            out.push(tc.items.map(t => t.str).join(' ').replace(/\s+/g, ' ').toLowerCase());
+            out.push(norm(tc.items.map(t => t.str).join(' ').replace(/\s+/g, ' ')));
         }
         this.index = out;
         return out;
     }
 
     async search(raw, dir = 1) {
-        const q = raw.trim().toLowerCase();
+        const terms = parseQuery(raw);
+        const q = terms.join(' ');
         if (!q || !this.doc) { this.clearSearch(); return; }
         if (q !== this.query) {
             const index = await this.buildIndex();
             if (!index) return;
-            this.query = q;
-            this.hits = index.flatMap((t, i) => t.includes(q) ? [i + 1] : []);
+            this.query = q; this.terms = terms;
+            this.hits = index.flatMap((t, i) => terms.every(w => t.includes(w)) ? [i + 1] : []);
             this.pages.filter(p => p.rendered).forEach(p => this.highlight(p));
         }
         if (!this.hits.length) { this.searchInfo.textContent = 'nessun risultato'; return; }
@@ -505,7 +511,7 @@ export class PdfViewer {
     }
 
     clearSearch() {
-        this.query = ''; this.hits = []; this.lastQ = undefined; this.hitCursor = 0;
+        this.query = ''; this.terms = []; this.hits = []; this.lastQ = undefined; this.hitCursor = 0;
         this.searchInfo.textContent = '';
         this.pages.forEach(p => p.text.querySelectorAll('.hit').forEach(s => s.classList.remove('hit')));
     }
@@ -514,7 +520,8 @@ export class PdfViewer {
         p.text.querySelectorAll('.hit').forEach(s => s.classList.remove('hit'));
         if (!this.query || !this.hits.includes(p.n)) return;
         for (const span of p.text.querySelectorAll('span')) {
-            if (span.textContent.replace(/\s+/g, ' ').toLowerCase().includes(this.query)) span.classList.add('hit');
+            const t = norm(span.textContent.replace(/\s+/g, ' '));
+            if (this.terms.some(w => t.includes(w))) span.classList.add('hit');
         }
     }
 }

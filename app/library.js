@@ -4,6 +4,7 @@ import { texToHtml, renderMath } from './texlite.js';
 import { PdfViewer } from './pdfviewer.js';
 import { progress } from './progress.js';
 import { RefPanel } from './refs.js';
+import { loadIndex, parseQuery, searchIndex, snippet, norm } from './search.js';
 
 const STUDY_KEY = 'mhStudy';
 
@@ -57,6 +58,11 @@ export class Library {
         const url = new URL(`pdf/${p.file}${p.sha256 ? '?v=' + p.sha256.slice(0, 12) : ''}`, PDF_BASE_URL).href;
         return page ? `${url}#page=${page}` : url;
     }
+    // indice del testo delle dispense (generato dalla CI); la versione nell'URL come per i PDF
+    searchUrl() {
+        const s = this.manifest?.search;
+        return new URL(`${s?.file || 'search.json'}${s?.sha256 ? '?v=' + s.sha256.slice(0, 12) : ''}`, PDF_BASE_URL).href;
+    }
     entries() { return this.catalog?.entries || []; }
 
     // --- HOME -------------------------------------------------------------------
@@ -100,6 +106,7 @@ export class Library {
         root.append(line('help'));
         const help = [
             ['dispense', 'leggi i PDF completi'],
+            ['cerca', 'cerca parole in tutte le dispense'],
             ['enunciati', 'cerca definizioni e teoremi'],
             ['grafo', 'mappa 3D delle dipendenze tra enunciati'],
             ['docs', 'come funziona il sito'],
@@ -186,8 +193,21 @@ export class Library {
             else this.pendingRef = ref;
         }
         this.setStudy(this.study);
+        // la ricerca nel lettore usa il testo gia' estratto dalla CI, se corrisponde a questo PDF
+        this.viewer.textSource = async () => {
+            const idx = await loadIndex(this);
+            const d = idx?.[slug];
+            return d && d.sha256 === p.sha256 ? d.pages.map(x => x.low) : null;
+        };
         // senza pagina nell'indirizzo si riprende da dove eri rimasto
-        this.viewer.open(raw, parseInt(page, 10) || progress.last(slug)?.page || 1);
+        const opening = this.viewer.open(raw, parseInt(page, 10) || progress.last(slug)?.page || 1);
+        // ?cerca=parole (da #/cerca): le parole restano evidenziate e n/Invio passano alle pagine seguenti
+        const cerca = query.get('cerca');
+        if (cerca) opening.then(() => {
+            if (this.viewer.url !== raw) return;
+            this.viewer.searchInput.value = cerca;
+            this.viewer.search(cerca);
+        });
     }
 
     setupViewer(box) {
@@ -266,6 +286,83 @@ export class Library {
             if (pag < pages) nav.append(link(pag + 1, '[ > ]'));
             root.append(nav);
         }
+    }
+
+    // --- CERCA (testo di tutte le dispense) ---------------------------------------
+    async renderCerca(query) {
+        const root = document.getElementById('cerca-body');
+        const form = document.getElementById('cerca-form');
+        const q = (query.get('q') || '').trim();
+        const corso = query.get('corso') || '';
+        if (!form.dataset.ready && this.manifest) this.setupCercaForm(form);
+        if (document.activeElement !== form.q) form.q.value = q;
+        form.corso.value = corso;
+        const token = this.cercaToken = {};
+
+        const pdfs = (this.manifest?.pdfs || []).filter(p => !corso || p.slug === corso);
+        if (!this.manifest) { root.replaceChildren(el('p', { class: 'dim', text: 'manifest dei PDF non disponibile.' })); return; }
+        const terms = parseQuery(q).filter(t => t.length >= 2);
+        if (!terms.length) {
+            const pages = pdfs.reduce((s, p) => s + (p.pages || 0), 0);
+            root.replaceChildren(
+                el('p', { class: 'dim', text: `Cerca nel testo di ${pdfs.length} dispense (${pages} pagine), anche offline.` }),
+                el('p', { class: 'dim small', text: 'Più parole: pagine che le contengono tutte. Tra virgolette: la frase esatta. Maiuscole e accenti non contano.' }),
+                el('ul', { class: 'term-list' }, ...['"spazio vettoriale"', 'weierstrass', 'serie convergente', 'autovalori'].map(x =>
+                    el('li', {}, el('a', { href: `#/cerca?${new URLSearchParams({ q: x })}`, text: x })))));
+            return;
+        }
+        if (!root.querySelector('.search-group')) root.replaceChildren(el('p', { class: 'dim cursor', text: 'carico l\'indice ' }));
+        const idx = await loadIndex(this);
+        if (token !== this.cercaToken) return;
+        if (!idx) {
+            root.replaceChildren(el('p', { class: 'dim', text: 'Indice di ricerca non disponibile: viene generato dalla CI di math-tex alla prossima build (library/search.json). Nel lettore resta la ricerca nel singolo pdf con /.' }));
+            return;
+        }
+        const groups = searchIndex(idx, terms, pdfs.map(p => p.slug)).sort((a, b) => b.hits.length - a.hits.length);
+        const totalPages = groups.reduce((s, g) => s + g.hits.length, 0);
+        const needle = norm(q.replace(/"/g, ''));
+        const stmts = this.entries().filter(e => (!corso || e.course === corso) && [e.title, e.body].some(v => v && norm(v).includes(needle))).length;
+
+        const head = el('p', { class: 'dim small' }, `${totalPages} pagine in ${groups.length} dispense`);
+        if (stmts) head.append(' · ', el('a', { href: `#/enunciati?${new URLSearchParams({ q: q.replace(/"/g, ''), ...(corso ? { corso } : {}) })}`, text: `${stmts} enunciati` }));
+        const out = [head];
+        const LIMIT = corso ? 300 : 12;
+        const qs = encodeURIComponent(q);
+        for (const g of groups) {
+            const p = this.pdf(g.slug);
+            const stale = idx[g.slug].sha256 !== p.sha256;
+            const ul = el('ul', { class: 'search-hits' });
+            for (const h of g.hits.slice(0, LIMIT)) {
+                ul.append(el('li', {},
+                    el('a', { href: `#/dispense/${g.slug}/${h.page}?cerca=${qs}`, class: 'search-page', text: `pag ${h.page}` }),
+                    el('span', { class: 'search-snippet' }, ...snippet(h.text, terms))));
+            }
+            out.push(el('div', { class: 'search-group' },
+                el('div', { class: 'search-group-head' },
+                    el('a', { href: `#/dispense/${g.slug}`, text: `[ ${p.title.toUpperCase()} ]` }),
+                    el('span', { class: 'dim small', text: `${g.hits.length} pagine${stale ? ' · indice di una versione precedente' : ''}` })),
+                ul,
+                g.hits.length > LIMIT ? el('a', { class: 'small', href: `#/cerca?${new URLSearchParams({ q, corso: g.slug })}`, text: `[ tutte le ${g.hits.length} pagine ]` }) : null));
+        }
+        if (!groups.length) out.push(el('p', { class: 'dim', text: 'nessuna pagina contiene tutte le parole.' }));
+        root.replaceChildren(...out);
+    }
+
+    setupCercaForm(form) {
+        form.dataset.ready = '1';
+        for (const p of this.manifest.pdfs) form.corso.append(el('option', { value: p.slug, text: p.title }));
+        const go = (replace) => {
+            const qs = new URLSearchParams();
+            if (form.q.value.trim()) qs.set('q', form.q.value.trim());
+            if (form.corso.value) qs.set('corso', form.corso.value);
+            const target = `#/cerca${qs.toString() ? '?' + qs : ''}`;
+            if (location.hash === target) return;
+            if (replace) location.replace(target); else location.hash = target;
+        };
+        let t;
+        form.q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => go(true), 250); });
+        form.addEventListener('submit', (ev) => { ev.preventDefault(); clearTimeout(t); go(false); });
+        form.corso.addEventListener('change', () => go(false));
     }
 
     // catalogo assente: ancora in caricamento oppure richiesta fallita

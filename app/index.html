@@ -35,6 +35,7 @@
     <nav class="navbar" aria-label="Sezioni">
         <a class="nav-link" data-nav="home" href="#/">~</a>
         <a class="nav-link" data-nav="dispense" href="#/dispense">dispense</a>
+        <a class="nav-link" data-nav="cerca" href="#/cerca">cerca</a>
         <a class="nav-link" data-nav="enunciati" href="#/enunciati">enunciati</a>
         <a class="nav-link" data-nav="grafo" href="#/grafo">grafo</a>
         <a class="nav-link" data-nav="docs" href="#/docs">docs</a>
@@ -59,6 +60,18 @@
                     <aside id="study-refs" class="refs" aria-label="Riferimenti aperti"></aside>
                 </div>
             </div>
+        </section>
+
+        <!-- CERCA -->
+        <section data-route="cerca" class="hidden">
+            <h1 class="section-title">// CERCA NELLE DISPENSE</h1>
+            <form id="cerca-form" class="toolbar" autocomplete="off" role="search">
+                <span class="dim">grep -r</span>
+                <input type="search" name="q" placeholder="parole o &quot;frase esatta&quot;" class="grow" aria-label="Cerca nel testo delle dispense">
+                <select name="corso" aria-label="Dispensa"><option value="">tutte le dispense</option></select>
+                <button class="btn" type="submit">[ CERCA ]</button>
+            </form>
+            <div id="cerca-body"></div>
         </section>
 
         <!-- ENUNCIATI -->
@@ -122,6 +135,12 @@
                    fino al blocco successivo o all'inizio della dimostrazione, e compare come scheda. La scheda più recente è un'anteprima e viene sostituita
                    dalla prossima; [ ○ fissa ] la tiene, anche dopo un riavvio. [ + ] mostra di più (per esempio la dimostrazione), [ p.N ] apre quella pagina,
                    il titolo riduce la scheda. <code>ctrl</code>+clic su un riferimento salta alla pagina come prima. Sul telefono le schede salgono dal basso.</p>
+
+                <h2>cerca</h2>
+                <p>Cerca nel testo di tutte le dispense insieme. Più parole: pagine che le contengono tutte; tra virgolette: la frase esatta;
+                   maiuscole e accenti non contano. Il testo di ogni pagina lo estrae la CI di math-tex (<code>library/search.json</code>, circa 700 KB
+                   compressi) e resta in cache con i PDF, quindi la ricerca funziona offline. Un risultato apre la pagina con le parole evidenziate:
+                   <code>Invio</code> nella casella di ricerca del lettore passa alla pagina successiva che le contiene.</p>
 
                 <h2>enunciati</h2>
                 <p>Cerca tra definizioni, teoremi, proposizioni, lemmi e corollari di tutti i corsi, filtrando per materia e tipo;

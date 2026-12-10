@@ -32,7 +32,9 @@ export async function syncPdfs(library) {
     const wanted = new Map(pdfs.map(p => [library.pdfUrl(p.slug), p]));
     const cache = await caches.open(PDF_CACHE);
 
-    for (const req of await cache.keys()) if (!wanted.has(req.url)) await cache.delete(req);
+    // indice della ricerca: si tiene con i PDF (stesso criterio: versione nell'URL), ma non conta tra le dispense
+    const searchUrl = library.manifest.search?.sha256 ? library.searchUrl() : null;
+    for (const req of await cache.keys()) if (!wanted.has(req.url) && req.url !== searchUrl) await cache.delete(req);
 
     let prev = {};
     try { prev = JSON.parse(localStorage.getItem(VERSIONS_KEY)) || {}; } catch { /* niente */ }
@@ -49,6 +51,10 @@ export async function syncPdfs(library) {
             if (res.ok) await cache.put(url, res);
             offline.set({ saved: offline.state.saved + 1 });
         } catch (err) { console.warn('offline: download fallito', url, err); }
+    }
+    if (searchUrl && navigator.onLine && !(await cache.match(searchUrl))) {
+        try { const res = await fetch(searchUrl); if (res.ok) await cache.put(searchUrl, res); }
+        catch (err) { console.warn('offline: indice di ricerca non scaricato', err); }
     }
     const done = offline.state.saved === wanted.size;
     if (done) localStorage.setItem(VERSIONS_KEY, JSON.stringify(Object.fromEntries(pdfs.map(p => [p.slug, p.sha256]))));

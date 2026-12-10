@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T21:49:47+00:00",
+  "generatedAt": "2026-12-10T20:59:34+00:00",
   "sourceCommit": "e0dfd77dde402c0f138595cbb1934125ad8f0c4e",
   "pdfs": [
     {
@@ -57,5 +57,10 @@
       "sha256": "2f6fea44a85e62c9e0a0b2d42d410c26ac2c098fbec414200f6e31ceba9e9bf2",
       "builtAt": "2026-12-09T21:49:39+00:00"
     }
-  ]
+  ],
+  "search": {
+    "file": "search.json",
+    "bytes": 2391568,
+    "sha256": "7e8422e6f0f68d78074a0b4f7b4042e5a9ec43b90c8695e9674e24db64c49e3c"
+  }
 }
