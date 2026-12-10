@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T20:59:34+00:00",
-  "sourceCommit": "e0dfd77dde402c0f138595cbb1934125ad8f0c4e",
+  "generatedAt": "2026-12-10T21:11:17+00:00",
+  "sourceCommit": "848bfde819474915fa65554e2a9db215f03774fd",
   "pdfs": [
     {
       "slug": "algebra",
@@ -60,7 +60,7 @@
   ],
   "search": {
     "file": "search.json",
-    "bytes": 2391568,
-    "sha256": "7e8422e6f0f68d78074a0b4f7b4042e5a9ec43b90c8695e9674e24db64c49e3c"
+    "bytes": 2428415,
+    "sha256": "a91a504e5784649a502b8da2d3ec26df6d07f34e4ec9897f2fb025dacd6fda04"
   }
 }

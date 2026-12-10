@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T21:49:37+00:00",
-  "sourceCommit": "e0dfd77dde402c0f138595cbb1934125ad8f0c4e",
+  "generatedAt": "2026-12-10T21:11:07+00:00",
+  "sourceCommit": "848bfde819474915fa65554e2a9db215f03774fd",
   "courses": [
     {
       "slug": "algebra",
