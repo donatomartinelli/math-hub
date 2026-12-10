@@ -305,6 +305,23 @@ body.reading.study-on .workspace { max-width: 1760px; }
 .tex-ref { color: var(--fg-muted); }
 .pager { display: flex; gap: var(--space-3); justify-content: center; margin-top: var(--space-4); font-family: var(--font-display); font-size-adjust: .56; font-size: 1.3rem; }
 
+/* --- GRAFO --- */
+.graph-wrap { position: relative; border: 1px solid var(--line); }
+.graph-canvas { width: 100%; height: calc(100vh - 260px); min-height: 420px; overflow: hidden; }
+.graph-panel {
+    position: absolute; top: var(--space-3); right: var(--space-3); width: min(440px, calc(100% - 24px));
+    max-height: calc(100% - 24px); overflow: auto;
+    background: rgba(8, 8, 8, 0.94); border: 1px solid var(--line-bright); padding: var(--space-4);
+}
+.graph-panel .stmt-title { display: block; margin: var(--space-2) 0; color: var(--fg); }
+.graph-panel .stmt-body { padding: 0; }
+.graph-near { margin-top: var(--space-3); font-size: var(--font-sm); }
+.graph-near ul { list-style: none; margin-top: var(--space-1); }
+.graph-near li { padding: 1px 0; }
+.graph-near a { text-decoration: none; color: var(--fg-muted); }
+.graph-near a::before { content: "→ "; color: var(--fg-dim); }
+.graph-near a:hover { color: var(--bg); }
+
 /* --- DOCS --- */
 .docs h2 { font-size: 1.6rem; margin: var(--space-5) 0 var(--space-2); }
 .docs h2:first-child { margin-top: 0; }
@@ -329,4 +346,6 @@ body.reading.study-on .workspace { max-width: 1760px; }
     .pdf-controls { gap: var(--space-2) var(--space-3); }
     .pdf-outline { position: absolute; inset: 0 auto 0 0; width: min(85%, 300px); z-index: 5; }
     .stmt-body { padding-left: var(--space-3); }
+    .graph-canvas { height: 62vh; min-height: 0; }
+    .graph-panel { top: auto; bottom: 0; right: 0; left: 0; width: 100%; max-height: 55%; }
 }

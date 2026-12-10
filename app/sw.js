@@ -2,7 +2,7 @@
 // - guscio dell'app (html, js, css, font, librerie): servito dalla cache e aggiornato in sottofondo
 // - catalog.json e manifest dei PDF: prima la rete, la cache se si e' offline
 // - PDF: dalla cache (l'URL contiene ?v=<sha256>, quindi una versione nuova e' un URL nuovo; li scarica offline.js)
-const SHELL = 'mh-shell-v2';
+const SHELL = 'mh-shell-v3';
 const DATA = 'mh-data';
 const PDF = 'mh-pdf';
 
@@ -13,9 +13,9 @@ const KATEX_FONTS = ['AMS-Regular', 'Caligraphic-Bold', 'Caligraphic-Regular', '
 
 const SHELL_FILES = [
     './', 'index.html', 'style.css', 'manifest.webmanifest',
-    'app.js', 'backdrop.js', 'config.js', 'field.js', 'library.js', 'offline.js', 'pdfviewer.js', 'progress.js', 'refs.js', 'texlite.js',
+    'app.js', 'backdrop.js', 'config.js', 'field.js', 'graph.js', 'library.js', 'offline.js', 'pdfviewer.js', 'progress.js', 'refs.js', 'texlite.js',
     'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
-    'vendor/pdfjs/pdf.min.mjs', 'vendor/pdfjs/pdf.worker.min.mjs',
+    'vendor/pdfjs/pdf.min.mjs', 'vendor/pdfjs/pdf.worker.min.mjs', 'vendor/3d-force-graph/3d-force-graph.min.js',
     'vendor/katex/katex.min.css', 'vendor/katex/katex.min.js', 'vendor/katex/contrib/auto-render.min.js', ...KATEX_FONTS,
     '../fonts/fonts.css', '../fonts/jetbrains-mono-latin-480c06.woff2', '../fonts/jetbrains-mono-latin-ext-ba1653.woff2',
     '../fonts/vt323-latin-bf1924.woff2', '../fonts/vt323-latin-ext-d700ec.woff2',

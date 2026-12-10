@@ -1,6 +1,7 @@
 // MATH-HUB // MAIN APPLICATION CONTROLLER (router a hash + moduli)
 import { Library } from './library.js';
 import { setBackdrop } from './backdrop.js';
+import { renderGraph, pauseGraph } from './graph.js';
 import { offline, install, registerServiceWorker, syncPdfs } from './offline.js';
 
 const library = new Library();
@@ -71,9 +72,11 @@ function toast(text, { action, onAction, sticky = false } = {}) {
 // --- ROUTER ----------------------------------------------------------------------
 // #/                       home
 // #/dispense[/slug[/pag]]  elenco PDF o visualizzatore
+// #/dispense/slug?ref=thm.1.4  dispensa con quell'enunciato fissato nella colonna dei riferimenti
 // #/enunciati[?q=..]       indice di definizioni e teoremi
+// #/grafo[?corso=..&nodo=..]  grafo 3D delle dipendenze
 // #/docs
-const ROUTES = ['home', 'dispense', 'enunciati', 'docs'];
+const ROUTES = ['home', 'dispense', 'enunciati', 'grafo', 'docs'];
 
 function parseHash() {
     const raw = location.hash.replace(/^#\/?/, '');
@@ -92,8 +95,10 @@ function route() {
     document.body.classList.toggle('reading', name === 'dispense' && !!args[0]);
 
     if (name === 'home') library.renderHome();
-    if (name === 'dispense') library.renderDispense(args[0], args[1]);
+    if (name === 'dispense') library.renderDispense(args[0], args[1], query);
     if (name === 'enunciati') library.renderEnunciati(query);
+    if (name === 'grafo') renderGraph(library, query.get('corso'), query.get('nodo'));
+    else pauseGraph();
     // lo sfondo e' decorativo: un suo errore non deve mai fermare il resto
     try { setBackdrop(name, args, query); } catch (err) { console.warn('sfondo', err); }
     window.scrollTo(0, 0);

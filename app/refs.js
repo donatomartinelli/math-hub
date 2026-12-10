@@ -129,9 +129,10 @@ class DocGeometry {
 
 // --- pannello -----------------------------------------------------------------------------
 export class RefPanel {
-    constructor(root, { onGo }) {
+    constructor(root, { onGo, onGraph }) {
         this.root = root;
         this.onGo = onGo;          // (page, top) -> apre la dispensa li'
+        this.onGraph = onGraph;    // (voce del catalogo) -> apre il grafo su quell'enunciato
         this.cards = [];           // [{ dest, extra, pinned, el, ... }]
         this.geo = null; this.doc = null; this.slug = null; this.catalog = []; this.invert = true;
         this.list = el('div', { class: 'refs-list' });
@@ -173,11 +174,17 @@ export class RefPanel {
         this.root.classList.toggle('has-cards', n > 0);
     }
 
+    // voce del catalogo che corrisponde all'ancora (es. "thm.1.4" -> env thm, numero 1.4)
+    entryFor(name, kind, n) {
+        if (typeof name !== 'string') return null;
+        const num = name.slice(name.indexOf('.') + 1);
+        return this.catalog.find(x => x.env === kind && x.number === num) || this.catalog.find(x => x.number === num && x.page === n) || null;
+    }
+
     // titolo: dal catalogo (tipo, numero, titolo), altrimenti dal nome dell'ancora
-    describe(name, kind, n) {
+    describe(name, kind, n, e = this.entryFor(name, kind, n)) {
         if (typeof name !== 'string') return `pag ${n}`;
         const num = name.slice(name.indexOf('.') + 1);
-        const e = this.catalog.find(x => x.number === num && x.page === n) || this.catalog.find(x => x.number === num && x.env === kind);
         if (e) return `${e.type} ${num}${e.title ? ' · ' + e.title : ''}`;
         return `${KINDS[kind] || kind} ${num}`;
     }
@@ -187,7 +194,7 @@ export class RefPanel {
         const doc = this.doc;
         if (!doc) return;
         const existing = this.cards.find(c => JSON.stringify(c.dest) === JSON.stringify(dest));
-        if (existing) { this.list.prepend(existing.el); existing.el.classList.remove('folded'); this.flash(existing); return; }
+        if (existing) { if (pinned && !existing.pinned) this.pin(existing, true); this.list.prepend(existing.el); existing.el.classList.remove('folded'); this.flash(existing); return; }
         try {
             const explicit = typeof dest === 'string' ? await doc.getDestination(dest) : dest;
             if (!explicit || doc !== this.doc) return;
@@ -214,14 +221,16 @@ export class RefPanel {
     build(card) {
         const btn = (text, title, fn) => el('button', { class: 'pdf-btn', type: 'button', text, title, onclick: fn });
         card.pinBtn = btn('', 'Tieni questa scheda (resta anche dopo un riavvio)', () => this.pin(card, !card.pinned));
+        const entry = this.entryFor(card.dest, card.kind, card.n);
         card.body = el('div', { class: 'ref-body' });
         card.el = el('article', { class: 'ref-card' },
             el('header', { class: 'ref-head' },
-                el('button', { class: 'ref-title', type: 'button', title: 'Riduci / espandi', text: this.describe(card.dest, card.kind, card.n), onclick: () => card.el.classList.toggle('folded') }),
+                el('button', { class: 'ref-title', type: 'button', title: 'Riduci / espandi', text: this.describe(card.dest, card.kind, card.n, entry), onclick: () => card.el.classList.toggle('folded') }),
                 el('span', { class: 'ref-actions' },
                     card.pinBtn,
                     btn('[ + ]', 'Mostra di più', () => { card.extra += MORE; this.draw(card); if (card.pinned) this.savePins(); }),
                     btn(`[ p.${card.n} ]`, 'Vai a questa pagina nella dispensa', () => this.onGo(card.n, card.top)),
+                    entry?.label && this.onGraph ? btn('[ ⌘ ]', 'Vicinato nel grafo delle dipendenze', () => this.onGraph(entry)) : null,
                     btn('[ × ]', 'Chiudi', () => this.close(card)))),
             card.body);
         this.pin(card, card.pinned, false);

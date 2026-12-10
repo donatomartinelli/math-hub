@@ -25,6 +25,7 @@ export class Library {
     constructor() {
         this.manifest = null;   // { pdfs: [{ slug, title, file, pages, bytes, builtAt }] }
         this.catalog = null;    // { courses: [{slug,title}], entries: [...] }
+        this.byLabel = new Map();
     }
 
     async load() {
@@ -36,6 +37,7 @@ export class Library {
         this.manifest = man.status === 'fulfilled' ? man.value : null;
         this.catalog = cat.status === 'fulfilled' ? cat.value : null;
         if (!this.manifest) console.warn('manifest PDF non disponibile', man.reason);
+        this.byLabel = new Map((this.catalog?.entries || []).filter(e => e.label).map(e => [e.label, e]));
     }
 
     // --- dati -------------------------------------------------------------------
@@ -99,6 +101,7 @@ export class Library {
         const help = [
             ['dispense', 'leggi i PDF completi'],
             ['enunciati', 'cerca definizioni e teoremi'],
+            ['grafo', 'mappa 3D delle dipendenze tra enunciati'],
             ['docs', 'come funziona il sito'],
         ];
         const hl = el('ul', { class: 'term-list' });
@@ -107,7 +110,7 @@ export class Library {
     }
 
     // --- DISPENSE ---------------------------------------------------------------
-    renderDispense(slug, page) {
+    renderDispense(slug, page, query = new URLSearchParams()) {
         const list = document.getElementById('dispense-list');
         const viewer = document.getElementById('dispense-viewer');
         if (!slug) {
@@ -151,6 +154,7 @@ export class Library {
             el('span', { class: 'viewer-title', text: `${p.title.toLowerCase().replace(/\s+/g, '-')}.pdf` }),
             this.studyBtn = el('a', { href: '#', class: 'study-btn', title: 'Modalità studio: i riferimenti si aprono a lato (s)', onclick: (e) => { e.preventDefault(); this.setStudy(!this.study); } }),
             el('a', { href: `#/enunciati?corso=${slug}`, text: '[ enunciati ]' }),
+            el('a', { href: `#/grafo?corso=${slug}`, title: 'Il grafo delle dipendenze, centrato sull\'enunciato della pagina che stai leggendo', text: '[ grafo ]', onclick: (e) => { e.preventDefault(); this.graphHere(slug); } }),
             el('a', { href: raw, target: '_blank', rel: 'noopener', text: '[ apri ]' }),
             el('a', { href: raw, download: p.file, text: '[ scarica ]' }));
 
@@ -170,7 +174,17 @@ export class Library {
             }, 300);
         };
         const entries = this.entries().filter(e => e.course === slug);
-        this.viewer.onOpen = (doc) => this.refs.setDocument(doc, slug, entries);
+        // ?ref=thm.1.4 (dal grafo): la dispensa si apre con quell'enunciato fissato nella colonna dei riferimenti
+        const ref = query.get('ref');
+        this.viewer.onOpen = async (doc) => {
+            await this.refs.setDocument(doc, slug, entries);
+            if (this.pendingRef) { this.refs.open(this.pendingRef, { pinned: true }); this.pendingRef = null; }
+        };
+        if (ref) {
+            this.setStudy(true);
+            if (this.viewer.doc && this.viewer.url === raw && this.refs.doc === this.viewer.doc) this.refs.open(ref, { pinned: true });
+            else this.pendingRef = ref;
+        }
         this.setStudy(this.study);
         // senza pagina nell'indirizzo si riprende da dove eri rimasto
         this.viewer.open(raw, parseInt(page, 10) || progress.last(slug)?.page || 1);
@@ -178,12 +192,25 @@ export class Library {
 
     setupViewer(box) {
         this.viewer = new PdfViewer(box);
-        this.refs = new RefPanel(document.getElementById('study-refs'), { onGo: (n, top) => this.viewer.goToPoint(n, top) });
+        this.refs = new RefPanel(document.getElementById('study-refs'), {
+            onGo: (n, top) => this.viewer.goToPoint(n, top),
+            onGraph: (e) => { location.hash = `#/grafo?corso=${e.course}&nodo=${encodeURIComponent(e.label)}`; },
+        });
         this.refs.setInvert(this.viewer.invert);
         this.viewer.onInvert = (on) => this.refs.setInvert(on);
         this.viewer.extraKeys = { s: () => this.setStudy(!this.study) };
         this.viewer.fullscreenTarget = document.getElementById('study-wrap');
         try { this.study = JSON.parse(localStorage.getItem(STUDY_KEY) ?? 'true'); } catch { this.study = true; }
+    }
+
+    // grafo centrato sull'enunciato della pagina corrente (o sull'ultimo prima di questa)
+    graphHere(slug) {
+        const n = this.viewer?.current || 1;
+        const withLabel = this.entries().filter(e => e.course === slug && e.label && e.page);
+        const here = withLabel.filter(e => e.page === n);
+        const before = withLabel.filter(e => e.page < n).sort((a, b) => b.page - a.page);
+        const e = here[0] || before[0];
+        location.hash = `#/grafo?corso=${slug}${e ? '&nodo=' + encodeURIComponent(e.label) : ''}`;
     }
 
     // modalita' studio: colonna dei riferimenti accanto alla dispensa
@@ -263,6 +290,10 @@ export class Library {
             renderMath(body);
             const links = el('div', { class: 'stmt-links' });
             if (this.hasPdf(e.course)) links.append(el('a', { href: `#/dispense/${e.course}${e.page ? '/' + e.page : ''}`, text: `[ apri nel pdf${e.page ? ' a pag. ' + e.page : ''} ]` }));
+            if (this.hasPdf(e.course) && e.env && e.number) links.append(el('a', { href: `#/dispense/${e.course}?ref=${encodeURIComponent(`${e.env}.${e.number}`)}`, text: '[ tieni a lato ]' }));
+            if (e.label) links.append(el('a', { href: `#/grafo?corso=${e.course}&nodo=${encodeURIComponent(e.label)}`, text: '[ nel grafo ]' }));
+            const deps = (e.refs || []).filter(r => this.byLabel.has(r));
+            if (deps.length) links.append(el('span', { class: 'dim', text: `usa: ${deps.length}` }));
             body.append(links);
         };
         det.addEventListener('toggle', () => det.open && fill());
