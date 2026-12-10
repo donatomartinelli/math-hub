@@ -17,6 +17,8 @@ const el = (tag, attrs = {}, ...children) => {
     return n;
 };
 
+import { icon } from './icons.js';
+
 const PIN_KEY = 'mhPinnedRefs';    // { slug: [{ dest, extra }] }
 const KINDS = {
     thm: 'Teorema', teorema: 'Teorema', defn: 'Definizione', prop: 'Proposizione', lem: 'Lemma', cor: 'Corollario',
@@ -137,7 +139,7 @@ export class RefPanel {
         this.geo = null; this.doc = null; this.slug = null; this.catalog = []; this.invert = true;
         this.list = el('div', { class: 'refs-list' });
         this.count = el('span', { class: 'dim' });
-        this.toggleBtn = el('button', { class: 'pdf-btn refs-toggle', type: 'button', text: '[ ▾ ]', title: 'Riduci il pannello', onclick: () => this.root.classList.toggle('collapsed') });
+        this.toggleBtn = el('button', { class: 'pdf-ib refs-toggle', type: 'button', title: 'Riduci il pannello', 'aria-label': 'Riduci il pannello', onclick: () => this.root.classList.toggle('collapsed') }, icon('down'));
         this.head = el('div', { class: 'refs-head' }, el('span', { class: 'refs-title', text: '// riferimenti' }), this.count, this.toggleBtn);
         this.empty = el('p', { class: 'dim small refs-empty', text: 'clicca un riferimento nella dispensa (un numero di teorema, definizione, sezione...): il pezzo citato compare qui. ctrl+clic salta alla pagina come prima.' });
         root.replaceChildren(this.head, this.empty, this.list);
@@ -190,7 +192,7 @@ export class RefPanel {
     }
 
     // apre (o porta in cima) la scheda di una destinazione
-    async open(dest, { pinned = false, extra = 0, restore = false } = {}) {
+    async open(dest, { pinned = false, extra = 0, restore = false, from = null } = {}) {
         const doc = this.doc;
         if (!doc) return;
         const existing = this.cards.find(c => JSON.stringify(c.dest) === JSON.stringify(dest));
@@ -213,14 +215,39 @@ export class RefPanel {
             if (restore) this.list.append(card.el); else this.list.prepend(card.el);
             this.cards.push(card);
             this.update();
+            if (from) { this.root.classList.remove('collapsed'); this.list.scrollTop = 0; this.flyFrom(from, card); }
             await this.draw(card);
             if (!restore) { this.root.classList.remove('collapsed'); this.list.scrollTop = 0; }
         } catch (err) { console.warn('riferimento', dest, err); }
     }
 
+    // il riferimento cliccato "vola" nella colonna lungo un arco, poi la scheda si assesta (follow-through)
+    flyFrom(fromEl, card) {
+        const a = fromEl.getBoundingClientRect(), b = card.el.getBoundingClientRect();
+        if (!a.width || !b.width || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const g = el('div', { class: 'ref-ghost' });
+        Object.assign(g.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` });
+        document.body.append(g);
+        const dx = b.left - a.left, dy = b.top - a.top, sx = b.width / a.width, sy = Math.max(1, 90 / a.height);
+        const lift = -Math.min(180, 60 + Math.abs(dx) * 0.25);
+        g.animate([
+            { transform: 'translate(0, 0) scale(1, 1)', opacity: 1 },
+            { transform: `translate(${dx * 0.5}px, ${dy * 0.5 + lift}px) scale(${(1 + sx) / 2}, ${(1 + sy) / 2})`, opacity: 0.8, offset: 0.5 },
+            { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, opacity: 0 }],
+        { duration: 440, easing: 'cubic-bezier(.4, 0, .2, 1)' }).finished.finally(() => g.remove());
+        card.el.animate([
+            { opacity: 0, transform: 'translateY(-10px) scale(0.97)' },
+            { opacity: 1, transform: 'translateY(3px) scale(1.01)', offset: 0.7 },
+            { opacity: 1, transform: 'none' }],
+        { duration: 360, delay: 260, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' });
+    }
+
     build(card) {
-        const btn = (text, title, fn) => el('button', { class: 'pdf-btn', type: 'button', text, title, onclick: fn });
-        card.pinBtn = btn('', 'Tieni questa scheda (resta anche dopo un riavvio)', () => this.pin(card, !card.pinned));
+        const btn = (name, title, fn) => el('button', { class: 'pdf-ib ref-ib', type: 'button', title, 'aria-label': title, onclick: fn }, icon(name, 18));
+        card.pinBtn = btn('pin', 'Tieni questa scheda (resta anche dopo un riavvio)', () => {
+            this.pin(card, !card.pinned);
+            card.pinBtn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35) rotate(-18deg)', offset: 0.45 }, { transform: 'scale(1)' }], { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        });
         const entry = this.entryFor(card.dest, card.kind, card.n);
         card.body = el('div', { class: 'ref-body' });
         card.el = el('article', { class: 'ref-card' },
@@ -228,24 +255,29 @@ export class RefPanel {
                 el('button', { class: 'ref-title', type: 'button', title: 'Riduci / espandi', text: this.describe(card.dest, card.kind, card.n, entry), onclick: () => card.el.classList.toggle('folded') }),
                 el('span', { class: 'ref-actions' },
                     card.pinBtn,
-                    btn('[ + ]', 'Mostra di più', () => { card.extra += MORE; this.draw(card); if (card.pinned) this.savePins(); }),
-                    btn(`[ p.${card.n} ]`, 'Vai a questa pagina nella dispensa', () => this.onGo(card.n, card.top)),
-                    entry?.label && this.onGraph ? btn('[ ⌘ ]', 'Vicinato nel grafo delle dipendenze', () => this.onGraph(entry)) : null,
-                    btn('[ × ]', 'Chiudi', () => this.close(card)))),
+                    btn('plus', 'Mostra di più (anche la dimostrazione)', () => { card.extra += MORE; this.draw(card); if (card.pinned) this.savePins(); }),
+                    el('button', { class: 'ref-page', type: 'button', title: 'Vai a questa pagina nella dispensa', text: `p.${card.n}`, onclick: () => this.onGo(card.n, card.top) }),
+                    entry?.label && this.onGraph ? btn('graph', 'Vicinato nel grafo delle dipendenze', () => this.onGraph(entry)) : null,
+                    btn('close', 'Chiudi', () => this.close(card)))),
             card.body);
         this.pin(card, card.pinned, false);
     }
 
     pin(card, on, save = true) {
         card.pinned = on;
-        card.pinBtn.textContent = on ? '[ ● fissata ]' : '[ ○ fissa ]';
-        card.pinBtn.classList.toggle('on', on);
+        card.pinBtn.replaceChildren(icon(on ? 'pinOn' : 'pin', 18));
+        card.pinBtn.title = on ? 'Fissata: resta anche dopo un riavvio (clic per sfissare)' : 'Tieni questa scheda (resta anche dopo un riavvio)';
+        card.pinBtn.classList.toggle('pinned-on', on);
         card.el.classList.toggle('pinned', on);
         if (save) this.savePins();
     }
 
     close(card, save = true) {
-        card.el.remove();
+        if (save && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const node = card.el;
+            node.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateX(24px)' }], { duration: 160, easing: 'cubic-bezier(.4,0,1,1)' })
+                .finished.finally(() => node.remove());
+        } else card.el.remove();
         this.cards = this.cards.filter(c => c !== card);
         if (save && card.pinned) this.savePins();
         this.update();

@@ -6,6 +6,7 @@ import { progress } from './progress.js';
 import { RefPanel } from './refs.js';
 import { loadIndex, parseQuery, searchIndex, snippet, norm } from './search.js';
 import { notes } from './notes.js';
+import { icon } from './icons.js';
 
 const STUDY_KEY = 'mhStudy';
 
@@ -158,16 +159,22 @@ export class Library {
             return;
         }
         const raw = this.pdfUrl(slug);
-        bar.append(
-            el('a', { href: '#/dispense', text: '[ .. ]' }),
-            el('span', { class: 'viewer-title', text: `${p.title.toLowerCase().replace(/\s+/g, '-')}.pdf` }),
-            this.studyBtn = el('a', { href: '#', class: 'study-btn', title: 'Modalità studio: i riferimenti si aprono a lato (s)', onclick: (e) => { e.preventDefault(); this.setStudy(!this.study); } }),
-            el('a', { href: `#/enunciati?corso=${slug}`, text: '[ enunciati ]' }),
-            el('a', { href: `#/grafo?corso=${slug}`, title: 'Il grafo delle dipendenze, centrato sull\'enunciato della pagina che stai leggendo', text: '[ grafo ]', onclick: (e) => { e.preventDefault(); this.graphHere(slug); } }),
-            el('a', { href: raw, target: '_blank', rel: 'noopener', text: '[ apri ]' }),
-            el('a', { href: raw, download: p.file, text: '[ scarica ]' }));
-
         if (!this.viewer) this.setupViewer(box);
+        // barra del lettore: indietro e titolo a sinistra, studio tra le icone; il resto nel menu ⋯
+        this.studyBtn = el('button', { class: 'pdf-ib study-btn', type: 'button', title: 'Modalità studio: i riferimenti si aprono a lato (s)', 'aria-label': 'Modalità studio', onclick: () => this.setStudy(!this.study) }, icon('study'));
+        this.viewer.setHost({
+            left: [
+                el('a', { class: 'pdf-ib', href: '#/dispense', title: 'Tutte le dispense', 'aria-label': 'Tutte le dispense' }, icon('back')),
+                el('span', { class: 'pdf-title', text: p.title.toLowerCase() }),
+            ],
+            right: [this.studyBtn],
+            menu: [
+                { icon: 'sigma', label: 'enunciati di questa dispensa', href: `#/enunciati?corso=${slug}` },
+                { icon: 'graph', label: 'grafo da questa pagina', href: `#/grafo?corso=${slug}`, onclick: (e) => { e.preventDefault(); this.graphHere(slug); } },
+                { icon: 'external', label: 'apri il pdf', href: raw, target: '_blank' },
+                { icon: 'download', label: 'scarica il pdf', href: raw, download: p.file },
+            ],
+        });
         this.viewer.bookmarks = {
             list: () => progress.bookmarks(slug),
             toggle: (n) => progress.toggleBookmark(slug, n),
@@ -271,10 +278,10 @@ export class Library {
         try { localStorage.setItem(STUDY_KEY, JSON.stringify(on)); } catch { /* niente */ }
         document.body.classList.toggle('study-on', on);
         document.getElementById('study-wrap').classList.toggle('on', on);
-        this.viewer.onRef = on ? (dest) => { this.refs.open(dest); return true; } : null;
+        this.viewer.onRef = on ? (dest, from) => { this.refs.open(dest, { from }); return true; } : null;
         if (this.studyBtn) {
-            this.studyBtn.textContent = on ? '[ ● studio ]' : '[ ○ studio ]';
             this.studyBtn.classList.toggle('on', on);
+            this.studyBtn.setAttribute('aria-pressed', String(on));
         }
         if (changed) requestAnimationFrame(() => this.viewer.relayout());
     }

@@ -3,6 +3,7 @@
 // indice dai segnalibri del PDF, ricerca, zoom e scorciatoie da tastiera.
 // pdf.js 4.10.38 copiato in vendor/ (serve offline e nell'app per Windows)
 import { norm, parseQuery } from './search.js';
+import { icon } from './icons.js';
 
 const PDFJS_BASE = new URL('./vendor/pdfjs/', import.meta.url).href;
 let pdfjsPromise = null;
@@ -53,6 +54,8 @@ export class PdfViewer {
         this.scale = 1;
         this.fit = store.get('pdfFit', true);
         this.invert = store.get('pdfInvert', true);
+        this.tape = store.get('pdfTape', true);   // nastro: pagine saldate, senza intestazioni e margini
+        this.crop = null;                          // ritaglio del nastro per pagine dispari/pari (punti PDF)
         this.current = 1;
         this.index = null;         // testo di ogni pagina, per la ricerca
         this.hits = [];
@@ -72,31 +75,46 @@ export class PdfViewer {
 
     // --- interfaccia ------------------------------------------------------------
     build() {
-        const btn = (text, title, fn) => el('button', { class: 'pdf-btn', type: 'button', title, text, onclick: fn });
+        const ib = (name, label, fn, cls = '') =>
+            el('button', { class: `pdf-ib ${cls}`, type: 'button', title: label, 'aria-label': label, onclick: fn }, icon(name));
         this.pageInput = el('input', { class: 'pdf-page-input', type: 'text', inputmode: 'numeric', 'aria-label': 'Pagina', value: '1' });
-        this.pageTotal = el('span', { class: 'dim', text: '/ -' });
-        this.zoomLabel = el('span', { class: 'pdf-zoom dim', text: '100%' });
-        this.searchInput = el('input', { class: 'pdf-search', type: 'search', placeholder: '/ cerca nel pdf', 'aria-label': 'Cerca nel PDF' });
-        this.searchInfo = el('span', { class: 'dim small pdf-search-info' });
-        this.invertBtn = btn('', 'Inverti colori (i)', () => this.setInvert(!this.invert));
-        this.fitBtn = btn('[ fit ]', 'Adatta alla larghezza (0)', () => { this.fit = true; store.set('pdfFit', true); this.relayout(); });
-        this.outlineBtn = btn('[ indice ]', 'Indice e segnalibri (t)', () => this.toggleOutline());
-        this.bmBtn = btn('[ ☆ ]', 'Segnalibro su questa pagina (b)', () => this.toggleBookmark());
+        this.pageTotal = el('span', { class: 'pdf-page-total', text: '/ -' });
+        this.zoomLabel = el('span', { class: 'pdf-zoom', text: '100%' });
+        this.searchInput = el('input', { class: 'pdf-search', type: 'search', placeholder: 'cerca nel pdf', 'aria-label': 'Cerca nel PDF', enterkeyhint: 'search' });
+        this.searchInfo = el('span', { class: 'pdf-search-info' });
+        this.searchBox = el('span', { class: 'pdf-searchbox' },
+            ib('search', 'Cerca nel PDF (/)', () => this.openSearch(), 'pdf-search-btn'), this.searchInput, this.searchInfo);
+        this.outlineBtn = ib('toc', 'Indice, segnalibri e note (t)', () => this.toggleOutline());
+        this.bmBtn = ib('star', 'Segnalibro su questa pagina (b)', () => this.toggleBookmark(), 'pdf-star');
+        this.menuBtn = ib('more', 'Altro: zoom, vista, colori…', () => this.toggleMenu());
+        this.menuBtn.setAttribute('aria-haspopup', 'menu');
+        this.hostLeft = el('span', { class: 'pdf-bar-left' });
+        this.hostRight = el('span', { class: 'pdf-bar-host' });
+        // in vista solo quello che si usa leggendo (frequenza d'uso); il resto sta nel menu ⋯
+        this.bar = el('div', { class: 'pdf-bar', role: 'toolbar', 'aria-label': 'Lettore PDF' },
+            this.hostLeft,
+            el('label', { class: 'pdf-pagebox', title: 'Pagina: scrivi un numero e Invio (g)' }, this.pageInput, this.pageTotal),
+            this.searchBox,
+            el('span', { class: 'pdf-bar-right' }, this.outlineBtn, this.bmBtn, this.hostRight, this.menuBtn));
 
-        this.controls = el('div', { class: 'pdf-controls' },
-            el('span', { class: 'pdf-group' },
-                this.outlineBtn, this.bmBtn),
-            el('span', { class: 'pdf-group' },
-                btn('[ < ]', 'Pagina precedente (p)', () => this.goTo(this.current - 1)),
-                el('span', { class: 'dim' }, 'pag '), this.pageInput, this.pageTotal,
-                btn('[ > ]', 'Pagina successiva (n)', () => this.goTo(this.current + 1))),
-            el('span', { class: 'pdf-group' },
-                btn('[ - ]', 'Riduci (-)', () => this.zoom(1 / ZOOM_STEP)), this.zoomLabel,
-                btn('[ + ]', 'Ingrandisci (+)', () => this.zoom(ZOOM_STEP)), this.fitBtn),
-            el('span', { class: 'pdf-group grow' }, this.searchInput, this.searchInfo),
-            el('span', { class: 'pdf-group' },
-                this.invertBtn,
-                btn('[ ⛶ ]', 'Schermo intero (f)', () => this.toggleFullscreen())));
+        const item = (name, label, kbd, fn) => {
+            const b = el('button', { class: 'pdf-menu-item', type: 'button', role: 'menuitem', onclick: fn },
+                icon(name, 18), el('span', { class: 'pdf-menu-label', text: label }), kbd ? el('kbd', { text: kbd }) : null);
+            b.setIcon = (n) => b.firstChild.replaceWith(icon(n, 18));
+            b.setLabel = (t) => { b.querySelector('.pdf-menu-label').textContent = t; };
+            return b;
+        };
+        this.fitBtn = ib('fit', 'Adatta alla larghezza (0)', () => this.fitWidth());
+        this.modeItem = item('pages', '', 'v', () => this.setTape(!this.tape));
+        this.invertItem = item('contrast', '', 'i', () => this.setInvert(!this.invert));
+        this.menuHost = el('div', { class: 'pdf-menu-host' });
+        this.menu = el('div', { class: 'pdf-menu hidden', role: 'menu' },
+            el('div', { class: 'pdf-menu-zoom' },
+                ib('zoomOut', 'Riduci (-)', () => this.zoom(1 / ZOOM_STEP)), this.zoomLabel,
+                ib('zoomIn', 'Ingrandisci (+)', () => this.zoom(ZOOM_STEP)), this.fitBtn),
+            this.modeItem, this.invertItem,
+            item('fullscreen', 'schermo intero', 'f', () => { this.closeMenu(); this.toggleFullscreen(); }),
+            this.menuHost);
 
         this.bmBox = el('div', { class: 'pdf-bookmarks' });
         this.notesBox = el('div', { class: 'pdf-bookmarks pdf-notes' });
@@ -105,12 +123,68 @@ export class PdfViewer {
         this.pagesBox = el('div', { class: 'pdf-pages' });
         this.status = el('div', { class: 'pdf-status dim' });
         this.scroller = el('div', { class: 'pdf-scroll', tabindex: '0' }, this.status, this.pagesBox);
-        this.shell = el('div', { class: 'pdf-shell' }, this.outline, this.scroller);
-        this.root.replaceChildren(this.controls, this.shell);
+        this.main = el('div', { class: 'pdf-main' }, this.bar, this.menu, this.scroller);
+        this.shell = el('div', { class: 'pdf-shell' }, this.outline, this.main);
+        this.root.replaceChildren(this.shell);
         this.setInvert(this.invert);
+        this.setTape(this.tape, false);
+
+        // la barra si nasconde scendendo (si legge) e torna risalendo
+        let lastTop = 0;
+        this.scroller.addEventListener('scroll', () => {
+            const top = this.scroller.scrollTop, d = top - lastTop;
+            if (Math.abs(d) < 8) return;
+            const busy = !this.menu.classList.contains('hidden') || this.bar.contains(document.activeElement);
+            this.main.classList.toggle('bar-hidden', d > 0 && top > 120 && !busy);
+            lastTop = top;
+        }, { passive: true });
+        this.bar.addEventListener('pointerenter', () => this.main.classList.remove('bar-hidden'));
+
+        // zoom col pizzico: ctrl+rotella e trackpad sul computer, due dita sul telefono (anteprima fluida, ridisegno alla fine)
+        let wheelF = 1, wheelRaf = 0;
+        this.scroller.addEventListener('wheel', e => {
+            if (!e.ctrlKey || !this.doc) return;
+            e.preventDefault();
+            wheelF *= Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) * 0.004);
+            if (!wheelRaf) wheelRaf = requestAnimationFrame(() => { wheelRaf = 0; const f = wheelF; wheelF = 1; this.zoom(f); });
+        }, { passive: false });
+        const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+        let pinch = null;
+        this.scroller.addEventListener('touchstart', e => {
+            if (e.touches.length !== 2 || !this.doc) return;
+            const r = this.scroller.getBoundingClientRect();
+            const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top + this.scroller.scrollTop;
+            pinch = { d: dist(e.touches), f: 1 };
+            this.pagesBox.style.transformOrigin = `50% ${cy}px`;
+        }, { passive: true });
+        this.scroller.addEventListener('touchmove', e => {
+            if (!pinch || e.touches.length !== 2) return;
+            e.preventDefault();
+            pinch.f = Math.max(0.5, Math.min(3, dist(e.touches) / pinch.d));
+            this.pagesBox.style.transform = `scale(${pinch.f})`;
+        }, { passive: false });
+        const endPinch = () => {
+            if (!pinch) return;
+            const f = pinch.f; pinch = null;
+            this.pagesBox.style.transform = '';
+            if (Math.abs(f - 1) > 0.04) this.zoom(f);
+        };
+        this.scroller.addEventListener('touchend', e => { if (e.touches.length < 2) endPinch(); });
+        this.scroller.addEventListener('touchcancel', endPinch);
+        // il menu si chiude cliccando altrove
+        document.addEventListener('pointerdown', e => {
+            if (!this.menu.classList.contains('hidden') && !this.menu.contains(e.target) && !this.menuBtn.contains(e.target)) this.closeMenu();
+        });
+        this.searchInput.addEventListener('blur', () => { if (!this.searchInput.value) this.searchBox.classList.remove('open'); });
 
         this.pageInput.addEventListener('keydown', e => {
-            if (e.key === 'Enter') { e.preventDefault(); this.goTo(parseInt(this.pageInput.value, 10) || this.current); this.scroller.focus({ preventScroll: true }); }
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const n = parseInt((this.pageInput.value.match(/\d+/) || [])[0], 10);
+                this.goTo(n || this.current, false);
+                this.flashAt(this.pages[this.current - 1], 0);
+                this.scroller.focus({ preventScroll: true });
+            }
             if (e.key === 'Escape') { this.pageInput.value = this.current; this.scroller.focus({ preventScroll: true }); }
         });
         this.pageInput.addEventListener('focus', () => this.pageInput.select());
@@ -139,6 +213,7 @@ export class PdfViewer {
         }).observe(this.scroller);
 
         document.addEventListener('keydown', e => this.onKey(e));
+        addEventListener('resize', () => this.measureTop());
 
         // selezione di testo -> [ evidenzia ] [ + nota ] ; clic su un'evidenziazione -> la sua nota
         const keep = { onpointerdown: e => e.preventDefault() };   // il clic non deve far perdere la selezione
@@ -163,11 +238,11 @@ export class PdfViewer {
         const keys = {
             n: () => this.goTo(this.current + 1), p: () => this.goTo(this.current - 1),
             '+': () => this.zoom(ZOOM_STEP), '=': () => this.zoom(ZOOM_STEP), '-': () => this.zoom(1 / ZOOM_STEP),
-            0: () => { this.fit = true; store.set('pdfFit', true); this.relayout(); },
+            0: () => this.fitWidth(), v: () => this.setTape(!this.tape),
             i: () => this.setInvert(!this.invert), t: () => this.toggleOutline(), f: () => this.toggleFullscreen(),
             b: () => this.toggleBookmark(), h: () => this.highlightSelection(false),
-            Escape: () => { this.closeNote(); this.selPop.classList.add('hidden'); },
-            g: () => this.pageInput.focus(), '/': () => this.searchInput.focus(),
+            Escape: () => { this.closeNote(); this.closeMenu(); this.selPop.classList.add('hidden'); },
+            g: () => this.pageInput.focus(), '/': () => this.openSearch(),
             Home: () => this.goTo(1), End: () => this.goTo(this.pages.length),
         };
         const fn = keys[e.key] || this.extraKeys?.[e.key];
@@ -179,7 +254,7 @@ export class PdfViewer {
         store.set('pdfInvert', on);
         this.shell.classList.toggle('pdf-invert', on);
         for (const p of this.pages) if (p.rendered && p.inverted !== on) { flip(p.canvas); p.inverted = on; }
-        this.invertBtn.textContent = on ? '[ ◐ nero ]' : '[ ◑ bianco ]';
+        this.invertItem.setLabel(on ? 'pagine bianche' : 'pagine in negativo');
         this.onInvert?.(on);
     }
 
@@ -190,13 +265,60 @@ export class PdfViewer {
         if (this.fit) this.relayout();
     }
 
+    // --- barra, menu, vista ----------------------------------------------------------
+    setHost({ left = [], right = [], menu = [] } = {}) {
+        this.hostLeft.replaceChildren(...left);
+        this.hostRight.replaceChildren(...right);
+        this.menuHost.replaceChildren(...(menu.length ? [el('div', { class: 'pdf-menu-sep' })] : []), ...menu.map(m => {
+            const a = el(m.href ? 'a' : 'button', { class: 'pdf-menu-item', role: 'menuitem', ...(m.href ? { href: m.href } : { type: 'button' }),
+                ...(m.target ? { target: m.target, rel: 'noopener' } : {}), ...(m.download ? { download: m.download } : {}) },
+                icon(m.icon, 18), el('span', { class: 'pdf-menu-label', text: m.label }), m.kbd ? el('kbd', { text: m.kbd }) : null);
+            a.addEventListener('click', (e) => { m.onclick?.(e); this.closeMenu(); });
+            return a;
+        }));
+    }
+
+    toggleMenu(force) {
+        const show = force ?? this.menu.classList.contains('hidden');
+        this.menu.classList.toggle('hidden', !show);
+        this.menuBtn.classList.toggle('on', show);
+        this.menuBtn.setAttribute('aria-expanded', String(show));
+        if (show) this.main.classList.remove('bar-hidden');
+    }
+    closeMenu() { this.toggleMenu(false); }
+
+    openSearch() {
+        this.searchBox.classList.add('open');
+        this.main.classList.remove('bar-hidden');
+        this.searchInput.focus();
+        this.searchInput.select();
+    }
+
+    fitWidth() { this.fit = true; store.set('pdfFit', true); this.relayout(); }
+
+    // nastro (pagine saldate, margini tagliati) o pagine separate
+    setTape(on, relayout = true) {
+        this.tape = on;
+        store.set('pdfTape', on);
+        this.shell.classList.toggle('pdf-tape', on);
+        this.modeItem.setIcon(on ? 'pages' : 'tape');
+        this.modeItem.setLabel(on ? 'pagine separate' : 'nastro continuo');
+        if (relayout && this.doc) this.relayout();
+    }
+
     toggleFullscreen() {
         if (document.fullscreenElement) document.exitFullscreen();
         else (this.fullscreenTarget || this.root).requestFullscreen?.().catch(() => {});
     }
 
     // --- apertura ---------------------------------------------------------------
+    measureTop() {
+        const top = Math.round(this.root.getBoundingClientRect().top + window.scrollY);
+        if (top > 0) document.documentElement.style.setProperty('--viewer-top', `${top}px`);
+    }
+
     async open(url, page = 1) {
+        requestAnimationFrame(() => this.measureTop());
         if (url === this.url && this.doc) { this.goTo(page || 1, false); return; }
         this.close();
         this.url = url;
@@ -218,6 +340,9 @@ export class PdfViewer {
             const vp = first.getViewport({ scale: 1 });
             this.base = { w: vp.width, h: vp.height };
             this.pageTotal.textContent = `/ ${doc.numPages}`;
+            this.status.textContent = 'impagino...';
+            this.crop = await this.computeCrop(doc).catch(() => null);
+            if (this.url !== url) return;
             this.pages = Array.from({ length: doc.numPages }, (_, i) => this.makePage(i + 1));
             this.pagesBox.append(...this.pages.map(p => p.div));
             this.status.classList.add('hidden');
@@ -252,26 +377,121 @@ export class PdfViewer {
         const text = el('div', { class: 'textLayer' });
         const links = el('div', { class: 'pdf-links' });
         const hl = el('div', { class: 'pdf-hl' });
-        const div = el('div', { class: 'pdf-page', 'data-page': n }, canvas, hl, text, links,
-            el('span', { class: 'pdf-page-num', text: String(n) }));
-        return { n, div, canvas, hl, text, links, w: this.base.w, h: this.base.h, task: null, rendered: false, scale: 0 };
+        // box = pagina intera; clip = la parte visibile (nel nastro senza intestazione e margini)
+        const box = el('div', { class: 'pdf-page-box' }, canvas, hl, text, links);
+        const clip = el('div', { class: 'pdf-page-clip' }, box);
+        const div = el('div', { class: 'pdf-page', 'data-page': n }, clip, el('span', { class: 'pdf-page-num', text: String(n) }));
+        return { n, div, clip, box, canvas, hl, text, links, w: this.base.w, h: this.base.h, task: null, rendered: false, scale: 0 };
     }
 
     // --- scala e impaginazione --------------------------------------------------
+    // parte visibile della pagina, in punti PDF dall'angolo in alto a sinistra
+    cropOf(p) {
+        const c = this.tape && this.crop ? this.crop[p.n % 2] : null;
+        if (!c) return { x: 0, y: 0, w: p.w, h: p.h };
+        return { x: c.x, y: c.y, w: Math.min(c.w, p.w - c.x), h: Math.min(c.h, p.h - c.y) };
+    }
+
     computeScale() {
         if (!this.fit) return;
-        const avail = this.scroller.clientWidth - 32;
-        this.scale = Math.max(0.3, Math.min(avail, 1000) / this.base.w);
+        const avail = this.scroller.clientWidth - (this.tape ? 8 : 32);
+        const w = this.tape && this.crop ? this.crop[1].w : this.base.w;
+        // nel nastro i margini tagliati diventano testo piu' grande (sul telefono); sul computer stessa dimensione del testo
+        this.scale = Math.max(0.3, Math.min(avail / w, 1000 / this.base.w));
+    }
+
+    layoutPage(p) {
+        const c = this.cropOf(p), s = this.scale;
+        p.div.style.width = `${Math.floor(c.w * s)}px`;
+        p.div.style.height = `${Math.floor(c.h * s)}px`;
+        p.div.style.setProperty('--scale-factor', s);
+        p.box.style.width = `${Math.floor(p.w * s)}px`;
+        p.box.style.height = `${Math.floor(p.h * s)}px`;
+        p.box.style.transform = `translate(${-c.x * s}px, ${-c.y * s}px)`;
     }
 
     layout() {
-        for (const p of this.pages) {
-            p.div.style.width = `${Math.floor(p.w * this.scale)}px`;
-            p.div.style.height = `${Math.floor(p.h * this.scale)}px`;
-            p.div.style.setProperty('--scale-factor', this.scale);
-        }
+        for (const p of this.pages) this.layoutPage(p);
         this.zoomLabel.textContent = `${Math.round(this.scale * 100)}%`;
         this.fitBtn.classList.toggle('on', this.fit);
+    }
+
+    // da y nella pagina intera (pixel alla scala corrente) a y nel riquadro visibile
+    yVisible(p, y) { return y - this.cropOf(p).y * this.scale; }
+
+    // Ritaglio del nastro, stimato su un campione di pagine: intestazione (riga in alto ripetuta, staccata dal testo),
+    // numero di pagina in basso, margini laterali (diversi tra pagine pari e dispari nei libri fronte-retro).
+    async computeCrop(doc) {
+        const N = doc.numPages;
+        const sample = [];
+        // coppie di pagine consecutive: servono sia pari sia dispari (margini sfalsati nei libri fronte-retro)
+        for (let n = 2; n < N && sample.length < 18; n += Math.max(2, Math.floor(N / 9))) sample.push(n, n + 1);
+        const pages = [];
+        for (const n of sample) {
+            const page = await doc.getPage(n);
+            if (doc !== this.doc) return null;
+            const rows = (await page.getTextContent()).items.filter(t => t.str && t.str.trim())
+                .map(t => ({ x: t.transform[4], y: t.transform[5], h: Math.max(4, t.height || 9), w: t.width, s: t.str }));
+            if (rows.length > 3) pages.push({ n, view: page.view, rows });
+        }
+        if (pages.length < 3) return null;
+        const [x0, y0, x1, y1] = pages[0].view, H = y1 - y0;
+        const mode = (vals) => {
+            const c = new Map();
+            for (const v of vals) { const k = Math.round(v); c.set(k, (c.get(k) || 0) + 1); }
+            let best = null, bn = 0;
+            for (const [k] of c) { const m = vals.filter(v => Math.abs(v - k) <= 2).length; if (m > bn) { best = k; bn = m; } }
+            return { v: best, share: bn / vals.length };
+        };
+        const median = (a) => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
+        const lines = pages.map(pg => [...new Set(pg.rows.map(r => Math.round(r.y)))].sort((a, b) => b - a));
+        // intestazione: stessa riga in alto su molte pagine, ben staccata dalla riga sotto
+        const tops = lines.map(l => l[0]);
+        const head = mode(tops);
+        const gap = median(lines.filter(l => Math.abs(l[0] - head.v) <= 2 && l.length > 1).map(l => l[0] - l[1]));
+        const hasHead = head.share >= 0.4 && head.v > y1 - 0.12 * H && gap >= 18;
+        // numero di pagina in basso: riga fatta solo di cifre, sempre alla stessa altezza
+        const lows = pages.map(pg => pg.rows.reduce((a, r) => (r.y < a.y ? r : a)));
+        const foot = mode(lows.map(r => r.y));
+        const hasFoot = foot.share >= 0.4 && foot.v < y0 + 0.1 * H && lows.filter(r => /^\s*\d+\s*$/.test(r.s)).length >= lows.length * 0.4;
+        const isBody = (r) => !(hasHead && Math.abs(r.y - head.v) <= 2) && !(hasFoot && Math.abs(r.y - foot.v) <= 2 && /^\s*\d+\s*$/.test(r.s));
+        const body = pages.map(pg => ({ ...pg, rows: pg.rows.filter(isBody) })).filter(pg => pg.rows.length);
+        const bodyTop = Math.max(...body.map(pg => Math.max(...pg.rows.map(r => r.y + r.h))));
+        const bodyBottom = Math.min(...body.map(pg => Math.min(...pg.rows.map(r => r.y))));
+        // sopra il testo resta spazio per le cornici dei riquadri, ma mai l'intestazione (e la riga sotto di lei)
+        let top = Math.min(y1, bodyTop + 14);
+        if (hasHead) top = Math.min(top, head.v - 6);
+        let bottom = Math.max(y0, bodyBottom - 14);
+        if (hasFoot) bottom = Math.max(bottom, foot.v + 12);
+        // margini: dove inizia e finisce la maggior parte delle righe (testo giustificato), non la riga piu' sporgente
+        const side = (k) => {
+            const pgs = body.filter(pg => pg.n % 2 === k && pg.rows.length >= 5);
+            if (!pgs.length) return null;
+            // pdf.js da' pezzi di riga: si raggruppano per riga (stessa y) e si guarda dove inizia e finisce ognuna
+            const ends = (pg) => {
+                const byLine = new Map();
+                for (const r of pg.rows) {
+                    const k = Math.round(r.y / 2);
+                    const L = byLine.get(k) || { l: Infinity, r: -Infinity };
+                    L.l = Math.min(L.l, r.x); L.r = Math.max(L.r, r.x + r.w);
+                    byLine.set(k, L);
+                }
+                // quasi tutte le righe dentro (10° e 90° percentile): meglio un margine in piu' che una formula tagliata
+                const q = (arr, f) => { const b = [...arr].sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(b.length * f))]; };
+                const ls = [...byLine.values()];
+                return { l: q(ls.map(x => x.l), 0.1), r: q(ls.map(x => x.r), 0.9) };
+            };
+            const e = pgs.map(ends);
+            return { l: median(e.map(x => x.l)), r: median(e.map(x => x.r)) };
+        };
+        const s0 = side(0) || side(1), s1 = side(1) || side(0);
+        if (!s0) return null;
+        const PADX = matchMedia('(max-width: 700px)').matches ? 8 : 24;   // sul telefono ogni punto conta
+        const w = Math.min(x1 - x0, Math.max(s0.r - s0.l, s1.r - s1.l) + 2 * PADX);
+        const h = top - bottom;
+        if (h < 0.5 * H || w < 0.4 * (x1 - x0)) return null;
+        const at = (sd) => ({ x: Math.max(0, Math.min(x1 - x0 - w, sd.l - PADX - x0)), y: y1 - top, w, h });
+        return { 0: at(s0), 1: at(s1) };
     }
 
     // ricalcola le dimensioni mantenendo la posizione di lettura
@@ -325,12 +545,30 @@ export class PdfViewer {
         if (!this.doc || !this.bookmarks) return;
         this.bookmarks.toggle(this.current);
         this.refreshBookmarks();
+        // feedback esagerato: la stella "salta" (anticipazione, schiacciamento, assestamento)
+        this.bmBtn.animate([
+            { transform: 'scale(1)' }, { transform: 'scale(0.8)', offset: 0.15 },
+            { transform: 'scale(1.45) rotate(-14deg)', offset: 0.5 }, { transform: 'scale(0.94) rotate(4deg)', offset: 0.78 },
+            { transform: 'scale(1) rotate(0)' }], { duration: 460, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+
+    // mette a fuoco un punto della pagina: una banda di luce che si accende e si spegne (pagina saltata, nota, risultato)
+    flashAt(p, y) {
+        if (!p) return;
+        const band = el('div', { class: 'pdf-flash' });
+        band.style.top = `${Math.max(0, y - 10)}px`;
+        p.div.append(band);
+        band.animate([{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.4,0,.2,1)' })
+            .finished.finally(() => band.remove());
     }
 
     refreshBookmarks() {
         const list = this.bookmarks?.list() || [];
         const on = list.some(b => b.page === this.current);
-        this.bmBtn.textContent = on ? '[ ★ ]' : '[ ☆ ]';
+        if (this.bmBtn.dataset.on !== String(on)) {
+            this.bmBtn.replaceChildren(icon(on ? 'starOn' : 'star'));
+            this.bmBtn.dataset.on = String(on);
+        }
         this.bmBtn.classList.toggle('on', on);
         this.bmBox.replaceChildren();
         if (!list.length) return;
@@ -362,8 +600,7 @@ export class PdfViewer {
             const vp1 = page.getViewport({ scale: 1 });
             if (Math.abs(vp1.width - p.w) > 0.5 || Math.abs(vp1.height - p.h) > 0.5) {
                 p.w = vp1.width; p.h = vp1.height;
-                p.div.style.width = `${Math.floor(vp.width)}px`;
-                p.div.style.height = `${Math.floor(vp.height)}px`;
+                this.layoutPage(p);
             }
             const dpr = Math.min(window.devicePixelRatio || 1, Math.sqrt(MAX_CANVAS_PX / (vp.width * vp.height)));
             const canvas = document.createElement('canvas');
@@ -421,7 +658,7 @@ export class PdfViewer {
                 link.addEventListener('click', e => {
                     e.preventDefault();
                     // in modalita' studio il riferimento si apre a lato; ctrl/cmd+clic salta come sempre
-                    if (!(e.ctrlKey || e.metaKey) && this.onRef?.(a.dest)) return;
+                    if (!(e.ctrlKey || e.metaKey) && this.onRef?.(a.dest, link)) return;
                     this.followDest(a.dest);
                 });
             }
@@ -432,8 +669,10 @@ export class PdfViewer {
     async goToPoint(n, top) {
         if (!this.doc) return;
         const page = await this.doc.getPage(n);
-        const y = top == null ? 0 : Math.max(0, page.getViewport({ scale: this.scale }).convertToViewportPoint(0, top)[1] - 24);
+        const p = this.pages[n - 1];
+        const y = top == null ? 0 : Math.max(0, this.yVisible(p, page.getViewport({ scale: this.scale }).convertToViewportPoint(0, top)[1]) - 24);
         this.goTo(n, false, y);
+        if (top != null) this.flashAt(p, y + 24);
     }
 
     async followDest(dest) {
@@ -444,7 +683,7 @@ export class PdfViewer {
             let y = 0;
             if (explicit[1]?.name === 'XYZ' && explicit[3] != null) {
                 const page = await this.doc.getPage(n);
-                y = Math.max(0, page.getViewport({ scale: this.scale }).convertToViewportPoint(0, explicit[3])[1] - 24);
+                y = Math.max(0, this.yVisible(this.pages[n - 1], page.getViewport({ scale: this.scale }).convertToViewportPoint(0, explicit[3])[1]) - 24);
             }
             this.goTo(n, false, y);
         } catch (err) { console.warn('link', err); }
@@ -614,7 +853,7 @@ export class PdfViewer {
         const range = document.createRange();
         const [n1, i1] = map[at], [n2, , e2] = map[at + key.length - 1];
         range.setStart(n1, i1); range.setEnd(n2, e2);
-        const rects = this.rectsFromRange(range, p.div);
+        const rects = this.rectsFromRange(range, p.box);
         return rects.length ? rects : null;
     }
 
@@ -644,7 +883,7 @@ export class PdfViewer {
         }
         // NFKC: le lettere matematiche del PDF (𝑎) diventano testo normale (a), leggibile nelle note esportate
         const text = raw.normalize('NFKC').replace(/\s+/g, ' ').trim();
-        const rects = this.rectsFromRange(range, div);
+        const rects = this.rectsFromRange(range, p.box);
         return text && rects.length ? { p, rects, text } : null;
     }
 
@@ -660,9 +899,11 @@ export class PdfViewer {
     // posiziona un riquadro sotto il punto (frazioni della pagina), dentro i bordi della pagina
     placePop(pop, p, fx, fy) {
         const W = p.div.clientWidth, H = p.div.clientHeight;
-        const left = Math.max(4, Math.min(W - pop.offsetWidth - 4, fx * W - pop.offsetWidth / 2));
-        let top = fy * H + 6;
-        if (top + pop.offsetHeight > H - 4) top = Math.max(4, fy * H - pop.offsetHeight - 30);
+        const c = this.cropOf(p), s = this.scale;
+        const px = fx * p.w * s - c.x * s, py = fy * p.h * s - c.y * s;
+        const left = Math.max(4, Math.min(W - pop.offsetWidth - 4, px - pop.offsetWidth / 2));
+        let top = py + 6;
+        if (top + pop.offsetHeight > H - 4) top = Math.max(4, py - pop.offsetHeight - 30);
         Object.assign(pop.style, { left: `${left}px`, top: `${top}px` });
     }
 
@@ -674,6 +915,10 @@ export class PdfViewer {
         this.selPop.classList.add('hidden');
         this.drawNotes(s.p);
         this.renderNotesList();
+        // l'evidenziazione appena fatta "si posa" sulla pagina
+        s.p.hl.querySelectorAll(`[data-id="${it.id}"]`).forEach((b, i) => b.animate(
+            [{ transform: 'scaleY(1.9)', opacity: 0 }, { transform: 'scaleY(0.85)', opacity: 1, offset: 0.6 }, { transform: 'scaleY(1)' }],
+            { duration: 320, delay: i * 30, easing: 'cubic-bezier(.2,.8,.2,1)' }));
         if (withNote) this.openNote(it.id);
     }
 
@@ -682,7 +927,7 @@ export class PdfViewer {
         if (!window.getSelection()?.isCollapsed) return;
         const div = e.target.closest('.pdf-page');
         if (!div) return;
-        const r = div.getBoundingClientRect();
+        const r = this.pages[+div.dataset.page - 1].box.getBoundingClientRect();
         const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
         const hit = this.noteItems(+div.dataset.page).find(it => !it.stale && it.rects?.some(([x, y, w, h]) => fx >= x && fx <= x + w && fy >= y - 0.003 && fy <= y + h + 0.003));
         if (hit) this.openNote(hit.id);
@@ -735,8 +980,9 @@ export class PdfViewer {
     goToNote(it) {
         const p = this.pages[it.page - 1];
         if (!p) return;
-        const y = (it.rects?.[0]?.[1] || 0) * p.div.offsetHeight;
+        const y = this.yVisible(p, (it.rects?.[0]?.[1] || 0) * p.h * this.scale);
         this.goTo(it.page, false, Math.max(0, y - 80));
+        this.flashAt(p, y);
     }
 
     renderNotesList() {

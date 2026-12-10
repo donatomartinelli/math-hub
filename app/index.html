@@ -127,9 +127,17 @@
                    o senza dimostrazioni con <code>&lt;Materia&gt;/studio.tex</code>: il sito resta completo.</p>
 
                 <h2>dispense</h2>
-                <p>I PDF si leggono in un lettore integrato (pdf.js), in negativo per restare nello stile del sito: [ ◐ ] o <code>i</code> torna al bianco.
-                   Tasti: <code>n</code>/<code>p</code> pagina, <code>+</code>/<code>-</code>/<code>0</code> zoom, <code>/</code> cerca, <code>g</code> vai a pagina,
-                   <code>t</code> indice e segnalibri, <code>b</code> segnalibro sulla pagina, <code>f</code> schermo intero. La pagina aperta resta nell'indirizzo,
+                <p>I PDF si leggono in un lettore integrato (pdf.js), in negativo per restare nello stile del sito. Si aprono come <b>nastro continuo</b>:
+                   le pagine sono saldate una sotto l'altra, senza intestazioni, numeri di pagina e margini (calcolati dal testo di ogni dispensa,
+                   anche per i margini sfalsati delle pagine pari e dispari), così si legge come un unico rotolo e sul telefono il testo occupa tutta la larghezza.
+                   Il numero di pagina resta, piccolo, all'attacco tra una pagina e l'altra.</p>
+                <p>La barra in alto ha solo quello che serve leggendo: indietro, pagina (scrivi un numero e Invio; vanno bene anche <code>p12</code> o <code>12/465</code>),
+                   ricerca, indice, segnalibro, modalità studio. Tutto il resto è nel menu ⋯: zoom, nastro / pagine separate, pagine bianche o in negativo,
+                   schermo intero, enunciati e grafo della dispensa, apri e scarica il PDF. Scendendo la barra si nasconde, risalendo torna.
+                   Zoom anche col pizzico (due dita sul telefono, trackpad o <code>ctrl</code>+rotella sul computer).
+                   Tasti: <code>n</code>/<code>p</code> pagina, <code>+</code>/<code>-</code>/<code>0</code> zoom, <code>v</code> nastro o pagine, <code>i</code> colori,
+                   <code>/</code> cerca, <code>g</code> vai a pagina, <code>t</code> indice, <code>b</code> segnalibro, <code>h</code> evidenzia, <code>s</code> studio,
+                   <code>f</code> schermo intero, <code>esc</code> chiude menu e note. La pagina aperta resta nell'indirizzo,
                    quindi un link riapre il PDF lì; senza pagina nell'indirizzo la dispensa riparte dall'ultima letta, e la home mostra cosa stavi studiando.
                    Ultime pagine e segnalibri restano su questo dispositivo.</p>
 
@@ -142,20 +150,20 @@
                 <h2>grafo</h2>
                 <p>Disegna in 3D chi usa chi: un arco va da A a B quando l'enunciato B o la sua dimostrazione citano A con <code>\ref</code>; i nodi più collegati
                    sono più chiari. Scelto un nodo restano accesi lui e il suo vicinato, e il pannello elenca cosa <b>usa</b> e da cosa è <b>usato</b> (cliccabili).
-                   [ tieni a lato ] apre la dispensa con quell'enunciato fissato nella colonna dei riferimenti. Dalla dispensa, [ grafo ] porta al nodo
-                   della pagina che stai leggendo; da una scheda, [ ⌘ ] porta al suo vicinato.</p>
+                   [ tieni a lato ] apre la dispensa con quell'enunciato fissato nella colonna dei riferimenti. Dalla dispensa, ⋯ → <i>grafo da questa pagina</i>
+                   porta al nodo della pagina che stai leggendo; da una scheda, l'icona del grafo porta al suo vicinato.</p>
 
                 <h2>modalità studio</h2>
-                <p>[ ● studio ] (o <code>s</code>) mette accanto alla dispensa la colonna dei riferimenti. Un clic su un riferimento interno
+                <p>L'icona a due colonne nella barra (o <code>s</code>) mette accanto alla dispensa la colonna dei riferimenti. Un clic su un riferimento interno
                    (il numero di un teorema, di una definizione, di una sezione) non salta più alla pagina: il pezzo citato viene ritagliato dal PDF,
                    fino al blocco successivo o all'inizio della dimostrazione, e compare come scheda. La scheda più recente è un'anteprima e viene sostituita
-                   dalla prossima; [ ○ fissa ] la tiene, anche dopo un riavvio. [ + ] mostra di più (per esempio la dimostrazione), [ p.N ] apre quella pagina,
+                   dalla prossima; la puntina la tiene, anche dopo un riavvio. <b>+</b> mostra di più (per esempio la dimostrazione), <b>p.N</b> apre quella pagina,
                    il titolo riduce la scheda. <code>ctrl</code>+clic su un riferimento salta alla pagina come prima. Sul telefono le schede salgono dal basso.</p>
 
                 <h2>evidenziazioni e note</h2>
                 <p>Nel lettore seleziona del testo: compaiono <b>[ evidenzia ]</b> e <b>[ + nota ]</b> (oppure premi <code>h</code>). Clic su
                    un'evidenziazione: si apre la sua nota, che si salva mentre scrivi; da lì la puoi anche eliminare. L'elenco della dispensa è nel pannello
-                   [ indice ], quello di tutte le dispense nella pagina <a href="#/note">note</a>, con la ricerca. Restano in questo browser:
+                   dell'indice (≡ nella barra), quello di tutte le dispense nella pagina <a href="#/note">note</a>, con la ricerca. Restano in questo browser:
                    <b>[ esporta .json ]</b> e poi <b>[ importa ]</b> le portano su un altro dispositivo (si uniscono, senza doppioni);
                    <b>[ esporta .md ]</b> le dà come testo. Se una dispensa viene ricompilata e le pagine cambiano, ogni evidenziazione si sposta
                    da sola sul suo testo.</p>
