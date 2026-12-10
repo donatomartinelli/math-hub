@@ -38,6 +38,7 @@
         <a class="nav-link" data-nav="cerca" href="#/cerca">cerca</a>
         <a class="nav-link" data-nav="enunciati" href="#/enunciati">enunciati</a>
         <a class="nav-link" data-nav="grafo" href="#/grafo">grafo</a>
+        <a class="nav-link" data-nav="note" href="#/note">note</a>
         <a class="nav-link" data-nav="docs" href="#/docs">docs</a>
     </nav>
 
@@ -100,6 +101,21 @@
             </div>
         </section>
 
+        <!-- NOTE -->
+        <section data-route="note" class="hidden">
+            <h1 class="section-title">// NOTE</h1>
+            <form id="note-form" class="toolbar" autocomplete="off">
+                <span class="dim">grep</span>
+                <input type="search" name="q" placeholder="cerca nelle evidenziazioni e nelle note" class="grow" aria-label="Cerca nelle note">
+                <button class="btn btn-small" type="button" data-act="md" title="Tutte le note in un file Markdown">[ esporta .md ]</button>
+                <button class="btn btn-small" type="button" data-act="json" title="Copia completa, da importare su un altro dispositivo">[ esporta .json ]</button>
+                <button class="btn btn-small" type="button" data-act="import" title="Unisce le note di un file .json esportato">[ importa ]</button>
+                <input type="file" accept=".json,application/json" hidden>
+            </form>
+            <p id="note-info" class="dim small" role="status"></p>
+            <div id="note-body"></div>
+        </section>
+
         <!-- DOCS -->
         <section data-route="docs" class="hidden">
             <h1 class="section-title">// DOCS</h1>
@@ -135,6 +151,14 @@
                    fino al blocco successivo o all'inizio della dimostrazione, e compare come scheda. La scheda più recente è un'anteprima e viene sostituita
                    dalla prossima; [ ○ fissa ] la tiene, anche dopo un riavvio. [ + ] mostra di più (per esempio la dimostrazione), [ p.N ] apre quella pagina,
                    il titolo riduce la scheda. <code>ctrl</code>+clic su un riferimento salta alla pagina come prima. Sul telefono le schede salgono dal basso.</p>
+
+                <h2>evidenziazioni e note</h2>
+                <p>Nel lettore seleziona del testo: compaiono <b>[ evidenzia ]</b> e <b>[ + nota ]</b> (oppure premi <code>h</code>). Clic su
+                   un'evidenziazione: si apre la sua nota, che si salva mentre scrivi; da lì la puoi anche eliminare. L'elenco della dispensa è nel pannello
+                   [ indice ], quello di tutte le dispense nella pagina <a href="#/note">note</a>, con la ricerca. Restano in questo browser:
+                   <b>[ esporta .json ]</b> e poi <b>[ importa ]</b> le portano su un altro dispositivo (si uniscono, senza doppioni);
+                   <b>[ esporta .md ]</b> le dà come testo. Se una dispensa viene ricompilata e le pagine cambiano, ogni evidenziazione si sposta
+                   da sola sul suo testo.</p>
 
                 <h2>cerca</h2>
                 <p>Cerca nel testo di tutte le dispense insieme. Più parole: pagine che le contengono tutte; tra virgolette: la frase esatta;

@@ -5,6 +5,7 @@ import { PdfViewer } from './pdfviewer.js';
 import { progress } from './progress.js';
 import { RefPanel } from './refs.js';
 import { loadIndex, parseQuery, searchIndex, snippet, norm } from './search.js';
+import { notes } from './notes.js';
 
 const STUDY_KEY = 'mhStudy';
 
@@ -108,6 +109,7 @@ export class Library {
             ['dispense', 'leggi i PDF completi'],
             ['cerca', 'cerca parole in tutte le dispense'],
             ['enunciati', 'cerca definizioni e teoremi'],
+            ['note', 'evidenziazioni e note, da esportare'],
             ['grafo', 'mappa 3D delle dipendenze tra enunciati'],
             ['docs', 'come funziona il sito'],
         ];
@@ -193,6 +195,14 @@ export class Library {
             else this.pendingRef = ref;
         }
         this.setStudy(this.study);
+        // evidenziazioni e note di questa dispensa; "stale" = fatte su una versione precedente del PDF
+        this.viewer.annotations = {
+            list: () => notes.list(slug).map(x => ({ ...x, stale: x.sha !== p.sha256 })),
+            add: (d) => notes.add({ ...d, slug, sha: p.sha256 }),
+            update: (id, patch) => notes.update(id, patch.rects ? { ...patch, sha: p.sha256 } : patch),
+            remove: (id) => notes.remove(id),
+        };
+        this.relocateNotes(slug, p);
         // la ricerca nel lettore usa il testo gia' estratto dalla CI, se corrisponde a questo PDF
         this.viewer.textSource = async () => {
             const idx = await loadIndex(this);
@@ -210,8 +220,29 @@ export class Library {
         });
     }
 
+    // dispensa ricompilata: le pagine possono essere cambiate. Con l'indice di ricerca si sposta ogni nota
+    // sulla pagina (piu' vicina alla vecchia) che contiene ancora il suo testo; li' il lettore ridisegna i rettangoli.
+    async relocateNotes(slug, p) {
+        const stale = notes.list(slug).filter(x => x.sha !== p.sha256 && x.relocated !== p.sha256);
+        if (!stale.length) return;
+        const idx = await loadIndex(this);
+        const d = idx?.[slug];
+        if (!d || d.sha256 !== p.sha256) return;
+        const squash = (s) => s.replace(/\s+/g, '');
+        const pages = d.pages.map(x => squash(x.low));
+        for (const it of stale) {
+            const key = squash(norm(it.text));
+            let best = null;
+            pages.forEach((t, i) => { if (t.includes(key) && (best === null || Math.abs(i + 1 - it.page) < Math.abs(best - it.page))) best = i + 1; });
+            notes.update(it.id, { page: best ?? it.page, rects: null, relocated: p.sha256 });
+        }
+        if (this.viewer?.annotations) this.viewer.refreshNotes();
+    }
+
     setupViewer(box) {
         this.viewer = new PdfViewer(box);
+        // note cambiate altrove (pagina #/note, importazione, un'altra scheda): si ridisegnano
+        notes.onChange(() => { if (!this.viewer.notePop) this.viewer.refreshNotes(); });
         this.refs = new RefPanel(document.getElementById('study-refs'), {
             onGo: (n, top) => this.viewer.goToPoint(n, top),
             onGraph: (e) => { location.hash = `#/grafo?corso=${e.course}&nodo=${encodeURIComponent(e.label)}`; },
@@ -363,6 +394,79 @@ export class Library {
         form.q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => go(true), 250); });
         form.addEventListener('submit', (ev) => { ev.preventDefault(); clearTimeout(t); go(false); });
         form.corso.addEventListener('change', () => go(false));
+    }
+
+    // --- NOTE (evidenziazioni di tutte le dispense) -----------------------------------
+    renderNote(query) {
+        const root = document.getElementById('note-body');
+        const form = document.getElementById('note-form');
+        if (!form.dataset.ready) this.setupNoteForm(form);
+        const q = (query.get('q') || '').trim();
+        if (document.activeElement !== form.q) form.q.value = q;
+        const needle = norm(q);
+        const all = notes.all();
+        const list = all.filter(x => !needle || norm(`${x.text} ${x.note || ''}`).includes(needle));
+        const title = (slug) => this.pdf(slug)?.title || slug;
+        root.replaceChildren();
+        if (!all.length) {
+            root.append(el('p', { class: 'dim', text: 'Nessuna evidenziazione. Nel lettore seleziona del testo e scegli [ evidenzia ] o [ + nota ] (tasto h).' }),
+                el('p', { class: 'dim small', text: 'Le note restano in questo browser: per passarle a un altro dispositivo usa [ esporta .json ] e poi [ importa ] di là.' }));
+            return;
+        }
+        const withNote = all.filter(x => x.note).length;
+        root.append(el('p', { class: 'dim small', text: `${all.length} evidenziazioni · ${withNote} con nota${needle ? ` · ${list.length} trovate` : ''} · salvate in questo browser` }));
+        let slug = null, ul = null;
+        for (const it of list) {
+            if (it.slug !== slug) {
+                slug = it.slug;
+                ul = el('ul', { class: 'search-hits note-list' });
+                root.append(el('div', { class: 'search-group' },
+                    el('div', { class: 'search-group-head' },
+                        el('a', { href: `#/dispense/${slug}`, text: `[ ${title(slug).toUpperCase()} ]` }),
+                        el('span', { class: 'dim small', text: `${list.filter(x => x.slug === slug).length}` })),
+                    ul));
+            }
+            const stale = this.pdf(it.slug) && it.sha !== this.pdf(it.slug).sha256 && !it.rects;
+            ul.append(el('li', {},
+                el('a', { href: `#/dispense/${it.slug}/${it.page}`, class: 'search-page', text: `pag ${it.page}` }),
+                el('div', {},
+                    el('div', { class: 'search-snippet', text: `«${it.text}»` }),
+                    it.note ? el('div', { class: 'note-text', text: it.note }) : null,
+                    stale ? el('div', { class: 'dim small', text: 'dispensa ricompilata: si riposiziona quando apri la pagina' }) : null)));
+        }
+    }
+
+    setupNoteForm(form) {
+        form.dataset.ready = '1';
+        let t;
+        form.q.addEventListener('input', () => {
+            clearTimeout(t);
+            t = setTimeout(() => location.replace(`#/note${form.q.value.trim() ? '?' + new URLSearchParams({ q: form.q.value.trim() }) : ''}`), 200);
+        });
+        form.addEventListener('submit', (e) => e.preventDefault());
+        const download = (name, type, text) => {
+            const a = el('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+            document.body.append(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        };
+        const day = () => new Date().toISOString().slice(0, 10);
+        form.querySelector('[data-act=md]').addEventListener('click', () =>
+            download(`math-hub-note-${day()}.md`, 'text/markdown', notes.exportMarkdown(s => this.pdf(s)?.title || s)));
+        form.querySelector('[data-act=json]').addEventListener('click', () =>
+            download(`math-hub-note-${day()}.json`, 'application/json', notes.exportJson()));
+        const file = form.querySelector('input[type=file]');
+        form.querySelector('[data-act=import]').addEventListener('click', () => file.click());
+        file.addEventListener('change', async () => {
+            const f = file.files[0];
+            file.value = '';
+            if (!f) return;
+            const info = document.getElementById('note-info');
+            try {
+                const { added, changed } = notes.importJson(await f.text());
+                info.textContent = `importate: ${added} nuove, ${changed} aggiornate`;
+            } catch (err) { info.textContent = `importazione non riuscita: ${err.message}`; }
+            this.renderNote(new URLSearchParams(location.hash.split('?')[1] || ''));
+        });
     }
 
     // catalogo assente: ancora in caricamento oppure richiesta fallita

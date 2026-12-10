@@ -7,7 +7,7 @@ const BY_COURSE = {
     fisica: 'pendolo', 'meccanica-razionale': 'kepler', 'calcolo-scientifico': 'newton',
 };
 // scheda -> campo
-const BY_ROUTE = { home: 'pendolo', dispense: 'spirale', cerca: 'onde', enunciati: 'onde', grafo: 'dipolo', docs: 'vortici' };
+const BY_ROUTE = { home: 'pendolo', dispense: 'spirale', cerca: 'onde', enunciati: 'onde', grafo: 'dipolo', note: 'vortici', docs: 'vortici' };
 
 let ff = null, label = null, current = null;
 

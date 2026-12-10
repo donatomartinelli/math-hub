@@ -59,6 +59,9 @@ export class PdfViewer {
         this.query = '';
         this.onPage = null;        // callback(page) quando cambia la pagina corrente
         this.bookmarks = null;     // { list(): [{page, label}], toggle(page): void } fornito da chi usa il lettore
+        // evidenziazioni e note, salvate da chi usa il lettore:
+        // { list(): [{id, page, rects:[[x,y,w,h] in frazioni della pagina], text, note, stale}], add({page, rects, text}), update(id, patch), remove(id) }
+        this.annotations = null;
         this.onRef = null;         // modalita' studio: (dest) -> true se il link interno e' stato gestito (scheda a lato)
         this.onInvert = null;      // (on) quando si passa tra negativo e bianco
         this.onOpen = null;        // (doc) quando un PDF e' pronto
@@ -96,8 +99,9 @@ export class PdfViewer {
                 btn('[ ⛶ ]', 'Schermo intero (f)', () => this.toggleFullscreen())));
 
         this.bmBox = el('div', { class: 'pdf-bookmarks' });
+        this.notesBox = el('div', { class: 'pdf-bookmarks pdf-notes' });
         this.toc = el('div');
-        this.outline = el('nav', { class: 'pdf-outline hidden', 'aria-label': 'Indice del PDF' }, this.bmBox, this.toc);
+        this.outline = el('nav', { class: 'pdf-outline hidden', 'aria-label': 'Indice del PDF' }, this.bmBox, this.notesBox, this.toc);
         this.pagesBox = el('div', { class: 'pdf-pages' });
         this.status = el('div', { class: 'pdf-status dim' });
         this.scroller = el('div', { class: 'pdf-scroll', tabindex: '0' }, this.status, this.pagesBox);
@@ -135,6 +139,15 @@ export class PdfViewer {
         }).observe(this.scroller);
 
         document.addEventListener('keydown', e => this.onKey(e));
+
+        // selezione di testo -> [ evidenzia ] [ + nota ] ; clic su un'evidenziazione -> la sua nota
+        const keep = { onpointerdown: e => e.preventDefault() };   // il clic non deve far perdere la selezione
+        this.selPop = el('div', { class: 'pdf-pop pdf-selpop hidden', role: 'toolbar' },
+            el('button', { class: 'pdf-btn', type: 'button', title: 'Evidenzia (h)', text: '[ evidenzia ]', ...keep, onclick: () => this.highlightSelection(false) }),
+            el('button', { class: 'pdf-btn', type: 'button', title: 'Evidenzia e scrivi una nota', text: '[ + nota ]', ...keep, onclick: () => this.highlightSelection(true) }));
+        let selTimer;
+        document.addEventListener('selectionchange', () => { clearTimeout(selTimer); selTimer = setTimeout(() => this.onSelection(), 200); });
+        this.pagesBox.addEventListener('click', e => this.onPageClick(e));
         document.addEventListener('fullscreenchange', () => {
             const t = this.fullscreenTarget || this.root;
             t.classList.toggle('is-fullscreen', document.fullscreenElement === t);
@@ -152,7 +165,8 @@ export class PdfViewer {
             '+': () => this.zoom(ZOOM_STEP), '=': () => this.zoom(ZOOM_STEP), '-': () => this.zoom(1 / ZOOM_STEP),
             0: () => { this.fit = true; store.set('pdfFit', true); this.relayout(); },
             i: () => this.setInvert(!this.invert), t: () => this.toggleOutline(), f: () => this.toggleFullscreen(),
-            b: () => this.toggleBookmark(),
+            b: () => this.toggleBookmark(), h: () => this.highlightSelection(false),
+            Escape: () => { this.closeNote(); this.selPop.classList.add('hidden'); },
             g: () => this.pageInput.focus(), '/': () => this.searchInput.focus(),
             Home: () => this.goTo(1), End: () => this.goTo(this.pages.length),
         };
@@ -212,6 +226,7 @@ export class PdfViewer {
             this.pages.forEach(p => this.observer.observe(p.div));
             this.goTo(page || 1, false);
             this.loadOutline();
+            this.refreshNotes();
             this.onOpen?.(doc);
         } catch (err) {
             if (this.url !== url) return;
@@ -227,6 +242,8 @@ export class PdfViewer {
         this.doc = null; this.url = null; this.pages = []; this.index = null; this.hits = []; this.query = '';
         this.pagesBox.replaceChildren();
         this.toc.replaceChildren();
+        this.notesBox.replaceChildren();
+        this.closeNote(); this.selPop.classList.add('hidden');
         this.searchInput.value = ''; this.searchInfo.textContent = '';
     }
 
@@ -234,9 +251,10 @@ export class PdfViewer {
         const canvas = el('canvas');
         const text = el('div', { class: 'textLayer' });
         const links = el('div', { class: 'pdf-links' });
-        const div = el('div', { class: 'pdf-page', 'data-page': n }, canvas, text, links,
+        const hl = el('div', { class: 'pdf-hl' });
+        const div = el('div', { class: 'pdf-page', 'data-page': n }, canvas, hl, text, links,
             el('span', { class: 'pdf-page-num', text: String(n) }));
-        return { n, div, canvas, text, links, w: this.base.w, h: this.base.h, task: null, rendered: false, scale: 0 };
+        return { n, div, canvas, hl, text, links, w: this.base.w, h: this.base.h, task: null, rendered: false, scale: 0 };
     }
 
     // --- scala e impaginazione --------------------------------------------------
@@ -382,6 +400,7 @@ export class PdfViewer {
         const layer = new this.lib.TextLayer({ textContentSource: page.streamTextContent(), container: p.text, viewport: vp });
         await layer.render();
         if (this.query) this.highlight(p);
+        this.drawNotes(p);
     }
 
     async renderLinks(p, page, vp) {
@@ -523,5 +542,214 @@ export class PdfViewer {
             const t = norm(span.textContent.replace(/\s+/g, ' '));
             if (this.terms.some(w => t.includes(w))) span.classList.add('hit');
         }
+    }
+
+    // --- evidenziazioni e note ---------------------------------------------------------
+    noteItems(n) { return (this.annotations?.list() || []).filter(x => n == null || x.page === n); }
+
+    // ridisegna le evidenziazioni di tutte le pagine disegnate e l'elenco nel pannello
+    refreshNotes() {
+        for (const p of this.pages) if (p.rendered) this.drawNotes(p);
+        this.renderNotesList();
+    }
+
+    drawNotes(p) {
+        p.hl.replaceChildren();
+        const found = [];
+        for (const it of this.noteItems(p.n)) {
+            // PDF ricompilato (o rettangoli mancanti): si ritrova il testo nel livello di testo della pagina
+            if ((it.stale || !it.rects?.length) && p.text.childElementCount) {
+                const rects = this.anchorText(p, it.text);
+                if (rects) { found.push([it.id, rects]); it.rects = rects; it.stale = false; }
+            }
+            if (!it.rects?.length || it.stale) continue;
+            it.rects.forEach(([x, y, w, h], i) => {
+                const box = el('div', { class: `pdf-hl-box${it.note ? ' has-note' : ''}`, 'data-id': it.id });
+                Object.assign(box.style, { left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` });
+                if (i === 0 && it.note) box.append(el('span', { class: 'pdf-hl-pin', text: '✎' }));
+                p.hl.append(box);
+            });
+        }
+        // salvate dopo il disegno: il salvataggio fa ridisegnare chi ascolta le modifiche
+        for (const [id, rects] of found) this.annotations.update(id, { rects, page: p.n });
+        if (found.length) this.renderNotesList();
+    }
+
+    // rettangoli (in frazioni della pagina) di una selezione, uniti per riga
+    rectsFromRange(range, pageDiv) {
+        const pr = pageDiv.getBoundingClientRect();
+        const raw = [...range.getClientRects()]
+            .map(r => ({ l: Math.max(r.left, pr.left), t: Math.max(r.top, pr.top), r: Math.min(r.right, pr.right), b: Math.min(r.bottom, pr.bottom) }))
+            .filter(r => r.r - r.l > 1 && r.b - r.t > 1 && r.b - r.t < pr.height * 0.08)
+            .sort((a, b) => a.t - b.t || a.l - b.l);
+        const lines = [];
+        for (const r of raw) {
+            const mid = (r.t + r.b) / 2;
+            const L = lines.find(x => Math.abs((x.t + x.b) / 2 - mid) < Math.min(x.b - x.t, r.b - r.t) * 0.6 && r.l <= x.r + 8 && r.r >= x.l - 8);
+            if (L) { L.l = Math.min(L.l, r.l); L.r = Math.max(L.r, r.r); L.t = Math.min(L.t, r.t); L.b = Math.max(L.b, r.b); }
+            else lines.push({ ...r });
+        }
+        return lines.map(r => [(r.l - pr.left) / pr.width, (r.t - pr.top) / pr.height, (r.r - r.l) / pr.width, (r.b - r.t) / pr.height]
+            .map(v => Math.round(v * 1e5) / 1e5));
+    }
+
+    // cerca il testo (senza spazi, maiuscole e accenti) nel livello di testo della pagina e ne restituisce i rettangoli
+    anchorText(p, text) {
+        const key = [...norm(text)].filter(c => !/\s/.test(c)).join('');
+        if (key.length < 2) return null;
+        let s = '';
+        const map = [];
+        const walker = document.createTreeWalker(p.text, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const t = node.data;
+            // per caratteri, non per unita' UTF-16: le lettere matematiche del PDF (𝑎) occupano due unita'
+            for (let i = 0; i < t.length;) {
+                const ch = String.fromCodePoint(t.codePointAt(i));
+                for (const c of norm(ch)) if (!/\s/.test(c)) { s += c; map.push([node, i, i + ch.length]); }
+                i += ch.length;
+            }
+        }
+        const at = s.indexOf(key);
+        if (at === -1) return null;
+        const range = document.createRange();
+        const [n1, i1] = map[at], [n2, , e2] = map[at + key.length - 1];
+        range.setStart(n1, i1); range.setEnd(n2, e2);
+        const rects = this.rectsFromRange(range, p.div);
+        return rects.length ? rects : null;
+    }
+
+    // selezione corrente dentro una pagina del lettore -> { p, rects, text } (solo la prima pagina se ne attraversa piu' d'una)
+    currentSelection() {
+        const sel = window.getSelection();
+        if (!this.annotations || !sel || sel.isCollapsed || !sel.rangeCount) return null;
+        let range = sel.getRangeAt(0);
+        const pageOf = (node) => (node?.nodeType === 1 ? node : node?.parentElement)?.closest?.('.pdf-page');
+        const div = pageOf(range.startContainer);
+        if (!div || !this.pagesBox.contains(div)) return null;
+        const p = this.pages[+div.dataset.page - 1];
+        if (!p) return null;
+        if (pageOf(range.endContainer) !== div) {
+            range = range.cloneRange();
+            range.setEndAfter(p.text.lastChild || p.text);
+        }
+        // testo della selezione: i <br> di pdf.js tra le righe diventano spazi (Range.toString li ignora)
+        let raw = '';
+        const walker = document.createTreeWalker(p.text, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            if (!range.intersectsNode(node)) continue;
+            if (node.nodeType === 1) { if (node.tagName === 'BR') raw += ' '; continue; }
+            const from = node === range.startContainer ? range.startOffset : 0;
+            const to = node === range.endContainer ? range.endOffset : node.data.length;
+            raw += node.data.slice(from, to);
+        }
+        // NFKC: le lettere matematiche del PDF (𝑎) diventano testo normale (a), leggibile nelle note esportate
+        const text = raw.normalize('NFKC').replace(/\s+/g, ' ').trim();
+        const rects = this.rectsFromRange(range, div);
+        return text && rects.length ? { p, rects, text } : null;
+    }
+
+    onSelection() {
+        const s = this.currentSelection();
+        if (!s) { this.selPop.classList.add('hidden'); return; }
+        const [x, y, w, h] = s.rects[s.rects.length - 1];
+        s.p.div.append(this.selPop);
+        this.selPop.classList.remove('hidden');
+        this.placePop(this.selPop, s.p, x + w, y + h);
+    }
+
+    // posiziona un riquadro sotto il punto (frazioni della pagina), dentro i bordi della pagina
+    placePop(pop, p, fx, fy) {
+        const W = p.div.clientWidth, H = p.div.clientHeight;
+        const left = Math.max(4, Math.min(W - pop.offsetWidth - 4, fx * W - pop.offsetWidth / 2));
+        let top = fy * H + 6;
+        if (top + pop.offsetHeight > H - 4) top = Math.max(4, fy * H - pop.offsetHeight - 30);
+        Object.assign(pop.style, { left: `${left}px`, top: `${top}px` });
+    }
+
+    highlightSelection(withNote) {
+        const s = this.currentSelection();
+        if (!s) return;
+        const it = this.annotations.add({ page: s.p.n, rects: s.rects, text: s.text });
+        window.getSelection().removeAllRanges();
+        this.selPop.classList.add('hidden');
+        this.drawNotes(s.p);
+        this.renderNotesList();
+        if (withNote) this.openNote(it.id);
+    }
+
+    onPageClick(e) {
+        if (e.target.closest('.pdf-pop')) return;
+        if (!window.getSelection()?.isCollapsed) return;
+        const div = e.target.closest('.pdf-page');
+        if (!div) return;
+        const r = div.getBoundingClientRect();
+        const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+        const hit = this.noteItems(+div.dataset.page).find(it => !it.stale && it.rects?.some(([x, y, w, h]) => fx >= x && fx <= x + w && fy >= y - 0.003 && fy <= y + h + 0.003));
+        if (hit) this.openNote(hit.id);
+        else this.closeNote();
+    }
+
+    openNote(id) {
+        const it = this.noteItems().find(x => x.id === id);
+        if (!it) return;
+        const p = this.pages[it.page - 1];
+        this.closeNote();
+        const area = el('textarea', { class: 'pdf-note-text', rows: '4', placeholder: 'scrivi una nota… (si salva da sola)', 'aria-label': 'Nota' });
+        area.value = it.note || '';
+        let t;
+        area.addEventListener('input', () => {
+            clearTimeout(t);
+            t = setTimeout(() => { this.annotations.update(id, { note: area.value.trim() }); this.drawNotes(p); this.renderNotesList(); }, 300);
+        });
+        area.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); area.blur(); this.closeNote(); } });
+        const quote = it.text.length > 180 ? it.text.slice(0, 180) + '…' : it.text;
+        const pop = this.notePop = el('div', { class: 'pdf-pop pdf-notepop', 'data-id': id },
+            el('div', { class: 'pdf-notepop-head' },
+                el('span', { class: 'dim small', text: `// nota · pag ${it.page}` }),
+                el('button', { class: 'pdf-btn', type: 'button', title: 'Chiudi (esc)', text: '[ × ]', onclick: () => this.closeNote() })),
+            el('blockquote', { class: 'pdf-note-quote', text: quote }),
+            area,
+            el('div', { class: 'pdf-notepop-actions' },
+                el('button', { class: 'pdf-btn', type: 'button', text: '[ copia testo ]', onclick: () => navigator.clipboard?.writeText(it.text) }),
+                el('button', { class: 'pdf-btn danger', type: 'button', text: '[ elimina ]', onclick: () => {
+                    clearTimeout(t);
+                    this.annotations.remove(id); this.closeNote(); this.drawNotes(p); this.renderNotesList();
+                } })));
+        // in caso di modifica in corso, al click altrove la nota si salva subito
+        pop.flush = () => { if (t) { clearTimeout(t); this.annotations.update(id, { note: area.value.trim() }); this.renderNotesList(); } };
+        p.div.append(pop);
+        const last = it.rects?.[it.rects.length - 1] || [0.1, 0.1, 0.8, 0.02];
+        this.placePop(pop, p, last[0] + last[2] / 2, last[1] + last[3]);
+        area.focus({ preventScroll: true });
+    }
+
+    closeNote() {
+        if (!this.notePop) return;
+        this.notePop.flush?.();
+        const id = this.notePop.dataset.id;
+        this.notePop.remove(); this.notePop = null;
+        const it = this.noteItems().find(x => x.id === id);
+        if (it) { const p = this.pages[it.page - 1]; if (p?.rendered) this.drawNotes(p); }
+    }
+
+    goToNote(it) {
+        const p = this.pages[it.page - 1];
+        if (!p) return;
+        const y = (it.rects?.[0]?.[1] || 0) * p.div.offsetHeight;
+        this.goTo(it.page, false, Math.max(0, y - 80));
+    }
+
+    renderNotesList() {
+        const list = this.noteItems();
+        this.notesBox.replaceChildren();
+        if (!list.length) return;
+        const short = (s, n) => (s.length > n ? s.slice(0, n) + '…' : s);
+        this.notesBox.append(el('div', { class: 'pdf-outline-title', text: `// evidenziazioni (${list.length})` }),
+            el('ul', { class: 'depth-0' }, ...list.map(it => el('li', { class: it.stale ? 'stale' : '' },
+                el('a', {
+                    href: '#', title: it.stale ? 'Dispensa ricompilata: testo non ancora ritrovato in questa pagina' : it.text,
+                    onclick: e => { e.preventDefault(); this.goToNote(it); if (!it.stale) setTimeout(() => this.openNote(it.id), 250); },
+                }, el('span', { class: 'dim', text: `pag ${it.page}${it.stale ? ' ?' : ''} · ` }), short(it.text, 70)),
+                it.note ? el('div', { class: 'pdf-note-line', text: '✎ ' + short(it.note, 90) }) : null))));
     }
 }
