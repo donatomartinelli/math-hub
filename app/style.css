@@ -128,6 +128,7 @@ select option { background: var(--bg); }
     background: var(--bg-sec); border: 1px solid var(--fg); padding: var(--space-2) var(--space-3); font-size: var(--font-sm);
     animation: toast-in 0.2s var(--ease);
 }
+.toast .pdf-btn { margin-left: var(--space-2); }
 @keyframes toast-in { from { transform: translateY(8px); opacity: 0; } }
 
 /* --- HOME: TERMINALE --- */

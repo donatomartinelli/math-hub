@@ -63,13 +63,34 @@ self.addEventListener('fetch', (e) => {
     }
     // pagine dell'app: rete, poi la copia in cache (l'app e' una sola pagina con router a hash)
     if (req.mode === 'navigate') {
+        pendingUpdate = false; // una pagina nuova carica gia' i file aggiornati
         e.respondWith(fetch(req).catch(() => caches.match('index.html', { cacheName: SHELL })));
         return;
     }
-    // resto del guscio: cache subito, aggiornamento in sottofondo
+    // resto del guscio: cache subito, aggiornamento in sottofondo; se il file e' cambiato la pagina lo viene a sapere
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => {
-        const fresh = fromNetwork(req, SHELL).catch(() => hit);
+        const fresh = fromNetwork(req, SHELL).then(res => {
+            if (hit && res.ok && changed(hit, res)) notifyUpdate();
+            return res;
+        }).catch(() => hit);
         if (hit) { e.waitUntil(fresh); return hit; }
         return fresh;
     }));
+});
+
+// stessa versione = stesso ETag (GitHub Pages) o stessa data di modifica (server locali)
+const versionOf = (res) => res.headers.get('etag') || res.headers.get('last-modified');
+const changed = (a, b) => { const va = versionOf(a), vb = versionOf(b); return !!va && !!vb && va !== vb; };
+
+// La pagina puo' non essere ancora in ascolto quando ci si accorge del cambiamento (succede mentre carica):
+// il service worker se lo ricorda e risponde quando la pagina chiede ("mh-hello").
+let pendingUpdate = false, lastNotice = 0;
+async function notifyUpdate() {
+    pendingUpdate = true;
+    if (Date.now() - lastNotice < 5000) return;
+    lastNotice = Date.now();
+    for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage({ type: 'mh-update' });
+}
+self.addEventListener('message', (e) => {
+    if (e.data?.type === 'mh-hello' && pendingUpdate) e.source?.postMessage({ type: 'mh-update' });
 });

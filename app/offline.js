@@ -6,7 +6,7 @@ const VERSIONS_KEY = 'mhPdfVersions';
 
 const listeners = new Set();
 export const offline = {
-    state: { supported: 'serviceWorker' in navigator && 'caches' in window, saved: 0, total: 0, busy: false, updated: [], online: navigator.onLine },
+    state: { supported: 'serviceWorker' in navigator && 'caches' in window, saved: 0, total: 0, busy: false, updated: [], online: navigator.onLine, updateReady: false },
     onChange(fn) { listeners.add(fn); fn(this.state); },
     set(patch) { Object.assign(this.state, patch); listeners.forEach(fn => fn(this.state)); },
 };
@@ -14,6 +14,13 @@ export const offline = {
 export function registerServiceWorker() {
     if (!offline.state.supported) return;
     navigator.serviceWorker.register('sw.js').catch(err => console.warn('service worker', err));
+    // versione nuova dell'app: file del guscio cambiati sul server, oppure un service worker nuovo che prende il controllo
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.type === 'mh-update') offline.set({ updateReady: true }); });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) offline.set({ updateReady: true }); });
+    // chiede al service worker se nel frattempo ha visto file nuovi (ripetuto: i controlli finiscono dopo il caricamento)
+    const hello = () => navigator.serviceWorker.controller?.postMessage({ type: 'mh-hello' });
+    [0, 3000, 10000].forEach(ms => setTimeout(hello, ms));
     addEventListener('online', () => offline.set({ online: true }));
     addEventListener('offline', () => offline.set({ online: false }));
 }

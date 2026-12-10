@@ -37,6 +37,10 @@ function setupStatus() {
         // forma corta per il telefono (vedi style.css)
         net.dataset.short = !s.online ? `⌁ ${pdf}` : s.busy ? `↓ ${pdf}` : s.total && s.saved === s.total ? '✓' : '';
         if (s.updated.length) { toast(`dispense aggiornate: ${s.updated.join(', ').toLowerCase()}`); s.updated = []; }
+        if (s.updateReady && !updateShown) {
+            updateShown = true;
+            toast('nuova versione di math-hub', { action: '[ ricarica ]', onAction: () => location.reload(), sticky: true });
+        }
     });
     const refresh = () => btn.classList.toggle('hidden', !install.available || install.standalone);
     install.onChange = refresh;
@@ -44,12 +48,24 @@ function setupStatus() {
     btn.addEventListener('click', () => install.prompt());
 }
 
-function toast(text) {
+let updateShown = false;
+
+// avviso in basso a destra; con action ha un pulsante, con sticky resta finche' non lo chiudi
+function toast(text, { action, onAction, sticky = false } = {}) {
     const t = document.createElement('div');
     t.className = 'toast';
-    t.textContent = `// ${text}`;
+    t.setAttribute('role', 'status');
+    t.append(`// ${text} `);
+    const btn = (label, fn) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'pdf-btn'; b.textContent = label;
+        b.addEventListener('click', fn);
+        return b;
+    };
+    if (action) t.append(btn(action, () => { t.remove(); onAction?.(); }));
+    if (sticky) t.append(btn('[ × ]', () => t.remove()));
     document.body.append(t);
-    setTimeout(() => t.remove(), 6000);
+    if (!sticky) setTimeout(() => t.remove(), 6000);
 }
 
 // --- ROUTER ----------------------------------------------------------------------
