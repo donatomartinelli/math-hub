@@ -222,6 +222,55 @@ select option { background: var(--bg); }
 .pdf-viewer.is-fullscreen { border: none; height: 100vh; }
 .pdf-viewer.is-fullscreen .pdf-shell { flex: 1; height: auto; min-height: 0; }
 
+/* --- MODALITA' STUDIO: dispensa + colonna dei riferimenti (refs.js) --- */
+body.reading.study-on .workspace { max-width: 1760px; }
+.viewer-bar a.study-btn.on { background: var(--fg); color: var(--bg); }
+.study-wrap.on { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 38vw, 640px); gap: var(--space-3); align-items: start; }
+.study-wrap:not(.on) .refs { display: none; }
+.refs {
+    border: 1px solid var(--line); background: var(--bg-sec); display: flex; flex-direction: column;
+    height: calc(100vh - 202px); min-height: 480px; position: sticky; top: var(--space-3);
+}
+.refs-head { display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
+.refs-title { font-family: var(--font-display); font-size-adjust: 0.56; font-size: 1.3rem; flex: 1; }
+.refs-toggle { display: none; }
+.refs-empty { padding: var(--space-3); line-height: 1.6; }
+.refs-list { flex: 1; overflow: auto; padding: var(--space-2); display: flex; flex-direction: column; gap: var(--space-2); scrollbar-color: var(--line-bright) var(--bg-sec); }
+.ref-card { border: 1px solid var(--line-bright); background: var(--bg); flex: none; }
+.ref-card.pinned { border-color: var(--fg); }
+.ref-card.flash { animation: ref-flash 0.6s var(--ease); }
+@keyframes ref-flash { from { outline: 2px solid var(--fg); outline-offset: 2px; } }
+.ref-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); padding: 2px var(--space-2); border-bottom: 1px solid var(--line); }
+.ref-title {
+    flex: 1; min-width: 120px; text-align: left; background: none; border: none; color: var(--fg); cursor: pointer;
+    font-family: var(--font-body); font-size: var(--font-xs); padding: 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ref-title::before { content: "v "; color: var(--fg-dim); }
+.ref-card.folded .ref-title::before { content: "> "; }
+.ref-card.folded .ref-body { display: none; }
+.ref-actions { display: inline-flex; gap: 2px; }
+.ref-actions .pdf-btn { font-size: 1.05rem; }
+.ref-body canvas { display: block; width: 100%; height: auto; }
+.ref-cut { padding: 2px var(--space-2); border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
+
+.study-wrap.is-fullscreen { background: var(--bg); height: 100vh; padding: var(--space-2); }
+.study-wrap.is-fullscreen .pdf-viewer { height: calc(100vh - 16px); }
+.study-wrap.is-fullscreen .pdf-shell { flex: 1; height: auto; min-height: 0; }
+.study-wrap.is-fullscreen .refs { height: calc(100vh - 16px); }
+
+/* tablet stretti e telefono: i riferimenti salgono dal basso */
+@media (max-width: 899px) {
+    .study-wrap.on { display: block; }
+    .refs {
+        position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 6; height: auto; min-height: 0;
+        max-height: 55vh; border: none; border-top: 1px solid var(--fg); box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.8);
+    }
+    .refs:not(.has-cards) { display: none; }
+    .refs-toggle { display: inline-block; }
+    .refs.collapsed .refs-list { display: none; }
+    .refs.collapsed .refs-toggle { transform: rotate(180deg); }
+}
+
 /* --- SFONDO: campo vettoriale ai lati (backdrop.js) --- */
 .bg-field {
     position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: none; opacity: 0.6;

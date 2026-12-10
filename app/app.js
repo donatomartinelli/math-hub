@@ -73,6 +73,7 @@ function route() {
     document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.nav === name));
     document.getElementById('prompt-path').textContent = name === 'home' ? '~' : `~/${[name, ...args].join('/')}`;
     document.title = name === 'home' ? 'math-hub' : `${name} · math-hub`;
+    document.body.classList.toggle('reading', name === 'dispense' && !!args[0]);
 
     if (name === 'home') library.renderHome();
     if (name === 'dispense') library.renderDispense(args[0], args[1]);

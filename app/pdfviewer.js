@@ -57,6 +57,11 @@ export class PdfViewer {
         this.query = '';
         this.onPage = null;        // callback(page) quando cambia la pagina corrente
         this.bookmarks = null;     // { list(): [{page, label}], toggle(page): void } fornito da chi usa il lettore
+        this.onRef = null;         // modalita' studio: (dest) -> true se il link interno e' stato gestito (scheda a lato)
+        this.onInvert = null;      // (on) quando si passa tra negativo e bianco
+        this.onOpen = null;        // (doc) quando un PDF e' pronto
+        this.extraKeys = null;     // altre scorciatoie { tasto: fn }
+        this.fullscreenTarget = null; // elemento da mettere a schermo intero (default: il lettore)
         this.build();
     }
 
@@ -128,10 +133,13 @@ export class PdfViewer {
         }).observe(this.scroller);
 
         document.addEventListener('keydown', e => this.onKey(e));
-        document.addEventListener('fullscreenchange', () => this.root.classList.toggle('is-fullscreen', document.fullscreenElement === this.root));
+        document.addEventListener('fullscreenchange', () => {
+            const t = this.fullscreenTarget || this.root;
+            t.classList.toggle('is-fullscreen', document.fullscreenElement === t);
+        });
     }
 
-    visible() { return this.root.offsetParent !== null || document.fullscreenElement === this.root; }
+    visible() { return this.root.offsetParent !== null || !!document.fullscreenElement?.contains(this.root); }
 
     onKey(e) {
         if (!this.doc || !this.visible() || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -146,7 +154,7 @@ export class PdfViewer {
             g: () => this.pageInput.focus(), '/': () => this.searchInput.focus(),
             Home: () => this.goTo(1), End: () => this.goTo(this.pages.length),
         };
-        const fn = keys[e.key];
+        const fn = keys[e.key] || this.extraKeys?.[e.key];
         if (fn) { e.preventDefault(); fn(); }
     }
 
@@ -156,6 +164,7 @@ export class PdfViewer {
         this.shell.classList.toggle('pdf-invert', on);
         for (const p of this.pages) if (p.rendered && p.inverted !== on) { flip(p.canvas); p.inverted = on; }
         this.invertBtn.textContent = on ? '[ ◐ nero ]' : '[ ◑ bianco ]';
+        this.onInvert?.(on);
     }
 
     toggleOutline(force) {
@@ -167,7 +176,7 @@ export class PdfViewer {
 
     toggleFullscreen() {
         if (document.fullscreenElement) document.exitFullscreen();
-        else this.root.requestFullscreen?.().catch(() => {});
+        else (this.fullscreenTarget || this.root).requestFullscreen?.().catch(() => {});
     }
 
     // --- apertura ---------------------------------------------------------------
@@ -201,6 +210,7 @@ export class PdfViewer {
             this.pages.forEach(p => this.observer.observe(p.div));
             this.goTo(page || 1, false);
             this.loadOutline();
+            this.onOpen?.(doc);
         } catch (err) {
             if (this.url !== url) return;
             console.error(err);
@@ -386,10 +396,23 @@ export class PdfViewer {
             if (a.url) Object.assign(link, { href: a.url, target: '_blank', rel: 'noopener' });
             else {
                 link.href = '#';
-                link.addEventListener('click', e => { e.preventDefault(); this.followDest(a.dest); });
+                link.title = 'ctrl+clic: vai alla pagina';
+                link.addEventListener('click', e => {
+                    e.preventDefault();
+                    // in modalita' studio il riferimento si apre a lato; ctrl/cmd+clic salta come sempre
+                    if (!(e.ctrlKey || e.metaKey) && this.onRef?.(a.dest)) return;
+                    this.followDest(a.dest);
+                });
             }
             p.links.append(link);
         }
+    }
+
+    async goToPoint(n, top) {
+        if (!this.doc) return;
+        const page = await this.doc.getPage(n);
+        const y = top == null ? 0 : Math.max(0, page.getViewport({ scale: this.scale }).convertToViewportPoint(0, top)[1] - 24);
+        this.goTo(n, false, y);
     }
 
     async followDest(dest) {

@@ -3,12 +3,16 @@ import { PDF_BASE_URL, CATALOG_URL } from './config.js';
 import { texToHtml, renderMath } from './texlite.js';
 import { PdfViewer } from './pdfviewer.js';
 import { progress } from './progress.js';
+import { RefPanel } from './refs.js';
+
+const STUDY_KEY = 'mhStudy';
 
 const el = (tag, attrs = {}, ...children) => {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
         if (k === 'class') n.className = v;
         else if (k === 'text') n.textContent = v;
+        else if (k.startsWith('on') && typeof v === 'function') n.addEventListener(k.slice(2), v);
         else n.setAttribute(k, v);
     }
     n.append(...children.filter(c => c !== null && c !== undefined));
@@ -145,11 +149,12 @@ export class Library {
         bar.append(
             el('a', { href: '#/dispense', text: '[ .. ]' }),
             el('span', { class: 'viewer-title', text: `${p.title.toLowerCase().replace(/\s+/g, '-')}.pdf` }),
+            this.studyBtn = el('a', { href: '#', class: 'study-btn', title: 'Modalità studio: i riferimenti si aprono a lato (s)', onclick: (e) => { e.preventDefault(); this.setStudy(!this.study); } }),
             el('a', { href: `#/enunciati?corso=${slug}`, text: '[ enunciati ]' }),
             el('a', { href: raw, target: '_blank', rel: 'noopener', text: '[ apri ]' }),
             el('a', { href: raw, download: p.file, text: '[ scarica ]' }));
 
-        if (!this.viewer) this.viewer = new PdfViewer(box);
+        if (!this.viewer) this.setupViewer(box);
         this.viewer.bookmarks = {
             list: () => progress.bookmarks(slug),
             toggle: (n) => progress.toggleBookmark(slug, n),
@@ -164,8 +169,36 @@ export class Library {
                 if (location.hash.startsWith(`#/dispense/${slug}`) && location.hash !== target) history.replaceState(null, '', target);
             }, 300);
         };
+        const entries = this.entries().filter(e => e.course === slug);
+        this.viewer.onOpen = (doc) => this.refs.setDocument(doc, slug, entries);
+        this.setStudy(this.study);
         // senza pagina nell'indirizzo si riprende da dove eri rimasto
         this.viewer.open(raw, parseInt(page, 10) || progress.last(slug)?.page || 1);
+    }
+
+    setupViewer(box) {
+        this.viewer = new PdfViewer(box);
+        this.refs = new RefPanel(document.getElementById('study-refs'), { onGo: (n, top) => this.viewer.goToPoint(n, top) });
+        this.refs.setInvert(this.viewer.invert);
+        this.viewer.onInvert = (on) => this.refs.setInvert(on);
+        this.viewer.extraKeys = { s: () => this.setStudy(!this.study) };
+        this.viewer.fullscreenTarget = document.getElementById('study-wrap');
+        try { this.study = JSON.parse(localStorage.getItem(STUDY_KEY) ?? 'true'); } catch { this.study = true; }
+    }
+
+    // modalita' studio: colonna dei riferimenti accanto alla dispensa
+    setStudy(on) {
+        const changed = on !== this.study;
+        this.study = on;
+        try { localStorage.setItem(STUDY_KEY, JSON.stringify(on)); } catch { /* niente */ }
+        document.body.classList.toggle('study-on', on);
+        document.getElementById('study-wrap').classList.toggle('on', on);
+        this.viewer.onRef = on ? (dest) => { this.refs.open(dest); return true; } : null;
+        if (this.studyBtn) {
+            this.studyBtn.textContent = on ? '[ ● studio ]' : '[ ○ studio ]';
+            this.studyBtn.classList.toggle('on', on);
+        }
+        if (changed) requestAnimationFrame(() => this.viewer.relayout());
     }
 
     // --- ENUNCIATI --------------------------------------------------------------

@@ -52,7 +52,11 @@
             <div id="dispense-list"></div>
             <div id="dispense-viewer" class="hidden">
                 <div id="viewer-bar" class="viewer-bar"></div>
-                <div id="pdf-viewer" class="pdf-viewer"></div>
+                <!-- modalita' studio: dispensa a sinistra, riferimenti a destra (pannello dal basso sul telefono) -->
+                <div id="study-wrap" class="study-wrap">
+                    <div id="pdf-viewer" class="pdf-viewer"></div>
+                    <aside id="study-refs" class="refs" aria-label="Riferimenti aperti"></aside>
+                </div>
             </div>
         </section>
 
@@ -91,6 +95,13 @@
                    Quando la CI pubblica una versione nuova di un PDF, al collegamento successivo viene riscaricata e un avviso ti dice quale.
                    Per installarla: [ installa ] in alto (Chrome, Edge), su Android menu ⋮ → <i>Installa app</i>,
                    su iPhone e iPad Safari → condividi → <i>Aggiungi alla schermata Home</i>.</p>
+
+                <h2>modalità studio</h2>
+                <p>[ ● studio ] (o <code>s</code>) mette accanto alla dispensa la colonna dei riferimenti. Un clic su un riferimento interno
+                   (il numero di un teorema, di una definizione, di una sezione) non salta più alla pagina: il pezzo citato viene ritagliato dal PDF,
+                   fino al blocco successivo o all'inizio della dimostrazione, e compare come scheda. La scheda più recente è un'anteprima e viene sostituita
+                   dalla prossima; [ ○ fissa ] la tiene, anche dopo un riavvio. [ + ] mostra di più (per esempio la dimostrazione), [ p.N ] apre quella pagina,
+                   il titolo riduce la scheda. <code>ctrl</code>+clic su un riferimento salta alla pagina come prima. Sul telefono le schede salgono dal basso.</p>
 
                 <h2>enunciati</h2>
                 <p>Cerca tra definizioni, teoremi, proposizioni, lemmi e corollari di tutti i corsi, filtrando per materia e tipo;
