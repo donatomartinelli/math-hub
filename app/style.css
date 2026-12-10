@@ -119,6 +119,17 @@ input:focus, select:focus { border-bottom-color: var(--fg); }
 select option { background: var(--bg); }
 .toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4); }
 
+.btn-small { font-size: 1.05rem; padding: 0 var(--space-2); }
+#net-status { letter-spacing: 0.05em; }
+
+/* avviso temporaneo in basso */
+.toast {
+    position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: 10; max-width: min(90vw, 420px);
+    background: var(--bg-sec); border: 1px solid var(--fg); padding: var(--space-2) var(--space-3); font-size: var(--font-sm);
+    animation: toast-in 0.2s var(--ease);
+}
+@keyframes toast-in { from { transform: translateY(8px); opacity: 0; } }
+
 /* --- HOME: TERMINALE --- */
 .terminal { max-width: 820px; }
 .term-cmd { font-size: 1.5rem; margin-top: var(--space-5); }
@@ -198,6 +209,8 @@ select option { background: var(--bg); }
     width: 280px; flex: none; overflow: auto; border-right: 1px solid var(--line);
     background: var(--bg-sec); padding: var(--space-3); font-size: var(--font-xs);
 }
+.pdf-bookmarks:not(:empty) { margin-bottom: var(--space-4); }
+.dispense-progress { flex-basis: 100%; }
 .pdf-outline-title { font-family: var(--font-display); font-size-adjust: 0.56; font-size: 1.3rem; margin-bottom: var(--space-2); }
 .pdf-outline ul { list-style: none; }
 .pdf-outline ul ul { margin-left: var(--space-3); border-left: 1px dashed var(--line); padding-left: var(--space-2); }
@@ -252,7 +265,12 @@ select option { background: var(--bg); }
 /* --- TELEFONO --- */
 @media (max-width: 700px) {
     .topbar { padding: var(--space-2) var(--space-4); }
-    .prompt { display: none; }
+    .prompt, .clock { display: none; }
+    .brand { flex-shrink: 0; }
+    .brand-name { white-space: nowrap; font-size: 1.3rem; }
+    .topbar-right { gap: var(--space-3); }
+    #net-status { font-size: 0; }
+    #net-status::after { content: attr(data-short); font-size: var(--font-xs); }
     .navbar { padding: 0 var(--space-2); }
     .workspace { padding: var(--space-4); }
     .section-title { font-size: 1.6rem; }

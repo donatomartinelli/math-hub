@@ -1,10 +1,11 @@
 // MATH-HUB // LETTORE PDF NATIVO (pdf.js su canvas, stile terminale, colori invertiti)
 // Pagine disegnate solo quando entrano in vista, livello di testo selezionabile, link interni,
 // indice dai segnalibri del PDF, ricerca, zoom e scorciatoie da tastiera.
-const PDFJS_BASE = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/';
+// pdf.js 4.10.38 copiato in vendor/ (serve offline e nell'app per Windows)
+const PDFJS_BASE = new URL('./vendor/pdfjs/', import.meta.url).href;
 let pdfjsPromise = null;
-const loadPdfjs = () => pdfjsPromise ||= import(`${PDFJS_BASE}build/pdf.min.mjs`).then(lib => {
-    lib.GlobalWorkerOptions.workerSrc = `${PDFJS_BASE}build/pdf.worker.min.mjs`;
+const loadPdfjs = () => pdfjsPromise ||= import(`${PDFJS_BASE}pdf.min.mjs`).then(lib => {
+    lib.GlobalWorkerOptions.workerSrc = `${PDFJS_BASE}pdf.worker.min.mjs`;
     return lib;
 });
 
@@ -55,6 +56,7 @@ export class PdfViewer {
         this.hits = [];
         this.query = '';
         this.onPage = null;        // callback(page) quando cambia la pagina corrente
+        this.bookmarks = null;     // { list(): [{page, label}], toggle(page): void } fornito da chi usa il lettore
         this.build();
     }
 
@@ -68,11 +70,12 @@ export class PdfViewer {
         this.searchInfo = el('span', { class: 'dim small pdf-search-info' });
         this.invertBtn = btn('', 'Inverti colori (i)', () => this.setInvert(!this.invert));
         this.fitBtn = btn('[ fit ]', 'Adatta alla larghezza (0)', () => { this.fit = true; store.set('pdfFit', true); this.relayout(); });
-        this.outlineBtn = btn('[ indice ]', 'Indice (t)', () => this.toggleOutline());
+        this.outlineBtn = btn('[ indice ]', 'Indice e segnalibri (t)', () => this.toggleOutline());
+        this.bmBtn = btn('[ ☆ ]', 'Segnalibro su questa pagina (b)', () => this.toggleBookmark());
 
         this.controls = el('div', { class: 'pdf-controls' },
             el('span', { class: 'pdf-group' },
-                this.outlineBtn),
+                this.outlineBtn, this.bmBtn),
             el('span', { class: 'pdf-group' },
                 btn('[ < ]', 'Pagina precedente (p)', () => this.goTo(this.current - 1)),
                 el('span', { class: 'dim' }, 'pag '), this.pageInput, this.pageTotal,
@@ -85,7 +88,9 @@ export class PdfViewer {
                 this.invertBtn,
                 btn('[ ⛶ ]', 'Schermo intero (f)', () => this.toggleFullscreen())));
 
-        this.outline = el('nav', { class: 'pdf-outline hidden', 'aria-label': 'Indice del PDF' });
+        this.bmBox = el('div', { class: 'pdf-bookmarks' });
+        this.toc = el('div');
+        this.outline = el('nav', { class: 'pdf-outline hidden', 'aria-label': 'Indice del PDF' }, this.bmBox, this.toc);
         this.pagesBox = el('div', { class: 'pdf-pages' });
         this.status = el('div', { class: 'pdf-status dim' });
         this.scroller = el('div', { class: 'pdf-scroll', tabindex: '0' }, this.status, this.pagesBox);
@@ -137,6 +142,7 @@ export class PdfViewer {
             '+': () => this.zoom(ZOOM_STEP), '=': () => this.zoom(ZOOM_STEP), '-': () => this.zoom(1 / ZOOM_STEP),
             0: () => { this.fit = true; store.set('pdfFit', true); this.relayout(); },
             i: () => this.setInvert(!this.invert), t: () => this.toggleOutline(), f: () => this.toggleFullscreen(),
+            b: () => this.toggleBookmark(),
             g: () => this.pageInput.focus(), '/': () => this.searchInput.focus(),
             Home: () => this.goTo(1), End: () => this.goTo(this.pages.length),
         };
@@ -173,11 +179,9 @@ export class PdfViewer {
         this.status.classList.remove('hidden');
         try {
             const lib = this.lib = await loadPdfjs();
-            const task = lib.getDocument({
-                url,
-                cMapUrl: `${PDFJS_BASE}cmaps/`, cMapPacked: true,
-                standardFontDataUrl: `${PDFJS_BASE}standard_fonts/`,
-            });
+            // file intero in una richiesta (niente Range): cosi' il service worker lo serve dalla cache offline.
+            // I PDF di LaTeX incorporano tutti i font: cmaps e standard_fonts non servono.
+            const task = lib.getDocument({ url, disableRange: true, disableStream: true });
             this.loadingTask = task;
             task.onProgress = ({ loaded, total }) => {
                 if (total) this.status.textContent = `caricamento pdf... ${Math.round(loaded / total * 100)}%`;
@@ -210,7 +214,7 @@ export class PdfViewer {
         this.doc?.destroy();
         this.doc = null; this.url = null; this.pages = []; this.index = null; this.hits = []; this.query = '';
         this.pagesBox.replaceChildren();
-        this.outline.replaceChildren();
+        this.toc.replaceChildren();
         this.searchInput.value = ''; this.searchInfo.textContent = '';
     }
 
@@ -277,8 +281,32 @@ export class PdfViewer {
         if (n !== this.current) {
             this.current = n;
             if (document.activeElement !== this.pageInput) this.pageInput.value = n;
-            this.onPage?.(n);
+            this.emitPage(n);
         }
+    }
+
+    emitPage(n) {
+        this.onPage?.(n);
+        this.refreshBookmarks();
+    }
+
+    // --- segnalibri (salvati da chi usa il lettore) ----------------------------------
+    toggleBookmark() {
+        if (!this.doc || !this.bookmarks) return;
+        this.bookmarks.toggle(this.current);
+        this.refreshBookmarks();
+    }
+
+    refreshBookmarks() {
+        const list = this.bookmarks?.list() || [];
+        const on = list.some(b => b.page === this.current);
+        this.bmBtn.textContent = on ? '[ ★ ]' : '[ ☆ ]';
+        this.bmBtn.classList.toggle('on', on);
+        this.bmBox.replaceChildren();
+        if (!list.length) return;
+        this.bmBox.append(el('div', { class: 'pdf-outline-title', text: '// segnalibri' }),
+            el('ul', { class: 'depth-0' }, ...list.map(b => el('li', {},
+                el('a', { href: '#', text: `pag ${b.page}${b.label ? ' · ' + b.label : ''}`, onclick: e => { e.preventDefault(); this.goTo(b.page, false); } })))));
     }
 
     goTo(n, smooth = true, yInPage = 0) {
@@ -288,7 +316,7 @@ export class PdfViewer {
         this.scroller.scrollTo({ top: p.div.offsetTop - 8 + yInPage, behavior: smooth ? 'smooth' : 'auto' });
         this.current = n;
         this.pageInput.value = n;
-        this.onPage?.(n);
+        this.emitPage(n);
         this.renderPage(n);
     }
 
@@ -399,9 +427,9 @@ export class PdfViewer {
         const doc = this.doc;
         const items = await doc.getOutline().catch(() => null);
         if (doc !== this.doc) return;
-        this.outline.replaceChildren();
+        this.toc.replaceChildren();
         if (!items?.length) {
-            this.outline.append(el('p', { class: 'dim small', text: 'nessun segnalibro in questo pdf' }));
+            this.toc.append(el('p', { class: 'dim small', text: 'nessun indice in questo pdf' }));
             return;
         }
         const list = (arr, depth) => el('ul', { class: `depth-${depth}` }, ...arr.map(it => el('li', {},
@@ -415,7 +443,7 @@ export class PdfViewer {
                 }
             }),
             depth < 2 && it.items?.length ? list(it.items, depth + 1) : null)));
-        this.outline.append(el('div', { class: 'pdf-outline-title', text: '// indice' }), list(items, 0));
+        this.toc.append(el('div', { class: 'pdf-outline-title', text: '// indice' }), list(items, 0));
     }
 
     // --- ricerca ----------------------------------------------------------------

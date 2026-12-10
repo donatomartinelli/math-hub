@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>math-hub</title>
+    <meta name="description" content="Appunti universitari di matematica e fisica di Donato Martinelli: dispense PDF e indice di definizioni e teoremi.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="vendor/katex/katex.min.css">
+    <script defer src="vendor/katex/katex.min.js"></script>
+    <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <a href="#/" class="brand-name">MATH-HUB</a>
+            <span class="prompt"><span class="dim">donato@unibas:</span><span id="prompt-path">~</span><span class="dim">$</span></span>
+        </div>
+        <div class="topbar-right">
+            <span id="net-status"></span>
+            <button id="btn-install" class="btn btn-small hidden" type="button" title="Installa math-hub su questo dispositivo">[ installa ]</button>
+            <span id="clock" class="clock">--:--</span>
+        </div>
+    </header>
+
+    <nav class="navbar" aria-label="Sezioni">
+        <a class="nav-link" data-nav="home" href="#/">~</a>
+        <a class="nav-link" data-nav="dispense" href="#/dispense">dispense</a>
+        <a class="nav-link" data-nav="enunciati" href="#/enunciati">enunciati</a>
+        <a class="nav-link" data-nav="docs" href="#/docs">docs</a>
+    </nav>
+
+    <main class="workspace">
+
+        <!-- HOME -->
+        <section data-route="home">
+            <div id="home-body" class="terminal"></div>
+        </section>
+
+        <!-- DISPENSE: elenco + visualizzatore PDF -->
+        <section data-route="dispense" class="hidden">
+            <h1 class="section-title">// DISPENSE</h1>
+            <div id="dispense-list"></div>
+            <div id="dispense-viewer" class="hidden">
+                <div id="viewer-bar" class="viewer-bar"></div>
+                <div id="pdf-viewer" class="pdf-viewer"></div>
+            </div>
+        </section>
+
+        <!-- ENUNCIATI -->
+        <section data-route="enunciati" class="hidden">
+            <h1 class="section-title">// ENUNCIATI</h1>
+            <form id="enunciati-form" class="toolbar" autocomplete="off">
+                <span class="dim">grep</span>
+                <input type="search" name="q" placeholder="cerca: titolo, etichetta, testo..." class="grow">
+                <select name="corso"><option value="">tutti i corsi</option></select>
+                <select name="tipo"><option value="">tutti i tipi</option></select>
+                <button class="btn" type="submit">[ CERCA ]</button>
+            </form>
+            <div id="enunciati-body"></div>
+        </section>
+
+        <!-- DOCS -->
+        <section data-route="docs" class="hidden">
+            <h1 class="section-title">// DOCS</h1>
+            <div class="panel docs">
+                <h2>da dove arrivano i dati</h2>
+                <p>Tutto nasce dai sorgenti LaTeX del repo <b>math-tex</b>. A ogni push la CI compila i PDF <b>completi</b>
+                   (tutti i capitoli, con le dimostrazioni) dei corsi universitari e li pubblica qui in <code>library/</code> (e nell'archivio privato math-pdf);
+                   poi estrae definizioni e teoremi in <code>data/catalog.json</code>. Per studiare puoi stampare in locale solo alcuni capitoli
+                   o senza dimostrazioni con <code>&lt;Materia&gt;/studio.tex</code>: il sito resta completo.</p>
+
+                <h2>dispense</h2>
+                <p>I PDF si leggono in un lettore integrato (pdf.js), in negativo per restare nello stile del sito: [ ◐ ] o <code>i</code> torna al bianco.
+                   Tasti: <code>n</code>/<code>p</code> pagina, <code>+</code>/<code>-</code>/<code>0</code> zoom, <code>/</code> cerca, <code>g</code> vai a pagina,
+                   <code>t</code> indice e segnalibri, <code>b</code> segnalibro sulla pagina, <code>f</code> schermo intero. La pagina aperta resta nell'indirizzo,
+                   quindi un link riapre il PDF lì; senza pagina nell'indirizzo la dispensa riparte dall'ultima letta, e la home mostra cosa stavi studiando.
+                   Ultime pagine e segnalibri restano su questo dispositivo.</p>
+
+                <h2>offline e installazione</h2>
+                <p>Al primo avvio l'app scarica tutte le dispense: in alto <code>OFFLINE ✓</code> vuol dire che puoi studiare senza rete.
+                   Quando la CI pubblica una versione nuova di un PDF, al collegamento successivo viene riscaricata e un avviso ti dice quale.
+                   Per installarla: [ installa ] in alto (Chrome, Edge), su Android menu ⋮ → <i>Installa app</i>,
+                   su iPhone e iPad Safari → condividi → <i>Aggiungi alla schermata Home</i>.</p>
+
+                <h2>enunciati</h2>
+                <p>Cerca tra definizioni, teoremi, proposizioni, lemmi e corollari di tutti i corsi, filtrando per materia e tipo;
+                   ogni voce mostra l'enunciato e apre il PDF alla pagina giusta.</p>
+
+                <h2>sfondo</h2>
+                <p>Ai lati di ogni scheda scorre un campo vettoriale, scelto in base alla scheda o alla materia aperta; la riga in basso a sinistra
+                   ne riporta l'equazione. Il cursore lo perturba. Su telefono e finestre strette il campo passa dietro al testo, più tenue.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer dim small">
+        <a href="../">presentazione</a> · <a href="https://donatomartinelli.github.io/">donatomartinelli.github.io</a> · sorgenti in math-tex · <a href="https://github.com/DonatoMartinelli/math-hub">codice</a>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

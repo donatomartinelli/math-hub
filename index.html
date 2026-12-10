@@ -3,96 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>math-hub</title>
-    <meta name="description" content="Appunti universitari di matematica e fisica di Donato Martinelli: dispense PDF e indice di definizioni e teoremi.">
-    <link rel="manifest" href="manifest.json">
+    <title>math-hub · appunti universitari da studiare ovunque</title>
+    <script>
+        // i vecchi link (math-hub/#/dispense/...) portano all'app
+        const toApp = () => { if (location.hash.startsWith('#/')) location.replace('app/' + location.hash); };
+        toApp();
+        addEventListener('hashchange', toApp);
+    </script>
+    <meta name="description" content="Gli appunti universitari di matematica e fisica di Donato Martinelli, scritti in LaTeX: dispense, indice degli enunciati, studio offline su telefono, tablet e Windows.">
+    <meta property="og:title" content="math-hub">
+    <meta property="og:description" content="Appunti universitari scritti in LaTeX, da studiare ovunque: browser, telefono, offline e Windows.">
+    <meta property="og:type" content="website">
     <meta name="theme-color" content="#000000">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="app/style.css">
+    <style>
+        .landing { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-6); }
+        .hero { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; gap: var(--space-4); }
+        .hero h1 { font-size: clamp(3.4rem, 11vw, 7rem); line-height: 0.9; letter-spacing: 0.06em; }
+        .hero .lead { font-size: var(--font-lg); color: var(--fg-muted); max-width: 640px; line-height: 1.6; }
+        .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
+        .cta .btn { font-size: 1.6rem; padding: var(--space-2) var(--space-4); text-decoration: none; display: inline-block; }
+        .cta .btn-primary { margin-top: 0; background: var(--fg); color: var(--bg); }
+        .cta .btn-primary:hover { background: var(--bg); color: var(--fg); }
+        .cta .btn[aria-disabled="true"] { color: var(--fg-dim); border-color: var(--line); cursor: default; }
+        .cta .btn[aria-disabled="true"]:hover { background: transparent; }
+        .stats { font-size: var(--font-sm); }
+        .block { margin-top: var(--space-6); }
+        .block h2 { font-size: 2rem; margin-bottom: var(--space-4); }
+        .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); }
+        .feature { border: 1px solid var(--line); background: var(--bg-sec); padding: var(--space-4); }
+        .feature h3 { font-size: 1.5rem; margin-bottom: var(--space-2); }
+        .feature p { color: var(--fg-muted); font-size: var(--font-sm); line-height: 1.6; }
+        .feature .tag { font-size: var(--font-2xs); color: var(--fg-dim); border: 1px solid var(--line-bright); padding: 0 4px; margin-left: var(--space-2); vertical-align: middle; font-family: var(--font-body); }
+        .pipeline { font-size: var(--font-sm); line-height: 1.9; }
+        .install p { color: var(--fg-muted); line-height: 1.7; margin-bottom: var(--space-2); }
+        .bg-field { display: block; opacity: 0.5; -webkit-mask-image: none; mask-image: none; }
+        @media (max-width: 700px) { .landing { padding: var(--space-5) var(--space-4); } .hero { min-height: 55vh; } }
+    </style>
 </head>
 <body>
+    <canvas class="bg-field" aria-hidden="true"></canvas>
 
-    <header class="topbar">
-        <div class="brand">
-            <a href="#/" class="brand-name">MATH-HUB</a>
-            <span class="prompt"><span class="dim">donato@unibas:</span><span id="prompt-path">~</span><span class="dim">$</span></span>
-        </div>
-        <div class="topbar-right">
-            <span id="clock" class="clock">--:--</span>
-        </div>
-    </header>
-
-    <nav class="navbar" aria-label="Sezioni">
-        <a class="nav-link" data-nav="home" href="#/">~</a>
-        <a class="nav-link" data-nav="dispense" href="#/dispense">dispense</a>
-        <a class="nav-link" data-nav="enunciati" href="#/enunciati">enunciati</a>
-        <a class="nav-link" data-nav="docs" href="#/docs">docs</a>
-    </nav>
-
-    <main class="workspace">
-
-        <!-- HOME -->
-        <section data-route="home">
-            <div id="home-body" class="terminal"></div>
+    <main class="landing">
+        <section class="hero">
+            <p class="dim">donato@unibas:~$ cat README</p>
+            <h1>MATH-HUB</h1>
+            <p class="lead">Gli appunti dei miei corsi universitari di matematica e fisica, scritti in LaTeX e trasformati in un'app di studio:
+                dispense complete, indice di definizioni e teoremi, tutto disponibile anche senza rete su computer, tablet e telefono.</p>
+            <div class="cta">
+                <a class="btn btn-primary" href="app/">[ apri nel browser ]</a>
+                <a class="btn" href="#installa">[ installa ]</a>
+                <span class="btn" aria-disabled="true" title="In arrivo">[ windows · presto ]</span>
+            </div>
+            <p id="stats" class="dim stats"></p>
         </section>
 
-        <!-- DISPENSE: elenco + visualizzatore PDF -->
-        <section data-route="dispense" class="hidden">
-            <h1 class="section-title">// DISPENSE</h1>
-            <div id="dispense-list"></div>
-            <div id="dispense-viewer" class="hidden">
-                <div id="viewer-bar" class="viewer-bar"></div>
-                <div id="pdf-viewer" class="pdf-viewer"></div>
+        <section class="block">
+            <h2>// cosa fa</h2>
+            <div class="features">
+                <div class="feature"><h3>dispense</h3><p>I PDF completi di ogni corso, con le dimostrazioni, in un lettore integrato in negativo: indice, ricerca, zoom, scorciatoie da tastiera, link interni.</p></div>
+                <div class="feature"><h3>enunciati</h3><p>Definizioni, teoremi, lemmi e corollari di tutti i corsi in un unico indice: cerchi, leggi l'enunciato con le formule e apri il PDF alla pagina giusta.</p></div>
+                <div class="feature"><h3>offline</h3><p>Al primo avvio scarica tutte le dispense; poi funziona senza rete e si aggiorna da solo quando escono versioni nuove degli appunti.</p></div>
+                <div class="feature"><h3>dove eri rimasto</h3><p>Ogni dispensa riapre all'ultima pagina letta, con i segnalibri che metti mentre studi.</p></div>
+                <div class="feature"><h3>modalità studio <span class="tag">in arrivo</span></h3><p>La dispensa a sinistra; i teoremi citati si aprono in una colonna accanto, senza perdere il punto in cui stai leggendo.</p></div>
+                <div class="feature"><h3>grafo <span class="tag">in arrivo</span></h3><p>La mappa 3D delle dipendenze: quali risultati usa un teorema e quali lo usano.</p></div>
             </div>
         </section>
 
-        <!-- ENUNCIATI -->
-        <section data-route="enunciati" class="hidden">
-            <h1 class="section-title">// ENUNCIATI</h1>
-            <form id="enunciati-form" class="toolbar" autocomplete="off">
-                <span class="dim">grep</span>
-                <input type="search" name="q" placeholder="cerca: titolo, etichetta, testo..." class="grow">
-                <select name="corso"><option value="">tutti i corsi</option></select>
-                <select name="tipo"><option value="">tutti i tipi</option></select>
-                <button class="btn" type="submit">[ CERCA ]</button>
-            </form>
-            <div id="enunciati-body"></div>
+        <section class="block">
+            <h2>// come funziona</h2>
+            <pre class="pipeline">math-tex (sorgenti LaTeX)
+  └─ a ogni push la CI compila i PDF ed estrae definizioni e teoremi
+       └─ math-hub (questo sito, GitHub Pages): dispense + catalog.json
+            └─ l'app li scarica e li tiene in cache per lo studio offline</pre>
         </section>
 
-        <!-- DOCS -->
-        <section data-route="docs" class="hidden">
-            <h1 class="section-title">// DOCS</h1>
-            <div class="panel docs">
-                <h2>da dove arrivano i dati</h2>
-                <p>Tutto nasce dai sorgenti LaTeX del repo <b>math-tex</b>. A ogni push la CI compila i PDF <b>completi</b>
-                   (tutti i capitoli, con le dimostrazioni) dei corsi universitari e li pubblica qui in <code>library/</code> (e nell'archivio privato math-pdf);
-                   poi estrae definizioni e teoremi in <code>data/catalog.json</code>. Per studiare puoi stampare in locale solo alcuni capitoli
-                   o senza dimostrazioni con <code>&lt;Materia&gt;/studio.tex</code>: il sito resta completo.</p>
-
-                <h2>dispense</h2>
-                <p>I PDF si leggono in un lettore integrato (pdf.js), in negativo per restare nello stile del sito: [ ◐ ] o <code>i</code> torna al bianco.
-                   Tasti: <code>n</code>/<code>p</code> pagina, <code>+</code>/<code>-</code>/<code>0</code> zoom, <code>/</code> cerca, <code>g</code> vai a pagina,
-                   <code>t</code> indice, <code>f</code> schermo intero. La pagina aperta resta nell'indirizzo, quindi un link riapre il PDF lì.</p>
-
-                <h2>enunciati</h2>
-                <p>Cerca tra definizioni, teoremi, proposizioni, lemmi e corollari di tutti i corsi, filtrando per materia e tipo;
-                   ogni voce mostra l'enunciato e apre il PDF alla pagina giusta.</p>
-
-                <h2>sfondo</h2>
-                <p>Ai lati di ogni scheda scorre un campo vettoriale, scelto in base alla scheda o alla materia aperta; la riga in basso a sinistra
-                   ne riporta l'equazione. Il cursore lo perturba. Su telefono e finestre strette il campo passa dietro al testo, più tenue.</p>
-            </div>
+        <section class="block install" id="installa">
+            <h2>// installa</h2>
+            <p><b>Computer (Chrome, Edge):</b> apri l'app e usa [ installa ] in alto, o l'icona di installazione nella barra degli indirizzi.</p>
+            <p><b>Android:</b> apri l'app in Chrome, menu ⋮ → <i>Installa app</i>.</p>
+            <p><b>iPhone e iPad:</b> apri l'app in Safari, condividi → <i>Aggiungi alla schermata Home</i>.</p>
+            <p><b>Windows:</b> un programma vero da scaricare, in arrivo.</p>
         </section>
     </main>
 
-    <footer class="footer dim small">
-        <a href="https://donatomartinelli.github.io/">donatomartinelli.github.io</a> · sorgenti in math-tex · <a href="https://github.com/DonatoMartinelli/math-hub">codice</a>
+    <footer class="footer dim small" style="position:relative;z-index:1">
+        <a href="https://donatomartinelli.github.io/">donatomartinelli.github.io</a> · <a href="https://github.com/DonatoMartinelli/math-hub">codice</a>
     </footer>
 
-    <script type="module" src="app.js"></script>
+    <script type="module">
+        import { FlowField } from './app/field.js';
+        const canvas = document.querySelector('.bg-field');
+        const ff = new FlowField(canvas, { mouse: document, density: 1 / 1800, maxParticles: 1100, unit: 0.16, alpha: 0.75, fade: 0.06, vortex: 1.6 });
+        ff.set('van-der-pol');
+        ff.start();
+
+        // numeri veri, dagli stessi file che usa l'app
+        Promise.all([fetch('library/manifest.json').then(r => r.json()), fetch('data/catalog.json').then(r => r.json())])
+            .then(([man, cat]) => {
+                const pages = man.pdfs.reduce((n, p) => n + (p.pages || 0), 0);
+                document.getElementById('stats').textContent =
+                    `${man.pdfs.length} corsi · ${pages} pagine · ${cat.entries.length} enunciati · aggiornato ${String(man.generatedAt).slice(0, 10)}`;
+            }).catch(() => {});
+    </script>
 </body>
 </html>

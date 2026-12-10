@@ -1,16 +1,21 @@
 // MATH-HUB // MAIN APPLICATION CONTROLLER (router a hash + moduli)
 import { Library } from './library.js';
 import { setBackdrop } from './backdrop.js';
+import { offline, install, registerServiceWorker, syncPdfs } from './offline.js';
 
 const library = new Library();
 
 window.addEventListener('DOMContentLoaded', async () => {
     startClock();
+    registerServiceWorker();
+    setupStatus();
     const libraryReady = library.load(); // manifest PDF + catalogo
     window.addEventListener('hashchange', route);
     route();
     await libraryReady; // la pagina funziona anche senza
     route();
+    syncPdfs(library); // tutte le dispense in cache, per lo studio offline
+    addEventListener('online', () => syncPdfs(library));
 });
 
 function startClock() {
@@ -18,6 +23,33 @@ function startClock() {
     const tick = () => { el.textContent = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); };
     tick();
     setInterval(tick, 15000);
+}
+
+// --- barra in alto: stato offline e installazione ----------------------------------
+function setupStatus() {
+    const net = document.getElementById('net-status');
+    const btn = document.getElementById('btn-install');
+    offline.onChange(s => {
+        if (!s.supported) { net.textContent = ''; return; }
+        const pdf = s.total ? `${s.saved}/${s.total}` : '';
+        net.textContent = !s.online ? `OFFLINE ${pdf}` : s.busy ? `SCARICO ${pdf}` : s.total && s.saved === s.total ? 'OFFLINE ✓' : '';
+        net.title = s.total ? `${s.saved} dispense su ${s.total} disponibili senza rete` : '';
+        // forma corta per il telefono (vedi style.css)
+        net.dataset.short = !s.online ? `⌁ ${pdf}` : s.busy ? `↓ ${pdf}` : s.total && s.saved === s.total ? '✓' : '';
+        if (s.updated.length) { toast(`dispense aggiornate: ${s.updated.join(', ').toLowerCase()}`); s.updated = []; }
+    });
+    const refresh = () => btn.classList.toggle('hidden', !install.available || install.standalone);
+    install.onChange = refresh;
+    refresh();
+    btn.addEventListener('click', () => install.prompt());
+}
+
+function toast(text) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = `// ${text}`;
+    document.body.append(t);
+    setTimeout(() => t.remove(), 6000);
 }
 
 // --- ROUTER ----------------------------------------------------------------------

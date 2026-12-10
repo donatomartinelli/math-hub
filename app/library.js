@@ -2,6 +2,7 @@
 import { PDF_BASE_URL, CATALOG_URL } from './config.js';
 import { texToHtml, renderMath } from './texlite.js';
 import { PdfViewer } from './pdfviewer.js';
+import { progress } from './progress.js';
 
 const el = (tag, attrs = {}, ...children) => {
     const n = document.createElement(tag);
@@ -46,7 +47,8 @@ export class Library {
     pdfUrl(slug, page) {
         const p = this.pdf(slug);
         if (!p) return null;
-        const url = new URL(`pdf/${p.file}`, PDF_BASE_URL).href;
+        // la versione nell'URL: un PDF ricompilato ha un indirizzo nuovo, e la cache offline non serve quello vecchio
+        const url = new URL(`pdf/${p.file}${p.sha256 ? '?v=' + p.sha256.slice(0, 12) : ''}`, PDF_BASE_URL).href;
         return page ? `${url}#page=${page}` : url;
     }
     entries() { return this.catalog?.entries || []; }
@@ -59,6 +61,19 @@ export class Library {
 
         root.append(line('whoami'),
             el('p', { class: 'term-out', text: 'math-hub: appunti dei corsi universitari, dispense PDF e indice degli enunciati. Tutto generato dai sorgenti LaTeX di math-tex.' }));
+
+        const recent = progress.recent().filter(r => this.hasPdf(r.slug)).slice(0, 3);
+        if (recent.length) {
+            root.append(line('continua'));
+            const cl = el('ul', { class: 'term-list' });
+            for (const r of recent) {
+                const p = this.pdf(r.slug);
+                cl.append(el('li', {},
+                    el('a', { href: `#/dispense/${r.slug}/${r.page}`, text: `${p.title.toLowerCase().replace(/\s+/g, '-')}.pdf : pag ${r.page}` }),
+                    el('span', { class: 'dim', text: r.at.slice(0, 10) })));
+            }
+            root.append(cl);
+        }
 
         root.append(line('ls dispense/'));
         const ul = el('ul', { class: 'term-list' });
@@ -103,9 +118,11 @@ export class Library {
             const ul = el('ul', { class: 'term-list big' });
             for (const p of pdfs) {
                 const n = this.entries().filter(e => e.course === p.slug).length;
+                const last = progress.last(p.slug), bms = progress.bookmarks(p.slug).length;
                 ul.append(el('li', {},
                     el('a', { href: `#/dispense/${p.slug}`, text: `[ ${p.title.toUpperCase()} ]` }),
-                    el('span', { class: 'dim', text: [p.pages && `${p.pages} pag`, n && `${n} enunciati`, `${Math.round(p.bytes / 1024)} KB`, (p.builtAt || '').slice(0, 10)].filter(Boolean).join(' · ') })));
+                    el('span', { class: 'dim', text: [p.pages && `${p.pages} pag`, n && `${n} enunciati`, `${Math.round(p.bytes / 1024)} KB`, (p.builtAt || '').slice(0, 10)].filter(Boolean).join(' · ') }),
+                    last || bms ? el('span', { class: 'dim small dispense-progress', text: [last && `ultima lettura: pag ${last.page}`, bms && `${bms} segnalibri`].filter(Boolean).join(' · ') }) : null));
             }
             list.append(ul);
             const commit = (this.manifest.sourceCommit || '').slice(0, 7);
@@ -133,16 +150,22 @@ export class Library {
             el('a', { href: raw, download: p.file, text: '[ scarica ]' }));
 
         if (!this.viewer) this.viewer = new PdfViewer(box);
+        this.viewer.bookmarks = {
+            list: () => progress.bookmarks(slug),
+            toggle: (n) => progress.toggleBookmark(slug, n),
+        };
         // la pagina corrente finisce nell'indirizzo senza riattivare il router (replaceState non genera hashchange)
         let t;
         this.viewer.onPage = (n) => {
+            progress.setPage(slug, n);
             clearTimeout(t);
             t = setTimeout(() => {
                 const target = `#/dispense/${slug}/${n}`;
                 if (location.hash.startsWith(`#/dispense/${slug}`) && location.hash !== target) history.replaceState(null, '', target);
             }, 300);
         };
-        this.viewer.open(raw, parseInt(page, 10) || 1);
+        // senza pagina nell'indirizzo si riprende da dove eri rimasto
+        this.viewer.open(raw, parseInt(page, 10) || progress.last(slug)?.page || 1);
     }
 
     // --- ENUNCIATI --------------------------------------------------------------
