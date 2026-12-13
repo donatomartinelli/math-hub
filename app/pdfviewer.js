@@ -314,7 +314,7 @@ export class PdfViewer {
     // --- apertura ---------------------------------------------------------------
     measureTop() {
         const top = Math.round(this.root.getBoundingClientRect().top + window.scrollY);
-        if (top > 0) document.documentElement.style.setProperty('--viewer-top', `${top}px`);
+        if (top >= 0) document.documentElement.style.setProperty('--viewer-top', `${top}px`);
     }
 
     async open(url, page = 1) {

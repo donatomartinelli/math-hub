@@ -2,7 +2,7 @@
 // Nodi: enunciati con \label. Archi: \ref dall'enunciato (o dalla sua dimostrazione) verso un altro enunciato.
 // Luminosita' del nodo proporzionale al grado, come in MAPH. Scelto un nodo, restano accesi lui e il suo vicinato;
 // il pannello elenca cosa usa e da cosa e' usato, e lo apre nella dispensa o come scheda della modalita' studio.
-import { texToHtml, renderMath } from './texlite.js';
+import { texToHtml, renderMath, stmtName } from './texlite.js';
 
 // 3d-force-graph 1.73.4 (contiene three.js) copiato in vendor/: funziona offline
 const LIB_URL = new URL('./vendor/3d-force-graph/3d-force-graph.min.js', import.meta.url).href;
@@ -12,6 +12,7 @@ let graph = null;
 let currentKey = null;
 let selected = null;       // nodo scelto
 let near = new Set();      // id del vicinato del nodo scelto
+let showAll = false;       // anche gli enunciati che non citano e non sono citati
 
 function loadLib() {
     if (window.ForceGraph3D) return Promise.resolve();
@@ -50,7 +51,7 @@ function buildData(entries, course) {
     for (const l of links) { degree[l.source]++; degree[l.target]++; uses[l.target].push(l.source); usedBy[l.source].push(l.target); }
     const maxDeg = Math.max(1, ...Object.values(degree));
     const nodes = nodesSrc.map(e => ({
-        id: e.label, name: e.title || e.label.replace(/_/g, ' '), type: e.type, entry: e,
+        id: e.label, name: stmtName(e), type: e.type, entry: e,
         degree: degree[e.label], maxDeg, uses: uses[e.label], usedBy: usedBy[e.label],
     }));
     return { nodes, links };
@@ -64,19 +65,30 @@ function nodeColor(n) {
         if (near.has(n.id)) return '#bdbdbd';
         return '#1c1c1c';
     }
-    if (n.degree === 0) return '#262626';
+    if (n.degree === 0) return '#3a3a3a';
     if (n.maxDeg <= 1) return '#ffffff';
-    const L = 30 + ((n.degree - 1) / (n.maxDeg - 1)) * 70;
+    const L = 62 + Math.sqrt((n.degree - 1) / (n.maxDeg - 1)) * 38;
     return `hsl(0, 0%, ${L}%)`;
 }
 
+const visible = (n) => showAll || n.degree > 0 || n === selected;
 const linkOn = (l) => !selected || linkEnd(l.source) === selected.id || linkEnd(l.target) === selected.id;
 
 function refresh() {
-    graph?.nodeColor(graph.nodeColor()).linkColor(graph.linkColor()).linkWidth(graph.linkWidth());
+    graph?.nodeVisibility(graph.nodeVisibility()).nodeColor(graph.nodeColor()).linkColor(graph.linkColor()).linkWidth(graph.linkWidth());
 }
 
 const label = (e) => `${e.type}${e.number ? ' ' + e.number : ''}`;
+
+// centro = mediana dei nodi piu' collegati; distanza = quanto basta per vederne l'85%
+function frameCluster() {
+    const ns = graph.graphData().nodes.filter(n => n.degree > 1 && Number.isFinite(n.x));
+    if (ns.length < 3) return;
+    const at = (arr, q) => arr.sort((a, b) => a - b)[Math.floor(arr.length * q)];
+    const c = { x: at(ns.map(n => n.x), 0.5), y: at(ns.map(n => n.y), 0.5), z: at(ns.map(n => n.z), 0.5) };
+    const r = at(ns.map(n => Math.hypot(n.x - c.x, n.y - c.y, n.z - c.z)), 0.85);
+    graph.cameraPosition({ x: c.x, y: c.y, z: c.z + r * 1.9 }, c, 900);
+}
 
 export async function renderGraph(library, course, focusLabel) {
     const box = document.getElementById('graph-canvas');
@@ -93,7 +105,15 @@ export async function renderGraph(library, course, focusLabel) {
 
     if (!library.catalog) { status.replaceChildren(library.missing()); return; }
     const data = buildData(library.entries(), course);
-    status.textContent = `${data.nodes.length} nodi · ${data.links.length} archi${data.links.length ? '' : ' (aggiungi \\ref tra enunciati per vedere le dipendenze)'}`;
+    const linked = data.nodes.filter(n => n.degree > 0).length;
+    status.textContent = data.links.length
+        ? `${linked} enunciati collegati da ${data.links.length} citazioni`
+        : 'nessuna citazione tra gli enunciati di questo corso';
+    const all = document.getElementById('graph-all');
+    all.closest('label').classList.toggle('hidden', linked === data.nodes.length);
+    document.getElementById('graph-all-n').textContent = data.nodes.length - linked;
+    all.onchange = () => { showAll = all.checked; refresh(); };
+    if (!data.links.length) { showAll = all.checked = true; }
 
     try { await loadLib(); } catch (err) { status.textContent = err.message; return; }
 
@@ -152,15 +172,18 @@ export async function renderGraph(library, course, focusLabel) {
                 .backgroundColor('#000000')
                 .showNavInfo(false)
                 .nodeLabel(n => `${label(n.entry)} · ${n.name}`)
-                .nodeRelSize(3)
+                .nodeRelSize(4)
+                .nodeOpacity(1)
+                .nodeVisibility(visible)
                 .nodeColor(nodeColor)
                 .linkColor(l => (linkOn(l) ? '#ffffff' : '#2a2a2a'))
-                .linkOpacity(0.6)
-                .linkWidth(l => (selected && linkOn(l) ? 1.4 : 0.6))
+                .linkOpacity(0.75)
+                .linkWidth(l => (selected && linkOn(l) ? 1.8 : 0.9))
                 .linkDirectionalArrowLength(3.5)
                 .linkDirectionalArrowRelPos(1)
                 .onBackgroundClick(unfocus);
         } catch (err) { status.textContent = `grafo 3d non disponibile su questo dispositivo (${err.message})`; return; }
+        graph.lights().forEach(l => { l.intensity *= 2.2; }); // i grigi dei nodi uscivano quasi neri
         const resize = () => graph.width(box.clientWidth).height(box.clientHeight);
         new ResizeObserver(resize).observe(box);
         resize();
@@ -174,6 +197,8 @@ export async function renderGraph(library, course, focusLabel) {
         selected = null; near = new Set();
         panel.classList.add('hidden');
         graph.graphData(data);
+        // inquadra il gruppo piu' fitto: le coppie sparse intorno porterebbero la camera troppo lontano
+        if (data.links.length) setTimeout(() => { if (currentKey === key && !selected) frameCluster(); }, 2600);
     }
     if (focusLabel && selected?.id !== focusLabel) {
         const n = byId().get(focusLabel);

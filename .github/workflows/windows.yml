@@ -1,0 +1,63 @@
+name: Programma per Windows
+
+# Un tag vX.Y.Z costruisce l'installer e lo pubblica nelle Release: la vetrina scarica sempre l'ultimo
+# (releases/latest/download/math-hub-setup.exe). Avvio a mano: costruisce soltanto e lascia l'installer tra gli artifact.
+# Le dispense nuove non richiedono una release: il programma installato se le scarica dal sito (app/desktop.js).
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Il tag deve coincidere con la versione del programma
+        if: github.ref_type == 'tag'
+        run: |
+          v=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "::error::tag $GITHUB_REF_NAME, ma tauri.conf.json dice $v"; exit 1; }
+
+      - name: Costruisce l'installer
+        run: |
+          npm ci
+          npx tauri build -- --locked
+          cp src-tauri/target/release/bundle/nsis/*-setup.exe math-hub-setup.exe
+          sha256sum math-hub-setup.exe | tee math-hub-setup.exe.sha256
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: math-hub-setup
+          path: desktop/math-hub-setup.exe*
+
+      - name: Pubblica la release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > note.md <<EOF
+          Installer per Windows 10 e 11, con tutte le dispense già dentro.
+
+          Al primo avvio Windows può mostrare «PC protetto da Windows», perché il programma non è firmato: **Ulteriori informazioni**, poi **Esegui comunque**.
+
+          SHA-256: \`$(cut -d' ' -f1 math-hub-setup.exe.sha256)\`
+          EOF
+          gh release create "$GITHUB_REF_NAME" math-hub-setup.exe math-hub-setup.exe.sha256 --title "math-hub ${GITHUB_REF_NAME#v} per Windows" --notes-file note.md

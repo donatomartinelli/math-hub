@@ -3,6 +3,7 @@ import { Library } from './library.js';
 import { setBackdrop } from './backdrop.js';
 import { renderGraph, pauseGraph } from './graph.js';
 import { offline, install, registerServiceWorker, syncPdfs } from './offline.js';
+import { desktop, updateContent, newerProgram } from './desktop.js';
 
 const library = new Library();
 
@@ -15,8 +16,10 @@ window.addEventListener('DOMContentLoaded', async () => {
     route();
     await libraryReady; // la pagina funziona anche senza
     route();
-    syncPdfs(library); // tutte le dispense in cache, per lo studio offline
-    addEventListener('online', () => syncPdfs(library));
+    // sito: tutte le dispense in cache, per lo studio offline; programma: cerca dispense e versioni nuove
+    const sync = desktop ? syncDesktop : () => syncPdfs(library);
+    sync();
+    addEventListener('online', sync);
 });
 
 function startClock() {
@@ -33,7 +36,7 @@ function setupStatus() {
     offline.onChange(s => {
         if (!s.supported) { net.textContent = ''; return; }
         const pdf = s.total ? `${s.saved}/${s.total}` : '';
-        net.textContent = !s.online ? `OFFLINE ${pdf}` : s.busy ? `SCARICO ${pdf}` : s.total && s.saved === s.total ? 'OFFLINE ✓' : '';
+        net.textContent = !s.online ? `senza rete · ${pdf} salvate` : s.busy ? `salvo ${pdf}` : s.total && s.saved === s.total ? 'pronto offline ✓' : '';
         net.title = s.total ? `${s.saved} dispense su ${s.total} disponibili senza rete` : '';
         // forma corta per il telefono (vedi style.css)
         net.dataset.short = !s.online ? `⌁ ${pdf}` : s.busy ? `↓ ${pdf}` : s.total && s.saved === s.total ? '✓' : '';
@@ -47,6 +50,22 @@ function setupStatus() {
     install.onChange = refresh;
     refresh();
     btn.addEventListener('click', () => install.prompt());
+}
+
+// --- programma per Windows ----------------------------------------------------------
+let programShown = false;
+async function syncDesktop() {
+    const net = document.getElementById('net-status');
+    try {
+        const titles = await updateContent(library, (n, tot) => { net.textContent = net.dataset.short = `salvo ${n}/${tot}`; });
+        if (titles.length) toast(`dispense aggiornate: ${titles.join(', ').toLowerCase()}`, { action: '[ ricarica ]', onAction: () => location.reload(), sticky: true });
+        const rel = programShown ? null : await newerProgram();
+        if (rel) {
+            programShown = true;
+            toast(`math-hub ${rel.version} disponibile`, { action: '[ scarica ]', onAction: () => window.open(rel.url, '_blank'), sticky: true });
+        }
+    } catch (err) { console.warn('aggiornamento', err); } // senza rete si studia lo stesso
+    net.textContent = net.dataset.short = '';
 }
 
 let updateShown = false;
@@ -65,7 +84,9 @@ function toast(text, { action, onAction, sticky = false } = {}) {
     };
     if (action) t.append(btn(action, () => { t.remove(); onAction?.(); }));
     if (sticky) t.append(btn('[ × ]', () => t.remove()));
-    document.body.append(t);
+    let box = document.querySelector('.toasts');
+    if (!box) document.body.append(box = document.createElement('div')), box.className = 'toasts';
+    box.append(t);
     if (!sticky) setTimeout(() => t.remove(), 6000);
 }
 
@@ -88,10 +109,20 @@ function parseHash() {
     return { name, args: parts.slice(1), query: new URLSearchParams(query) };
 }
 
+// sul telefono le voci non ci stanno tutte: quella attiva si porta al centro della barra
+function centerNav(a) {
+    const bar = a.parentElement;
+    bar.scrollLeft = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+}
+
 function route() {
     const { name, args, query } = parseHash();
     document.querySelectorAll('[data-route]').forEach(sec => sec.classList.toggle('hidden', sec.dataset.route !== name));
-    document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.nav === name));
+    document.querySelectorAll('.nav-link').forEach(a => {
+        const on = a.dataset.nav === name;
+        a.classList.toggle('active', on);
+        if (on) { a.setAttribute('aria-current', 'page'); centerNav(a); } else a.removeAttribute('aria-current');
+    });
     document.getElementById('prompt-path').textContent = name === 'home' ? '~' : `~/${[name, ...args].join('/')}`;
     document.title = name === 'home' ? 'math-hub' : `${name} · math-hub`;
     document.body.classList.toggle('reading', name === 'dispense' && !!args[0]);

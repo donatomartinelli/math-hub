@@ -18,6 +18,7 @@ const el = (tag, attrs = {}, ...children) => {
 };
 
 import { icon } from './icons.js';
+import { stmtName } from './texlite.js';
 
 const PIN_KEY = 'mhPinnedRefs';    // { slug: [{ dest, extra }] }
 const KINDS = {
@@ -187,7 +188,7 @@ export class RefPanel {
     describe(name, kind, n, e = this.entryFor(name, kind, n)) {
         if (typeof name !== 'string') return `pag ${n}`;
         const num = name.slice(name.indexOf('.') + 1);
-        if (e) return `${e.type} ${num}${e.title ? ' · ' + e.title : ''}`;
+        if (e) return `${e.type} ${num}${stmtName(e) ? ' · ' + stmtName(e) : ''}`;
         return `${KINDS[kind] || kind} ${num}`;
     }
 

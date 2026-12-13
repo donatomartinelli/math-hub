@@ -1,12 +1,14 @@
 // MATH-HUB // OFFLINE E INSTALLAZIONE
 // Registra il service worker, scarica in cache tutte le dispense del manifest (e solo quelle),
 // segnala versioni nuove e offre il pulsante di installazione quando il browser lo permette.
+import { desktop } from './desktop.js';
+
 const PDF_CACHE = 'mh-pdf';
 const VERSIONS_KEY = 'mhPdfVersions';
 
 const listeners = new Set();
 export const offline = {
-    state: { supported: 'serviceWorker' in navigator && 'caches' in window, saved: 0, total: 0, busy: false, updated: [], online: navigator.onLine, updateReady: false },
+    state: { supported: !desktop && 'serviceWorker' in navigator && 'caches' in window, saved: 0, total: 0, busy: false, updated: [], online: navigator.onLine, updateReady: false },
     onChange(fn) { listeners.add(fn); fn(this.state); },
     set(patch) { Object.assign(this.state, patch); listeners.forEach(fn => fn(this.state)); },
 };

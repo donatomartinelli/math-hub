@@ -1,12 +1,13 @@
 // MATH-HUB // DISPENSE (PDF da math-pdf) + INDICE DEGLI ENUNCIATI (catalog.json da math-tex)
 import { PDF_BASE_URL, CATALOG_URL } from './config.js';
-import { texToHtml, renderMath } from './texlite.js';
+import { texToHtml, renderMath, stmtName, setLabels } from './texlite.js';
 import { PdfViewer } from './pdfviewer.js';
 import { progress } from './progress.js';
 import { RefPanel } from './refs.js';
 import { loadIndex, parseQuery, searchIndex, snippet, norm } from './search.js';
 import { notes } from './notes.js';
 import { icon } from './icons.js';
+import { desktop, downloadedContent } from './desktop.js';
 
 const STUDY_KEY = 'mhStudy';
 
@@ -39,8 +40,13 @@ export class Library {
         this.loaded = true;
         this.manifest = man.status === 'fulfilled' ? man.value : null;
         this.catalog = cat.status === 'fulfilled' ? cat.value : null;
+        this.bundled = this.manifest;
+        // programma per Windows: se dal sito sono gia' arrivate dispense piu' nuove di quelle dell'installer, si usano quelle
+        const newer = desktop && this.manifest ? await downloadedContent(this.manifest) : null;
+        if (newer) ({ manifest: this.manifest, catalog: this.catalog, blobs: this.blobs } = newer);
         if (!this.manifest) console.warn('manifest PDF non disponibile', man.reason);
         this.byLabel = new Map((this.catalog?.entries || []).filter(e => e.label).map(e => [e.label, e]));
+        setLabels(this.byLabel);
     }
 
     // --- dati -------------------------------------------------------------------
@@ -57,13 +63,13 @@ export class Library {
         const p = this.pdf(slug);
         if (!p) return null;
         // la versione nell'URL: un PDF ricompilato ha un indirizzo nuovo, e la cache offline non serve quello vecchio
-        const url = new URL(`pdf/${p.file}${p.sha256 ? '?v=' + p.sha256.slice(0, 12) : ''}`, PDF_BASE_URL).href;
+        const url = this.blobs?.get(p.sha256) || new URL(`pdf/${p.file}${p.sha256 ? '?v=' + p.sha256.slice(0, 12) : ''}`, PDF_BASE_URL).href;
         return page ? `${url}#page=${page}` : url;
     }
     // indice del testo delle dispense (generato dalla CI); la versione nell'URL come per i PDF
     searchUrl() {
         const s = this.manifest?.search;
-        return new URL(`${s?.file || 'search.json'}${s?.sha256 ? '?v=' + s.sha256.slice(0, 12) : ''}`, PDF_BASE_URL).href;
+        return this.blobs?.get(s?.sha256) || new URL(`${s?.file || 'search.json'}${s?.sha256 ? '?v=' + s.sha256.slice(0, 12) : ''}`, PDF_BASE_URL).href;
     }
     entries() { return this.catalog?.entries || []; }
 
@@ -137,8 +143,8 @@ export class Library {
                 const n = this.entries().filter(e => e.course === p.slug).length;
                 const last = progress.last(p.slug), bms = progress.bookmarks(p.slug).length;
                 ul.append(el('li', {},
-                    el('a', { href: `#/dispense/${p.slug}`, text: `[ ${p.title.toUpperCase()} ]` }),
-                    el('span', { class: 'dim', text: [p.pages && `${p.pages} pag`, n && `${n} enunciati`, `${Math.round(p.bytes / 1024)} KB`, (p.builtAt || '').slice(0, 10)].filter(Boolean).join(' · ') }),
+                    el('a', { href: `#/dispense/${p.slug}`, text: p.title }),
+                    el('span', { class: 'dim', text: [p.pages && `${p.pages} pag`, n && `${n} enunciati`, `${(p.bytes / 1e6).toLocaleString('it-IT', { maximumFractionDigits: 1 })} MB`, (p.builtAt || '').slice(0, 10)].filter(Boolean).join(' · ') }),
                     last || bms ? el('span', { class: 'dim small dispense-progress', text: [last && `ultima lettura: pag ${last.page}`, bms && `${bms} segnalibri`].filter(Boolean).join(' · ') }) : null));
             }
             list.append(ul);
@@ -171,7 +177,7 @@ export class Library {
             menu: [
                 { icon: 'sigma', label: 'enunciati di questa dispensa', href: `#/enunciati?corso=${slug}` },
                 { icon: 'graph', label: 'grafo da questa pagina', href: `#/grafo?corso=${slug}`, onclick: (e) => { e.preventDefault(); this.graphHere(slug); } },
-                { icon: 'external', label: 'apri il pdf', href: raw, target: '_blank' },
+                ...(desktop ? [] : [{ icon: 'external', label: 'apri il pdf', href: raw, target: '_blank' }]),
                 { icon: 'download', label: 'scarica il pdf', href: raw, download: p.file },
             ],
         });
@@ -301,11 +307,11 @@ export class Library {
         const needle = q.toLowerCase();
         const results = this.entries().filter(e =>
             (!corso || e.course === corso) && (!tipo || e.type === tipo) &&
-            (!needle || [e.title, e.label, e.body, e.type].some(v => v && v.toLowerCase().includes(needle))));
+            (!needle || [stmtName(e), e.label, e.body, e.type].some(v => v && v.toLowerCase().includes(needle))));
 
         root.replaceChildren();
         if (!this.catalog) { root.append(this.missing()); return; }
-        root.append(el('p', { class: 'dim small', text: `${results.length} risultati` }));
+        root.append(el('p', { class: 'dim small', text: `${results.length} ${results.length === 1 ? 'risultato' : 'risultati'}` }));
 
         const pageItems = results.slice((pag - 1) * PAGE_SIZE, pag * PAGE_SIZE);
         const ul = el('ul', { class: 'stmt-list' });
@@ -377,7 +383,7 @@ export class Library {
             }
             out.push(el('div', { class: 'search-group' },
                 el('div', { class: 'search-group-head' },
-                    el('a', { href: `#/dispense/${g.slug}`, text: `[ ${p.title.toUpperCase()} ]` }),
+                    el('a', { href: `#/dispense/${g.slug}`, class: 'search-course', text: p.title }),
                     el('span', { class: 'dim small', text: `${g.hits.length} pagine${stale ? ' · indice di una versione precedente' : ''}` })),
                 ul,
                 g.hits.length > LIMIT ? el('a', { class: 'small', href: `#/cerca?${new URLSearchParams({ q, corso: g.slug })}`, text: `[ tutte le ${g.hits.length} pagine ]` }) : null));
@@ -487,7 +493,7 @@ export class Library {
     stmtItem(e, open = false) {
         const head = el('summary', {},
             el('span', { class: 'stmt-type', text: `${e.type.toUpperCase()}${e.number ? ' ' + e.number : ''}` }),
-            el('span', { class: 'stmt-title', text: e.title || (e.label ? e.label.replace(/_/g, ' ') : '') }),
+            el('span', { class: 'stmt-title', text: stmtName(e) }),
             el('span', { class: 'dim', text: this.courseTitle(e.course) + (e.page ? ` · p.${e.page}` : '') }));
         const body = el('div', { class: 'stmt-body' });
         const det = el('details', {}, head, body);

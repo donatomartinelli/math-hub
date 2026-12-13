@@ -3,112 +3,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>math-hub · appunti universitari da studiare ovunque</title>
+    <title>math-hub: dispense universitarie di matematica e fisica</title>
     <script>
         // i vecchi link (math-hub/#/dispense/...) portano all'app
         const toApp = () => { if (location.hash.startsWith('#/')) location.replace('app/' + location.hash); };
         toApp();
         addEventListener('hashchange', toApp);
     </script>
-    <meta name="description" content="Gli appunti universitari di matematica e fisica di Donato Martinelli, scritti in LaTeX: dispense, indice degli enunciati, studio offline su telefono, tablet e Windows.">
-    <meta property="og:title" content="math-hub">
-    <meta property="og:description" content="Appunti universitari scritti in LaTeX, da studiare ovunque: browser, telefono, offline e Windows.">
+    <meta name="description" content="Le dispense universitarie di matematica e fisica di Donato Martinelli in un'app di studio: clicchi un teorema citato e si apre accanto alla pagina. Nel browser, sul telefono e su Windows, anche senza rete.">
+    <link rel="canonical" href="https://donatomartinelli.github.io/math-hub/">
+    <link rel="alternate" hreflang="it" href="https://donatomartinelli.github.io/math-hub/">
+    <link rel="alternate" hreflang="en" href="https://donatomartinelli.github.io/math-hub/en/">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="math-hub">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:url" content="https://donatomartinelli.github.io/math-hub/">
+    <meta property="og:title" content="math-hub: il teorema citato si apre accanto alla pagina">
+    <meta property="og:description" content="Le dispense universitarie di matematica e fisica di Donato Martinelli in un'app di studio: clicchi un teorema citato e si apre accanto alla pagina. Nel browser, sul telefono e su Windows, anche senza rete.">
+    <meta property="og:image" content="https://donatomartinelli.github.io/math-hub/media/og-it.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="La dimostrazione del teorema di Rolle con i teoremi citati aperti accanto">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#000000">
     <link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="fonts/fonts.css">
     <link rel="stylesheet" href="app/style.css">
-    <style>
-        .landing { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-6); }
-        .hero { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; gap: var(--space-4); }
-        .hero h1 { font-size: clamp(3.4rem, 11vw, 7rem); line-height: 0.9; letter-spacing: 0.06em; }
-        .hero .lead { font-size: var(--font-lg); color: var(--fg-muted); max-width: 640px; line-height: 1.6; }
-        .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
-        .cta .btn { font-size: 1.6rem; padding: var(--space-2) var(--space-4); text-decoration: none; display: inline-block; }
-        .cta .btn-primary { margin-top: 0; background: var(--fg); color: var(--bg); }
-        .cta .btn-primary:hover { background: var(--bg); color: var(--fg); }
-        .cta .btn[aria-disabled="true"] { color: var(--fg-dim); border-color: var(--line); cursor: default; }
-        .cta .btn[aria-disabled="true"]:hover { background: transparent; }
-        .stats { font-size: var(--font-sm); }
-        .block { margin-top: var(--space-6); }
-        .block h2 { font-size: 2rem; margin-bottom: var(--space-4); }
-        .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); }
-        .feature { border: 1px solid var(--line); background: var(--bg-sec); padding: var(--space-4); }
-        .feature h3 { font-size: 1.5rem; margin-bottom: var(--space-2); }
-        .feature p { color: var(--fg-muted); font-size: var(--font-sm); line-height: 1.6; }
-        .feature .tag { font-size: var(--font-2xs); color: var(--fg-dim); border: 1px solid var(--line-bright); padding: 0 4px; margin-left: var(--space-2); vertical-align: middle; font-family: var(--font-body); }
-        .pipeline { font-size: var(--font-sm); line-height: 1.9; }
-        .install p { color: var(--fg-muted); line-height: 1.7; margin-bottom: var(--space-2); }
-        .bg-field { display: block; opacity: 0.5; -webkit-mask-image: none; mask-image: none; }
-        @media (max-width: 700px) { .landing { padding: var(--space-5) var(--space-4); } .hero { min-height: 55vh; } }
-    </style>
+    <link rel="stylesheet" href="site.css">
 </head>
-<body>
-    <canvas class="bg-field" aria-hidden="true"></canvas>
+<body class="site">
+    <a class="skip" href="#main">Vai al contenuto</a>
 
-    <main class="landing">
-        <section class="hero">
-            <p class="dim">donato@unibas:~$ cat README</p>
-            <h1>MATH-HUB</h1>
-            <p class="lead">Gli appunti dei miei corsi universitari di matematica e fisica, scritti in LaTeX e trasformati in un'app di studio:
-                dispense complete, indice di definizioni e teoremi, tutto disponibile anche senza rete su computer, tablet e telefono.</p>
-            <div class="cta">
-                <a class="btn btn-primary" href="app/">[ apri nel browser ]</a>
-                <a class="btn" href="#installa">[ installa ]</a>
-                <span class="btn" aria-disabled="true" title="In arrivo">[ windows · presto ]</span>
+    <div class="hero">
+        <canvas class="hero-field" aria-hidden="true"></canvas>
+        <header class="site-top wrap">
+            <a class="brand-name" href="./">MATH-HUB</a>
+            <nav aria-label="Pagina">
+                <a href="#dispense">Dispense</a>
+                <a href="#installa">Installa</a>
+                <a href="https://github.com/DonatoMartinelli/math-hub">Codice</a>
+            </nav>
+            <div class="lang"><span aria-current="true">IT</span><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a></div>
+        </header>
+
+        <div class="wrap" id="main">
+            <div class="hero-text">
+                <div>
+                    <h1>Il teorema citato si apre accanto alla pagina</h1>
+                    <p class="lead">Le mie dispense universitarie di matematica e fisica, in un’app per studiarle anche senza rete.</p>
+                    <div class="cta">
+                        <a class="btn btn-primary" href="app/">Apri le dispense</a>
+                        <a class="btn" href="https://github.com/DonatoMartinelli/math-hub/releases/latest/download/math-hub-setup.exe">Scarica per Windows</a>
+                    </div>
+                </div>
+                <button class="field-eq" type="button" title="Cambia il campo vettoriale dello sfondo"></button>
             </div>
-            <p id="stats" class="dim stats"></p>
-        </section>
-
-        <section class="block">
-            <h2>// cosa fa</h2>
-            <div class="features">
-                <div class="feature"><h3>dispense</h3><p>I PDF completi di ogni corso, con le dimostrazioni, letti come un nastro continuo: pagine saldate, senza intestazioni né margini, così sul telefono il testo prende tutta la larghezza. Indice, ricerca, zoom col pizzico, scorciatoie.</p></div>
-                <div class="feature"><h3>cerca ovunque</h3><p>Una parola o una frase in tutte le dispense insieme, anche offline: ogni risultato mostra il passaggio e apre il PDF su quella pagina con le parole evidenziate.</p></div>
-                <div class="feature"><h3>enunciati</h3><p>Definizioni, teoremi, lemmi e corollari di tutti i corsi in un unico indice: cerchi, leggi l'enunciato con le formule e apri il PDF alla pagina giusta.</p></div>
-                <div class="feature"><h3>offline</h3><p>Al primo avvio scarica tutte le dispense; poi funziona senza rete e si aggiorna da solo quando escono versioni nuove degli appunti.</p></div>
-                <div class="feature"><h3>dove eri rimasto</h3><p>Ogni dispensa riapre all'ultima pagina letta, con i segnalibri che metti mentre studi.</p></div>
-                <div class="feature"><h3>modalità studio</h3><p>La dispensa a sinistra; quando il testo cita un teorema o una definizione, il pezzo citato viene ritagliato dal PDF e compare in una colonna accanto. Lo tieni lì finché ti serve, senza perdere il punto in cui stai leggendo.</p></div>
-                <div class="feature"><h3>evidenziazioni e note</h3><p>Selezioni un passaggio nel PDF, lo evidenzi e ci scrivi accanto una nota. Le ritrovi tutte in un posto, cercabili, ed esportabili in Markdown o da un dispositivo all'altro.</p></div>
-                <div class="feature"><h3>grafo</h3><p>La mappa 3D delle dipendenze tra gli enunciati: scegli un teorema e vedi quali risultati usa e quali lo usano, poi aprilo a lato della dispensa.</p></div>
+            <div class="film">
+                <video width="1600" height="1000" muted loop playsinline preload="metadata" poster="media/studio.webp" aria-label="Filmato: nella dimostrazione del teorema di Rolle si cliccano i risultati citati, che compaiono in una colonna a destra">
+                    <source src="media/studio.mp4" type="video/mp4">
+                </video>
+                <button class="film-toggle" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="pause" d="M4 3h3.5v12H4zM10.500 3H14v12h-3.500z"/><path class="play" d="M5 3l10 6-10 6z"/></svg></button>
             </div>
+            <p class="caption">La dimostrazione del teorema di Rolle cita Weierstrass e Fermat. Un clic e l’enunciato compare a destra, ritagliato dal PDF, senza perdere il segno.</p>
+        </div>
+    </div>
+
+    <main class="wrap">
+        <section class="part" id="dispense">
+            <h2>Corsi completi, con le dimostrazioni</h2>
+            <p>Ogni dispensa riapre all’ultima pagina letta, con i segnalibri che hai messo.</p>
+            <table class="courses">
+                <thead><tr><th scope="col">Corso</th><th scope="col">Pagine</th><th scope="col">Enunciati</th></tr></thead>
+                <tbody>
+                    <tr><td><a href="app/#/dispense/algebra">Algebra</a></td><td>307</td><td>326</td></tr>
+                    <tr><td><a href="app/#/dispense/analisi">Analisi</a></td><td>465</td><td>727</td></tr>
+                    <tr><td><a href="app/#/dispense/calcolo-scientifico">Calcolo Scientifico</a></td><td>152</td><td>46</td></tr>
+                    <tr><td><a href="app/#/dispense/fisica">Fisica 1</a></td><td>240</td><td>105</td></tr>
+                    <tr><td><a href="app/#/dispense/geometria">Geometria</a></td><td>103</td><td>294</td></tr>
+                    <tr><td><a href="app/#/dispense/meccanica-razionale">Meccanica Razionale</a></td><td>75</td><td>-</td></tr>
+                </tbody>
+                <tfoot><tr><td>In tutto</td><td data-n="pages">1342</td><td data-n="entries">1498</td></tr></tfoot>
+            </table>
         </section>
 
-        <section class="block">
-            <h2>// come funziona</h2>
-            <pre class="pipeline">math-tex (sorgenti LaTeX)
-  └─ a ogni push la CI compila i PDF ed estrae definizioni e teoremi
-       └─ math-hub (questo sito, GitHub Pages): dispense + catalog.json
-            └─ l'app li scarica e li tiene in cache per lo studio offline</pre>
+        <section class="part search">
+            <div class="part-text">
+                <h2>Cerca in tutte le pagine insieme</h2>
+                <p>Una parola o una frase tra virgolette. Ogni risultato mostra il passaggio e apre il PDF in quel punto.</p>
+                <form class="try" role="search">
+                    <input type="search" name="q" placeholder="spazio vettoriale" aria-label="Cerca nelle dispense">
+                    <button class="btn" type="submit">Cerca</button>
+                </form>
+                <p class="try-words"><a href="app/#/cerca?q=weierstrass">weierstrass</a><a href="app/#/cerca?q=autovalori">autovalori</a><a href="app/#/cerca?q=%22spazio%20vettoriale%22">"spazio vettoriale"</a></p>
+            </div>
+            <img src="media/cerca.webp" width="1440" height="1100" loading="lazy" alt="Risultati della ricerca di «compatto»: numero di pagina e passaggio con la parola evidenziata">
         </section>
 
-        <section class="block install" id="installa">
-            <h2>// installa</h2>
-            <p><b>Computer (Chrome, Edge):</b> apri l'app e usa [ installa ] in alto, o l'icona di installazione nella barra degli indirizzi.</p>
-            <p><b>Android:</b> apri l'app in Chrome, menu ⋮ → <i>Installa app</i>.</p>
-            <p><b>iPhone e iPad:</b> apri l'app in Safari, condividi → <i>Aggiungi alla schermata Home</i>.</p>
-            <p><b>Windows:</b> un programma vero da scaricare, in arrivo.</p>
+        <section class="part">
+            <h2>Da cosa dipende un teorema</h2>
+            <p>Ogni punto è un enunciato, ogni linea una citazione. Scegline uno per vedere che cosa usa e dove serve. <a href="app/#/grafo">Apri il grafo</a></p>
+            <img class="graph-shot" src="media/grafo.webp" width="2240" height="1102" loading="lazy" alt="Grafo 3D dei teoremi e delle definizioni di Analisi, collegati dalle citazioni">
+        </section>
+
+        <section class="part phone">
+            <div class="part-text">
+                <h2>Sul telefono, a tutta larghezza</h2>
+                <p>Le pagine scorrono come un nastro unico, senza margini né intestazioni. I riferimenti salgono dal basso.</p>
+                <h2>Con le tue note a margine</h2>
+                <p>Evidenzi un passaggio e ci scrivi accanto. Le note restano sul tuo dispositivo e si esportano in Markdown.</p>
+            </div>
+            <img src="media/telefono-scheda.webp" width="780" height="1688" loading="lazy" alt="Sul telefono, il teorema di Fermat aperto in un pannello che sale dal basso">
+            <img src="media/telefono-nota.webp" width="780" height="1688" loading="lazy" alt="Sul telefono, un passaggio evidenziato con la sua nota aperta sotto">
+        </section>
+
+        <section class="part" id="installa">
+            <h2>Installala dove studi</h2>
+            <dl class="devices">
+                <div><dt>Windows</dt><dd>
+                    <a class="btn" href="https://github.com/DonatoMartinelli/math-hub/releases/latest/download/math-hub-setup.exe">Scarica per Windows</a>
+                    <p>Contiene già tutte le dispense; quando ne escono di nuove le scarica da solo.</p>
+                    <p>Al primo avvio Windows può mostrare «PC protetto da Windows», perché il programma non ha una firma a pagamento. Per proseguire: <b>Ulteriori informazioni</b>, poi <b>Esegui comunque</b>.</p></dd></div>
+                <div><dt>Android</dt><dd><a href="app/">Apri l’app</a> in Chrome, poi dal menu scegli <b>Installa app</b>.</dd></div>
+                <div><dt>iPhone, iPad</dt><dd><a href="app/">Apri l’app</a> in Safari, tocca Condividi e poi <b>Aggiungi alla schermata Home</b>.</dd></div>
+                <div><dt>Mac, Linux</dt><dd><a href="app/">Apri l’app</a> in Chrome o Edge e premi <b>installa</b> in alto a destra.</dd></div>
+            </dl>
+        </section>
+
+        <section class="part made">
+            <h2>Scritta in LaTeX, pubblicata da sola</h2>
+            <p>A ogni modifica dei sorgenti una CI ricompila i PDF, ne estrae <span data-n="entries">1498</span> tra definizioni e teoremi e aggiorna il sito. L’app è JavaScript senza framework, con pdf.js e KaTeX; il programma per Windows è fatto con Tauri. <a href="https://github.com/DonatoMartinelli/math-hub">Guarda il codice</a></p>
         </section>
     </main>
 
-    <footer class="footer dim small" style="position:relative;z-index:1">
-        <a href="https://donatomartinelli.github.io/">donatomartinelli.github.io</a> · <a href="https://github.com/DonatoMartinelli/math-hub">codice</a>
-    </footer>
+    <footer class="site-foot"><div class="wrap">
+        <span>Donato Martinelli</span>
+        <a href="https://donatomartinelli.github.io/">donatomartinelli.github.io</a>
+        <a href="https://github.com/DonatoMartinelli/math-hub">Codice</a>
+    </div></footer>
 
-    <script type="module">
-        import { FlowField } from './app/field.js';
-        const canvas = document.querySelector('.bg-field');
-        const ff = new FlowField(canvas, { mouse: document, density: 1 / 1800, maxParticles: 1100, unit: 0.16, alpha: 0.75, fade: 0.06, vortex: 1.6 });
-        ff.set('van-der-pol');
-        ff.start();
-
-        // numeri veri, dagli stessi file che usa l'app
-        Promise.all([fetch('library/manifest.json').then(r => r.json()), fetch('data/catalog.json').then(r => r.json())])
-            .then(([man, cat]) => {
-                const pages = man.pdfs.reduce((n, p) => n + (p.pages || 0), 0);
-                document.getElementById('stats').textContent =
-                    `${man.pdfs.length} corsi · ${pages} pagine · ${cat.entries.length} enunciati · aggiornato ${String(man.generatedAt).slice(0, 10)}`;
-            }).catch(() => {});
-    </script>
+    <script type="module" src="site.js"></script>
 </body>
 </html>

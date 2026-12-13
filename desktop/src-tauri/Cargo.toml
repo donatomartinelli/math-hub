@@ -1,0 +1,22 @@
+[package]
+name = "math-hub"
+version = "1.0.0"
+description = "math-hub: dispense universitarie di matematica e fisica"
+authors = ["Donato Martinelli"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

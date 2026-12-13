@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "math-hub",
+  "version": "1.0.0",
+  "identifier": "io.github.donatomartinelli.math-hub",
+  "build": {
+    "beforeDevCommand": "npm run stage",
+    "beforeBuildCommand": "npm run stage",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://donatomartinelli.github.io https://api.github.com",
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Donato Martinelli",
+    "homepage": "https://donatomartinelli.github.io/math-hub/",
+    "category": "Education",
+    "shortDescription": "Dispense universitarie di matematica e fisica",
+    "longDescription": "Le dispense dei corsi universitari di matematica e fisica di Donato Martinelli, con ricerca, modalità studio, note e grafo delle dipendenze. Funziona senza rete.",
+    "icon": ["icons/icon.ico", "icons/128x128.png"],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["Italian", "English"],
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}

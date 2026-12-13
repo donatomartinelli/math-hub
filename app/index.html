@@ -33,7 +33,7 @@
     </header>
 
     <nav class="navbar" aria-label="Sezioni">
-        <a class="nav-link" data-nav="home" href="#/">~</a>
+        <a class="nav-link" data-nav="home" href="#/">home</a>
         <a class="nav-link" data-nav="dispense" href="#/dispense">dispense</a>
         <a class="nav-link" data-nav="cerca" href="#/cerca">cerca</a>
         <a class="nav-link" data-nav="enunciati" href="#/enunciati">enunciati</a>
@@ -80,7 +80,7 @@
             <h1 class="section-title">// ENUNCIATI</h1>
             <form id="enunciati-form" class="toolbar" autocomplete="off">
                 <span class="dim">grep</span>
-                <input type="search" name="q" placeholder="cerca: titolo, etichetta, testo..." class="grow">
+                <input type="search" name="q" placeholder="titolo, etichetta o testo" class="grow">
                 <select name="corso"><option value="">tutti i corsi</option></select>
                 <select name="tipo"><option value="">tutti i tipi</option></select>
                 <button class="btn" type="submit">[ CERCA ]</button>
@@ -94,6 +94,7 @@
             <div class="toolbar">
                 <select id="graph-course" aria-label="Corso"><option value="">tutti i corsi</option></select>
                 <span id="graph-status" class="dim small"></span>
+                <label class="check dim small"><input type="checkbox" id="graph-all"> mostra anche i <span id="graph-all-n"></span> isolati</label>
             </div>
             <div class="graph-wrap">
                 <div id="graph-canvas" class="graph-canvas"></div>
@@ -142,14 +143,17 @@
                    Ultime pagine e segnalibri restano su questo dispositivo.</p>
 
                 <h2>offline e installazione</h2>
-                <p>Al primo avvio l'app scarica tutte le dispense: in alto <code>OFFLINE ✓</code> vuol dire che puoi studiare senza rete.
+                <p>Al primo avvio l'app scarica tutte le dispense: in alto <code>pronto offline ✓</code> vuol dire che puoi studiare senza rete.
                    Quando la CI pubblica una versione nuova di un PDF, al collegamento successivo viene riscaricata e un avviso ti dice quale.
                    Per installarla: [ installa ] in alto (Chrome, Edge), su Android menu ⋮ → <i>Installa app</i>,
                    su iPhone e iPad Safari → condividi → <i>Aggiungi alla schermata Home</i>.</p>
+                <p><b>Windows:</b> c'è anche un programma vero, con icona e finestra propria: si scarica dalla <a href="../">presentazione</a>.
+                   Contiene già tutte le dispense e, quando c'è rete, scarica da solo quelle aggiornate. Le note del programma e quelle del browser
+                   sono separate: per portarle da una parte all'altra usa esporta e importa nella pagina <a href="#/note">note</a>.</p>
 
                 <h2>grafo</h2>
                 <p>Disegna in 3D chi usa chi: un arco va da A a B quando l'enunciato B o la sua dimostrazione citano A con <code>\ref</code>; i nodi più collegati
-                   sono più chiari. Scelto un nodo restano accesi lui e il suo vicinato, e il pannello elenca cosa <b>usa</b> e da cosa è <b>usato</b> (cliccabili).
+                   sono più chiari. Gli enunciati che non citano e non sono citati restano nascosti finché non li chiedi. Scelto un nodo restano accesi lui e il suo vicinato, e il pannello elenca cosa <b>usa</b> e da cosa è <b>usato</b> (cliccabili).
                    [ tieni a lato ] apre la dispensa con quell'enunciato fissato nella colonna dei riferimenti. Dalla dispensa, ⋯ → <i>grafo da questa pagina</i>
                    porta al nodo della pagina che stai leggendo; da una scheda, l'icona del grafo porta al suo vicinato.</p>
 
@@ -179,14 +183,14 @@
                    ogni voce mostra l'enunciato e apre il PDF alla pagina giusta.</p>
 
                 <h2>sfondo</h2>
-                <p>Ai lati di ogni scheda scorre un campo vettoriale, scelto in base alla scheda o alla materia aperta; la riga in basso a sinistra
+                <p>Ai lati di ogni scheda scorre un campo vettoriale, scelto in base alla scheda o alla materia aperta; la riga in fondo alla pagina
                    ne riporta l'equazione. Il cursore lo perturba. Su telefono e finestre strette il campo passa dietro al testo, più tenue.</p>
             </div>
         </section>
     </main>
 
     <footer class="footer dim small">
-        <a href="../">presentazione</a> · <a href="https://donatomartinelli.github.io/">donatomartinelli.github.io</a> · sorgenti in math-tex · <a href="https://github.com/DonatoMartinelli/math-hub">codice</a>
+        <span class="footer-links"><a href="../">presentazione</a> · <a href="https://donatomartinelli.github.io/">donatomartinelli.github.io</a> · sorgenti in math-tex · <a href="https://github.com/DonatoMartinelli/math-hub">codice</a></span>
     </footer>
 
     <script type="module" src="app.js"></script>

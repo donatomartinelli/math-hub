@@ -18,7 +18,7 @@ function init() {
     label = document.createElement('span');
     label.className = 'bg-field-label';
     document.body.prepend(canvas);
-    document.body.append(label);
+    document.querySelector('.footer').prepend(label);
     const narrow = !matchMedia('(min-width: 1280px)').matches;
     ff = new FlowField(canvas, { mouse: document, density: narrow ? 1 / 2600 : 1 / 1400, maxParticles: 1100, unit: 0.16, alpha: 0.75, fade: 0.06, vortex: 1.6 });
 }
