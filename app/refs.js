@@ -30,7 +30,7 @@ const KINDS = {
 const INNER = new Set(['Item', 'page', 'Doc-Start', 'equation', 'figure', 'table', 'subfigure', 'AMS', 'Hfootnote', 'footnote', 'enumi', 'enumii', 'cite']);
 const PROOF_RE = /^\s*(Dimostrazione|Dim\.|Proof)\b/i;
 const MAX_FIRST = 340;   // altezza massima del primo ritaglio (punti PDF)
-const MORE = 220;        // quanto aggiunge [ + altro ]
+const MORE = 220;        // quanto aggiunge il pulsante +
 const PAD = 3;
 const ABOVE = 12;        // l'ancora di hyperref sta sulla prima riga: sopra c'e' ancora la cornice del riquadro
 const BEFORE_NEXT = 10;  // ci si ferma un po' sopra l'ancora successiva (la sua cornice inizia prima)
@@ -117,7 +117,7 @@ class DocGeometry {
         for (let guard = 0; guard < 4 && budget > 20 && cur <= this.doc.numPages; guard++) {
             const pg = await this.page(cur);
             const start = Math.min(from, pg.top);
-            // con [ + ] si va oltre la fine del blocco (es. per leggere la dimostrazione): conta solo lo spazio
+            // con + si va oltre la fine del blocco (es. per leggere la dimostrazione): conta solo lo spazio
             const end = kind === 'equation' || extra > 0 ? null : await this.blockEnd(cur, start, kind);
             const stop = Math.max(end ?? pg.bottom, start - budget, pg.bottom);
             if (start - stop > 4) out.push({ n: cur, top: start, bottom: stop });
@@ -141,8 +141,8 @@ export class RefPanel {
         this.list = el('div', { class: 'refs-list' });
         this.count = el('span', { class: 'dim' });
         this.toggleBtn = el('button', { class: 'pdf-ib refs-toggle', type: 'button', title: 'Riduci il pannello', 'aria-label': 'Riduci il pannello', onclick: () => this.root.classList.toggle('collapsed') }, icon('down'));
-        this.head = el('div', { class: 'refs-head' }, el('span', { class: 'refs-title', text: '// riferimenti' }), this.count, this.toggleBtn);
-        this.empty = el('p', { class: 'dim small refs-empty', text: 'clicca un riferimento nella dispensa (un numero di teorema, definizione, sezione...): il pezzo citato compare qui. ctrl+clic salta alla pagina come prima.' });
+        this.head = el('div', { class: 'refs-head' }, el('span', { class: 'refs-title', text: 'Riferimenti' }), this.count, this.toggleBtn);
+        this.empty = el('p', { class: 'dim small refs-empty', text: 'Tocca un riferimento nella dispensa, per esempio il numero di un teorema: il pezzo citato compare qui. Con Ctrl e clic salti alla pagina.' });
         root.replaceChildren(this.head, this.empty, this.list);
         this.update();
     }
@@ -186,7 +186,7 @@ export class RefPanel {
 
     // titolo: dal catalogo (tipo, numero, titolo), altrimenti dal nome dell'ancora
     describe(name, kind, n, e = this.entryFor(name, kind, n)) {
-        if (typeof name !== 'string') return `pag ${n}`;
+        if (typeof name !== 'string') return `Pagina ${n}`;
         const num = name.slice(name.indexOf('.') + 1);
         if (e) return `${e.type} ${num}${stmtName(e) ? ' · ' + stmtName(e) : ''}`;
         return `${KINDS[kind] || kind} ${num}`;
@@ -253,11 +253,11 @@ export class RefPanel {
         card.body = el('div', { class: 'ref-body' });
         card.el = el('article', { class: 'ref-card' },
             el('header', { class: 'ref-head' },
-                el('button', { class: 'ref-title', type: 'button', title: 'Riduci / espandi', text: this.describe(card.dest, card.kind, card.n, entry), onclick: () => card.el.classList.toggle('folded') }),
+                el('button', { class: 'ref-title', type: 'button', title: 'Riduci o espandi', onclick: () => card.el.classList.toggle('folded') }, icon('down', 14), el('span', { text: this.describe(card.dest, card.kind, card.n, entry) })),
                 el('span', { class: 'ref-actions' },
                     card.pinBtn,
                     btn('plus', 'Mostra di più (anche la dimostrazione)', () => { card.extra += MORE; this.draw(card); if (card.pinned) this.savePins(); }),
-                    el('button', { class: 'ref-page', type: 'button', title: 'Vai a questa pagina nella dispensa', text: `p.${card.n}`, onclick: () => this.onGo(card.n, card.top) }),
+                    el('button', { class: 'ref-page', type: 'button', title: 'Vai a questa pagina nella dispensa', text: `p. ${card.n}`, onclick: () => this.onGo(card.n, card.top) }),
                     entry?.label && this.onGraph ? btn('graph', 'Vicinato nel grafo delle dipendenze', () => this.onGraph(entry)) : null,
                     btn('close', 'Chiudi', () => this.close(card)))),
             card.body);
@@ -311,6 +311,6 @@ export class RefPanel {
             canvases.push(canvas);
         }
         card.canvases = canvases;
-        card.body.replaceChildren(...canvases.flatMap((c, i) => i ? [el('div', { class: 'ref-cut dim small', text: `pag ${slices[i].n}` }), c] : [c]));
+        card.body.replaceChildren(...canvases.flatMap((c, i) => i ? [el('div', { class: 'ref-cut dim small', text: `pagina ${slices[i].n}` }), c] : [c]));
     }
 }

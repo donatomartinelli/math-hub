@@ -3,6 +3,8 @@
 // Luminosita' del nodo proporzionale al grado, come in MAPH. Scelto un nodo, restano accesi lui e il suo vicinato;
 // il pannello elenca cosa usa e da cosa e' usato, e lo apre nella dispensa o come scheda della modalita' studio.
 import { texToHtml, renderMath, stmtName } from './texlite.js';
+import { el } from './ui.js';
+import { icon } from './icons.js';
 
 // 3d-force-graph 1.73.4 (contiene three.js) copiato in vendor/: funziona offline
 const LIB_URL = new URL('./vendor/3d-force-graph/3d-force-graph.min.js', import.meta.url).href;
@@ -25,18 +27,6 @@ function loadLib() {
     });
     return libPromise;
 }
-
-const el = (tag, attrs = {}, ...children) => {
-    const n = document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs)) {
-        if (k === 'class') n.className = v;
-        else if (k === 'text') n.textContent = v;
-        else if (k.startsWith('on') && typeof v === 'function') n.addEventListener(k.slice(2), v);
-        else n.setAttribute(k, v);
-    }
-    n.append(...children.filter(c => c !== null && c !== undefined));
-    return n;
-};
 
 function buildData(entries, course) {
     const nodesSrc = entries.filter(e => e.label && (!course || e.course === course));
@@ -94,21 +84,13 @@ export async function renderGraph(library, course, focusLabel) {
     const box = document.getElementById('graph-canvas');
     const panel = document.getElementById('graph-panel');
     const status = document.getElementById('graph-status');
-    const select = document.getElementById('graph-course');
-
-    if (!select.dataset.ready && library.catalog) {
-        select.dataset.ready = '1';
-        for (const c of library.courses()) select.append(el('option', { value: c.slug, text: c.title }));
-        select.addEventListener('change', () => { location.hash = select.value ? `#/grafo?corso=${select.value}` : '#/grafo'; });
-    }
-    select.value = course || '';
 
     if (!library.catalog) { status.replaceChildren(library.missing()); return; }
     const data = buildData(library.entries(), course);
     const linked = data.nodes.filter(n => n.degree > 0).length;
     status.textContent = data.links.length
         ? `${linked} enunciati collegati da ${data.links.length} citazioni`
-        : 'nessuna citazione tra gli enunciati di questo corso';
+        : 'Nessuna citazione tra gli enunciati di questa materia';
     const all = document.getElementById('graph-all');
     all.closest('label').classList.toggle('hidden', linked === data.nodes.length);
     document.getElementById('graph-all-n').textContent = data.nodes.length - linked;
@@ -150,16 +132,16 @@ export async function renderGraph(library, course, focusLabel) {
         body.innerHTML = texToHtml(e.body || '');
         const links = el('div', { class: 'stmt-links' });
         if (library.hasPdf(e.course)) {
-            if (e.env && e.number) links.append(el('a', { href: `#/dispense/${e.course}?ref=${encodeURIComponent(`${e.env}.${e.number}`)}`, title: 'Apri la dispensa con questo enunciato fissato nella colonna dei riferimenti', text: '[ tieni a lato ]' }));
-            links.append(el('a', { href: `#/dispense/${e.course}${e.page ? '/' + e.page : ''}`, text: `[ apri nel pdf${e.page ? ' p.' + e.page : ''} ]` }));
+            if (e.env && e.number) links.append(el('a', { href: `#/dispense/${e.course}?ref=${encodeURIComponent(`${e.env}.${e.number}`)}`, title: 'Apri la dispensa con questo enunciato fissato nella colonna dei riferimenti', class: 'btn', text: 'Tieni a lato' }));
+            links.append(el('a', { class: 'btn', href: `#/dispense/${e.course}${e.page ? '/' + e.page : ''}`, text: `Apri${e.page ? ' a p. ' + e.page : ''}` }));
         }
-        links.append(el('a', { href: '#', text: '[ × ]', onclick: (ev) => { ev.preventDefault(); unfocus(); } }));
         panel.replaceChildren(
-            el('div', { class: 'stmt-type', text: `${label(e).toUpperCase()} · ${library.courseTitle(e.course)}` }),
+            el('div', { class: 'pane-head' }, el('span', {}, el('i', { class: 'mark', style: `--c:${library.color(e.course)}` }), `${label(e)} · ${library.courseTitle(e.course)}`),
+                el('button', { class: 'icon-btn', type: 'button', title: 'Chiudi', 'aria-label': 'Chiudi', onclick: unfocus }, icon('close', 16))),
             el('div', { class: 'stmt-title', text: n.name }),
             body,
-            list('usa', n.uses),
-            list('usato da', n.usedBy),
+            list('Usa', n.uses),
+            list('Usato da', n.usedBy),
             links);
         panel.classList.remove('hidden');
         renderMath(body);
@@ -169,7 +151,7 @@ export async function renderGraph(library, course, focusLabel) {
     if (!graph) {
         try {
             graph = window.ForceGraph3D()(box)
-                .backgroundColor('#000000')
+                .backgroundColor('rgba(0,0,0,0)')   // dietro si vede il vetro del riquadro
                 .showNavInfo(false)
                 .nodeLabel(n => `${label(n.entry)} · ${n.name}`)
                 .nodeRelSize(4)
@@ -182,7 +164,7 @@ export async function renderGraph(library, course, focusLabel) {
                 .linkDirectionalArrowLength(3.5)
                 .linkDirectionalArrowRelPos(1)
                 .onBackgroundClick(unfocus);
-        } catch (err) { status.textContent = `grafo 3d non disponibile su questo dispositivo (${err.message})`; return; }
+        } catch (err) { status.textContent = `Il grafo non si disegna su questo dispositivo (${err.message})`; return; }
         graph.lights().forEach(l => { l.intensity *= 2.2; }); // i grigi dei nodi uscivano quasi neri
         const resize = () => graph.width(box.clientWidth).height(box.clientHeight);
         new ResizeObserver(resize).observe(box);

@@ -1,0 +1,203 @@
+/* MATH-HUB // BASE: lo stesso aspetto di Cortex (css/base.css, skin.css, settings.css di la').
+   Qui ci sono i colori, le misure, il vetro, il movimento e i controlli; la struttura e' in shell.css.
+
+   Tutto segue le scelte di Impostazioni -> Aspetto (prefs.js), scritte come attributi su <html>:
+     data-theme     terminal (assente) | glass        i colori
+     data-surface   liquid | frosted | solid          di cosa sono fatti i riquadri
+     --clear        0 - 1                             quanto e' limpido il vetro
+     data-backdrop  presente = c'e' lo sfondo che si muove; data-through = passa anche dietro ai riquadri
+     data-corners   square | soft | round
+     data-colours   quiet | full | mono               i colori delle materie: segni, blocchi, nessuno
+     data-font, data-width, data-density */
+
+:root {
+    color-scheme: dark;
+    --t-bg1: #000000;
+    --t-bg2: #080808;
+    --t-bg3: #0d0d0d;
+    --track: #1a1a1a;
+    --text-main: #ffffff;
+    --text-muted: #bbbbbb;
+    --text-dim: #8f8f8f;
+    --border-color: #2a2a2a;
+    --border-bright: #555555;
+    --accent: #ffffff;
+    --accent-ink: #000000;
+    --accent-green: #5f7a61;
+    --accent-red: #ff5555;
+    --accent-gold: #b08d43;
+    --mark: #ffcc33;                        /* evidenziazioni, segnalibri, schede fissate, punto d'arrivo */
+    --mark-soft: rgba(255, 204, 51, 0.12);
+
+    --font-2xs: 0.7rem;
+    --font-xs: 0.75rem;
+    --font-sm: 0.85rem;
+    --font-md: 0.95rem;
+    --font-lg: 1.15rem;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+
+    /* movimento: entra con --ease-out, esce con --ease-in, si sposta con --ease-move, rimbalza con --ease-spring */
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-spring: linear(0, 0.083, 0.271, 0.49, 0.693, 0.856, 0.971, 1.042, 1.076, 1.083, 1.075, 1.059, 1.041, 1.024, 1.011, 1.002, 0.996, 0.994, 0.993, 0.996, 1);
+    --ease: var(--ease-out);
+    --dur-press: 80ms;
+    --dur-fast: 90ms;
+    --dur-base: 130ms;
+    --dur-move: 200ms;
+
+    --font-system: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --font-body: "JetBrains Mono", var(--font-system);
+    --font-display: "VT323", var(--font-system);      /* solo le cifre grandi */
+
+    --content-max: 1240px;
+    --header-h: 56px;
+    --dock-h: 60px;
+    --gap: 12px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+    --r-0: 6px;      /* segni piccoli, caselle */
+    --r-1: 10px;     /* quello che premi o in cui scrivi */
+    --r-2: 16px;     /* riquadri e schede */
+    --r-3: 22px;     /* quello che galleggia: dock, finestre, barra dei comandi aperta */
+    --r-pill: 16px;  /* quello che sta nel dock */
+    --r-hdr: min(14px, calc(var(--r-1) * 1.4));
+    --t-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+}
+:root[data-theme="glass"] {
+    --t-bg1: #0b0e14; --t-bg2: #10141c; --t-bg3: #151a24; --track: rgba(255, 255, 255, 0.12);
+    --text-main: #f3f6fb; --text-muted: #c4cbd8; --text-dim: #8f9aad;
+    --border-color: rgba(255, 255, 255, 0.12); --border-bright: rgba(255, 255, 255, 0.26);
+}
+:root[data-corners="square"] { --r-0: 0px; --r-1: 0px; --r-2: 0px; --r-3: 0px; --r-pill: 0px; }
+:root[data-corners="round"] { --r-0: 9px; --r-1: 16px; --r-2: 24px; --r-3: 30px; --r-pill: 24px; }
+:root[data-font="classic"] { --font-body: var(--font-system); --font-display: var(--font-system); }
+:root[data-font="jetbrains"] { --font-display: var(--font-body); }
+:root[data-font="space"] { --font-body: "Space Mono", var(--font-system); --font-display: var(--font-body); }
+:root[data-density="compact"] { --space-2: 6px; --space-3: 9px; --space-4: 12px; --space-5: 18px; --space-6: 24px; }
+:root[data-width="full"] { --content-max: none; }
+
+/* ------------------------------------------------------------------ il vetro
+   --pane-a  quanto colore del tema c'e' in un riquadro (100% = non passa niente)
+   --chip    il velo chiaro delle cose piccole; --rim il bordo, con la luce dall'alto
+   --field-load (0 - 1, da backdrop.js) quanto e' luminoso lo sfondo adesso: piu' luce, vetro piu' spesso */
+:root {
+    --load: var(--field-load, 0);
+    --pane-a: 100%;
+    --float-a: 100%;
+    --chip: color-mix(in srgb, var(--text-main) 5%, transparent);
+    --chip-hi: color-mix(in srgb, var(--text-main) 10%, transparent);
+    --hair: color-mix(in srgb, var(--text-main) 9%, transparent);
+    --rim: inset 0 0 0 1px color-mix(in srgb, var(--text-main) 9%, transparent);
+    --pane: color-mix(in srgb, color-mix(in srgb, var(--t-bg2) 94%, var(--text-main)) var(--pane-a), transparent);
+    --float: color-mix(in srgb, color-mix(in srgb, var(--t-bg2) 90%, var(--text-main)) var(--float-a), transparent);
+    --panel: color-mix(in srgb, var(--t-bg2) 94%, var(--text-main));      /* menu e finestre: sempre leggibili */
+}
+:root:is([data-surface="liquid"], [data-surface="frosted"]) {
+    --rim: inset 0 1px 0 color-mix(in srgb, var(--text-main) 20%, transparent),
+           inset 0 0 0 1px color-mix(in srgb, var(--text-main) 8%, transparent),
+           inset 0 14px 22px -22px color-mix(in srgb, var(--text-main) 26%, transparent);
+    --pane-a: min(98%, calc(97% - var(--clear, 0.5) * 6% - var(--clear, 0.5) * var(--clear, 0.5) * 42% + var(--load) * 60%));
+    --float-a: min(92%, calc(86% - var(--clear, 0.5) * 46% + var(--load) * 60%));
+}
+:root[data-through]:is([data-surface="liquid"], [data-surface="frosted"]) {
+    --pane-a: min(94%, calc(86% - var(--clear, 0.5) * 66% + var(--load) * 120%));
+}
+:root[data-backdrop] {
+    --text-dim: color-mix(in srgb, var(--text-main) 72%, transparent);
+    --text-muted: color-mix(in srgb, var(--text-main) 86%, transparent);
+    --track: color-mix(in srgb, var(--text-main) 14%, transparent);
+    --border-color: color-mix(in srgb, var(--text-main) 14%, transparent);
+    --border-bright: color-mix(in srgb, var(--text-main) 30%, transparent);
+}
+:root[data-backdrop] body { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
+@media (prefers-reduced-transparency: reduce) { :root { --pane-a: 100% !important; --float-a: 100% !important; } }
+
+/* lo sfondo che si muove (backdrop.js): sotto a tutto */
+#mh-backdrop { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; display: block; transition: opacity 600ms ease; }
+#mh-backdrop[hidden] { display: none; }
+#mh-backdrop-label { position: fixed; right: 16px; bottom: 10px; z-index: -1; font-size: var(--font-2xs); color: var(--text-dim); white-space: pre; pointer-events: none; user-select: none; }
+#mh-backdrop-label[hidden], body.reading #mh-backdrop-label { display: none; }
+.is-phone #mh-backdrop-label { right: 12px; left: 12px; bottom: calc(var(--dock-space) + 4px); overflow: hidden; text-overflow: ellipsis; text-align: right; animation: mhLabelGo var(--label-s, 6s) linear forwards; }
+@keyframes mhLabelGo { 0%, 92% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+
+/* ------------------------------------------------------------------ pagina e testo */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { background: var(--t-bg1); -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
+body {
+    font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: var(--text-main);
+    background: transparent; -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: color-mix(in srgb, var(--accent) 32%, transparent); color: inherit; }
+:focus { outline: none; }
+:focus-visible { outline: 1px solid var(--text-main); outline-offset: 2px; }
+h1, h2, h3 { font-weight: 600; }
+b, strong, th { font-weight: 600; }
+a { color: inherit; text-decoration-color: var(--border-bright); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+ul, ol { list-style: none; }
+code { font: inherit; color: var(--text-main); background: var(--chip); border-radius: min(5px, var(--r-0)); padding: 0 4px; }
+kbd { font: inherit; font-size: var(--font-2xs); padding: 1px 5px; border: 1px solid var(--border-color); border-radius: min(5px, var(--r-0)); color: var(--text-muted); white-space: nowrap; }
+[hidden], .hidden { display: none !important; }
+.dim { color: var(--text-dim); }
+.small { font-size: var(--font-xs); }
+.grow { flex: 1; min-width: 160px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.katex { font-size: 1.08em; }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: transparent; border-radius: 2px; }
+*:hover::-webkit-scrollbar-thumb { background: #3a3a3a; }
+::-webkit-scrollbar-thumb:hover { background: #666 !important; }
+
+/* ------------------------------------------------------------------ icone e controlli */
+.cx-i { display: block; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 14px;
+    border: 1px solid color-mix(in srgb, var(--text-main) 16%, transparent); border-radius: var(--r-1); background: var(--chip);
+    color: var(--text-main); font-size: var(--font-sm); font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none;
+    transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), scale var(--dur-press) var(--ease);
+}
+.btn:hover { background: var(--chip-hi); border-color: color-mix(in srgb, var(--text-main) 34%, transparent); }
+.btn:active:not(:disabled) { scale: 0.96; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); text-shadow: none; font-weight: 600; }
+.btn-primary:hover { background: color-mix(in srgb, var(--accent) 84%, var(--t-bg1)); border-color: transparent; }
+.btn.is-icon { width: 36px; padding: 0; }
+.btn-danger:hover { border-color: var(--accent-red); color: var(--accent-red); }
+.icon-btn {
+    display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border: none; border-radius: var(--r-1); background: none;
+    color: var(--text-muted); text-decoration: none; cursor: pointer; position: relative;
+    transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), scale var(--dur-press) var(--ease);
+}
+.icon-btn:hover { color: var(--text-main); background: var(--chip); }
+.icon-btn:active { scale: 0.9; }
+.field, .select {
+    min-height: 40px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--r-1); background: var(--chip);
+    color: var(--text-main); font-size: var(--font-sm); transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.field::placeholder { color: var(--text-dim); opacity: 1; }
+.field:focus, .select:focus { outline: none; border-color: var(--border-bright); background: var(--chip-hi); }
+.select { cursor: pointer; }
+option { background: var(--t-bg2); color: var(--text-main); }
+.is-phone :is(input, select, textarea) { font-size: 16px; }      /* iOS ingrandisce la pagina sotto i 16px */
+
+/* ------------------------------------------------------------------ movimento */
+@keyframes cxFadeUp { from { opacity: 0; transform: translateY(6px); } }
+@keyframes cxFade { from { opacity: 0; } }
+@keyframes cxArrive { from { opacity: 0; transform: translateX(var(--from, 0)); } }
+@keyframes cxTurn { to { transform: rotate(360deg); } }
+@keyframes cxGrowOut { from { opacity: 0; transform: scale(0.86) translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ------------------------------------------------------------------ i colori delle materie (--c, da library.js) */
+.mark { width: 8px; height: 8px; flex: none; border-radius: min(3px, var(--r-0)); background: var(--c, var(--text-dim)); }
+:root[data-colours="mono"] { --c: var(--text-dim) !important; }
+:root[data-colours="mono"] [style*="--c"] { --c: var(--text-dim) !important; }

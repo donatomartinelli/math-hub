@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>math-hub</title>
     <meta name="description" content="Appunti universitari di matematica e fisica di Donato Martinelli: dispense PDF e indice di definizioni e teoremi.">
     <link rel="manifest" href="manifest.webmanifest">
@@ -13,45 +13,51 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <link rel="stylesheet" href="../fonts/fonts.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/shell.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/reader.css">
+    <link rel="stylesheet" href="css/settings.css">
     <link rel="stylesheet" href="vendor/katex/katex.min.css">
+    <!-- le scelte di aspetto prima del primo disegno -->
+    <script type="module" src="prefs.js"></script>
     <script defer src="vendor/katex/katex.min.js"></script>
     <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+    <script defer src="backdrop-engine.js"></script>
 </head>
 <body>
 
-    <header class="topbar">
-        <div class="brand">
-            <a href="#/" class="brand-name">MATH-HUB</a>
-            <span class="prompt"><span class="dim">donato@unibas:</span><span id="prompt-path">~</span><span class="dim">$</span></span>
+    <!-- BARRA IN ALTO: nome e ora, barra dei comandi, stato e impostazioni -->
+    <header class="app-header">
+        <div class="header-left"><a href="#/">math-hub</a><span id="clock">--:--</span></div>
+        <div class="ask-slot">
+            <div id="ask-bar" class="ask-bar">
+                <div class="ask-row">
+                    <input id="ask-input" class="ask-input" type="search" role="combobox" aria-expanded="false" aria-controls="ask-results" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go"
+                           placeholder="Apri una pagina, un teorema, o cerca…" aria-label="Apri una pagina, un teorema, o cerca">
+                    <kbd>Ctrl K</kbd>
+                    <button type="button" class="icon-btn ask-close" aria-label="Chiudi" data-icon="close"></button>
+                </div>
+                <div id="ask-results" class="palette" role="listbox" aria-label="Risultati" hidden></div>
+            </div>
         </div>
-        <div class="topbar-right">
-            <span id="net-status"></span>
-            <button id="btn-install" class="btn btn-small hidden" type="button" title="Installa math-hub su questo dispositivo">[ installa ]</button>
-            <span id="clock" class="clock">--:--</span>
+        <div class="header-right">
+            <button type="button" id="btn-net" class="hdr-icon" data-icon="cloudok" hidden></button>
+            <button type="button" id="btn-arrange" class="hdr-icon" data-icon="arrange" aria-pressed="false" aria-label="Disponi la home" title="Disponi (E)" hidden></button>
+            <button type="button" id="btn-settings" class="hdr-icon" data-icon="settings" aria-label="Impostazioni" title="Impostazioni (,)"></button>
         </div>
     </header>
+    <div id="ask-overlay" class="ask-overlay" hidden></div>
 
-    <nav class="navbar" aria-label="Sezioni">
-        <a class="nav-link" data-nav="home" href="#/">home</a>
-        <a class="nav-link" data-nav="dispense" href="#/dispense">dispense</a>
-        <a class="nav-link" data-nav="cerca" href="#/cerca">cerca</a>
-        <a class="nav-link" data-nav="enunciati" href="#/enunciati">enunciati</a>
-        <a class="nav-link" data-nav="grafo" href="#/grafo">grafo</a>
-        <a class="nav-link" data-nav="note" href="#/note">note</a>
-        <a class="nav-link" data-nav="docs" href="#/docs">docs</a>
-    </nav>
+    <!-- LE MATERIE, dove servono (app.js) -->
+    <nav id="section-tabs" class="section-tabs" aria-label="Materie" hidden></nav>
 
     <main class="workspace">
 
-        <!-- HOME -->
-        <section data-route="home">
-            <div id="home-body" class="terminal"></div>
-        </section>
+        <section data-route="home"><div id="home-body"></div></section>
 
-        <!-- DISPENSE: elenco + visualizzatore PDF -->
+        <!-- DISPENSE: elenco + lettore -->
         <section data-route="dispense" class="hidden">
-            <h1 class="section-title">// DISPENSE</h1>
             <div id="dispense-list"></div>
             <div id="dispense-viewer" class="hidden">
                 <div id="viewer-bar" class="viewer-bar"></div>
@@ -63,135 +69,104 @@
             </div>
         </section>
 
-        <!-- CERCA -->
         <section data-route="cerca" class="hidden">
-            <h1 class="section-title">// CERCA NELLE DISPENSE</h1>
             <form id="cerca-form" class="toolbar" autocomplete="off" role="search">
-                <span class="dim">grep -r</span>
-                <input type="search" name="q" placeholder="parole o &quot;frase esatta&quot;" class="grow" aria-label="Cerca nel testo delle dispense">
-                <select name="corso" aria-label="Dispensa"><option value="">tutte le dispense</option></select>
-                <button class="btn" type="submit">[ CERCA ]</button>
+                <input type="search" name="q" placeholder="Cerca nel testo: parole o &quot;frase esatta&quot;" class="field grow" aria-label="Cerca nel testo delle dispense">
+                <input type="hidden" name="corso">
+                <button class="btn" type="submit" data-icon="search">Cerca</button>
             </form>
             <div id="cerca-body"></div>
         </section>
 
-        <!-- ENUNCIATI -->
         <section data-route="enunciati" class="hidden">
-            <h1 class="section-title">// ENUNCIATI</h1>
-            <form id="enunciati-form" class="toolbar" autocomplete="off">
-                <span class="dim">grep</span>
-                <input type="search" name="q" placeholder="titolo, etichetta o testo" class="grow">
-                <select name="corso"><option value="">tutti i corsi</option></select>
-                <select name="tipo"><option value="">tutti i tipi</option></select>
-                <button class="btn" type="submit">[ CERCA ]</button>
+            <form id="enunciati-form" class="toolbar" autocomplete="off" role="search">
+                <input type="search" name="q" placeholder="Titolo, etichetta o testo" class="field grow" aria-label="Cerca negli enunciati">
+                <input type="hidden" name="corso">
+                <select name="tipo" class="select" aria-label="Tipo"><option value="">Tutti i tipi</option></select>
+                <button class="btn" type="submit" data-icon="search">Cerca</button>
             </form>
             <div id="enunciati-body"></div>
         </section>
 
         <!-- GRAFO (ex MAPH) -->
         <section data-route="grafo" class="hidden">
-            <h1 class="section-title">// GRAFO DELLE DIPENDENZE</h1>
-            <div class="toolbar">
-                <select id="graph-course" aria-label="Corso"><option value="">tutti i corsi</option></select>
-                <span id="graph-status" class="dim small"></span>
-                <label class="check dim small"><input type="checkbox" id="graph-all"> mostra anche i <span id="graph-all-n"></span> isolati</label>
-            </div>
-            <div class="graph-wrap">
+            <div class="graph-wrap pane">
                 <div id="graph-canvas" class="graph-canvas"></div>
                 <div id="graph-panel" class="graph-panel hidden"></div>
             </div>
+            <div class="graph-foot">
+                <span id="graph-status" role="status"></span>
+                <label class="check"><span class="cx-switch"><input type="checkbox" id="graph-all"><span></span></span><span>Mostra anche i <span id="graph-all-n"></span> isolati</span></label>
+            </div>
         </section>
 
-        <!-- NOTE -->
         <section data-route="note" class="hidden">
-            <h1 class="section-title">// NOTE</h1>
-            <form id="note-form" class="toolbar" autocomplete="off">
-                <span class="dim">grep</span>
-                <input type="search" name="q" placeholder="cerca nelle evidenziazioni e nelle note" class="grow" aria-label="Cerca nelle note">
-                <button class="btn btn-small" type="button" data-act="md" title="Tutte le note in un file Markdown">[ esporta .md ]</button>
-                <button class="btn btn-small" type="button" data-act="json" title="Copia completa, da importare su un altro dispositivo">[ esporta .json ]</button>
-                <button class="btn btn-small" type="button" data-act="import" title="Unisce le note di un file .json esportato">[ importa ]</button>
-                <input type="file" accept=".json,application/json" hidden>
+            <form id="note-form" class="toolbar" autocomplete="off" role="search">
+                <input type="search" name="q" placeholder="Cerca nelle evidenziazioni e nelle note" class="field grow" aria-label="Cerca nelle note">
+                <input type="hidden" name="corso">
+                <button class="btn" type="button" data-act="md" data-icon="download" title="Tutte le note come testo Markdown">Testo</button>
+                <button class="btn" type="button" data-act="json" data-icon="copy" title="Un file .json da importare su un altro dispositivo">Copia</button>
+                <button class="btn" type="button" data-act="import" data-icon="upload" title="Unisce le note di un file .json">Importa</button>
             </form>
-            <p id="note-info" class="dim small" role="status"></p>
             <div id="note-body"></div>
         </section>
 
-        <!-- DOCS -->
+        <!-- GUIDA -->
         <section data-route="docs" class="hidden">
-            <h1 class="section-title">// DOCS</h1>
-            <div class="panel docs">
-                <h2>da dove arrivano i dati</h2>
-                <p>Tutto nasce dai sorgenti LaTeX del repo <b>math-tex</b>. A ogni push la CI compila i PDF <b>completi</b>
-                   (tutti i capitoli, con le dimostrazioni) dei corsi universitari e li pubblica qui in <code>library/</code> (e nell'archivio privato math-pdf);
-                   poi estrae definizioni e teoremi in <code>data/catalog.json</code>. Per studiare puoi stampare in locale solo alcuni capitoli
-                   o senza dimostrazioni con <code>&lt;Materia&gt;/studio.tex</code>: il sito resta completo.</p>
+            <div class="page-head">
+                <h1 class="page-title">Guida</h1>
+                <p class="page-line">Come leggere, cercare, annotare e sistemare math-hub come ti piace.</p>
+            </div>
+            <div class="guide">
+                <article class="pane">
+                    <div class="pane-head"><span>Dispense</span></div>
+                    <p>Si aprono come un nastro continuo: le pagine sono saldate una sotto l'altra, senza intestazioni e margini, così sul telefono il testo
+occupa tutta la larghezza. Dal menu ⋯ del lettore passi alle pagine separate, alle pagine bianche, allo schermo intero, o scarichi il PDF.</p>
+                    <div class="hx-row"><b>Pagina</b><span>Scrivi un numero nella casella in alto e premi Invio. La pagina resta nell'indirizzo: il link riapre la dispensa lì.</span></div><div class="hx-row"><b>Riprendere</b><span>La home ricorda dove eri. Ultime pagine e segnalibri restano su questo dispositivo.</span></div><div class="hx-row"><b>Zoom</b><span>Con due dita, con <kbd>Ctrl</kbd> e la rotella, o con <kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd>.</span></div><div class="hx-row"><b>La barra</b><span>Si nasconde quando scendi e torna quando risali, insieme al dock.</span></div>
+                </article>
+                <article class="pane">
+                    <div class="pane-head"><span>Modalità studio</span></div>
+                    <p>L'icona con la colonna a destra (o <kbd>S</kbd>) apre i riferimenti accanto alla dispensa. Tocca il numero di un teorema: il pezzo citato viene ritagliato dal PDF e compare come scheda.</p>
+                    <div class="hx-row"><b>Puntina</b><span>La scheda è un'anteprima, la prossima la sostituisce. La puntina la tiene, anche dopo un riavvio.</span></div><div class="hx-row"><b>Più</b><span>Mostra di più, per esempio la dimostrazione.</span></div><div class="hx-row"><b>Numero di pagina</b><span>Apre quella pagina. <kbd>Ctrl</kbd> e clic su un riferimento ci salta subito.</span></div>
+                </article>
+                <article class="pane">
+                    <div class="pane-head"><span>Evidenziazioni e note</span></div>
+                    <p>Nel lettore seleziona una frase: compaiono Evidenzia e Nota (o premi <kbd>H</kbd>). Un tocco su un'evidenziazione apre la sua nota, che si salva mentre scrivi. Le ritrovi tutte in <a href="#/note">Note</a>.</p>
+                    <div class="hx-row"><b>Altri dispositivi</b><span>Le note restano in questo browser. Copia le salva in un file .json, Importa le unisce a quelle di un altro dispositivo, senza doppioni.</span></div><div class="hx-row"><b>Dispense nuove</b><span>Se una dispensa viene ricompilata, ogni evidenziazione si sposta da sola sul suo testo.</span></div>
+                </article>
+                <article class="pane">
+                    <div class="pane-head"><span>Cerca ed enunciati</span></div>
 
-                <h2>dispense</h2>
-                <p>I PDF si leggono in un lettore integrato (pdf.js), in negativo per restare nello stile del sito. Si aprono come <b>nastro continuo</b>:
-                   le pagine sono saldate una sotto l'altra, senza intestazioni, numeri di pagina e margini (calcolati dal testo di ogni dispensa,
-                   anche per i margini sfalsati delle pagine pari e dispari), così si legge come un unico rotolo e sul telefono il testo occupa tutta la larghezza.
-                   Il numero di pagina resta, piccolo, all'attacco tra una pagina e l'altra.</p>
-                <p>La barra in alto ha solo quello che serve leggendo: indietro, pagina (scrivi un numero e Invio; vanno bene anche <code>p12</code> o <code>12/465</code>),
-                   ricerca, indice, segnalibro, modalità studio. Tutto il resto è nel menu ⋯: zoom, nastro / pagine separate, pagine bianche o in negativo,
-                   schermo intero, enunciati e grafo della dispensa, apri e scarica il PDF. Scendendo la barra si nasconde, risalendo torna.
-                   Zoom anche col pizzico (due dita sul telefono, trackpad o <code>ctrl</code>+rotella sul computer).
-                   Tasti: <code>n</code>/<code>p</code> pagina, <code>+</code>/<code>-</code>/<code>0</code> zoom, <code>v</code> nastro o pagine, <code>i</code> colori,
-                   <code>/</code> cerca, <code>g</code> vai a pagina, <code>t</code> indice, <code>b</code> segnalibro, <code>h</code> evidenzia, <code>s</code> studio,
-                   <code>f</code> schermo intero, <code>esc</code> chiude menu e note. La pagina aperta resta nell'indirizzo,
-                   quindi un link riapre il PDF lì; senza pagina nell'indirizzo la dispensa riparte dall'ultima letta, e la home mostra cosa stavi studiando.
-                   Ultime pagine e segnalibri restano su questo dispositivo.</p>
+                    <div class="hx-row"><b>Cerca</b><span>Nel testo di tutte le dispense insieme. Più parole: le pagine che le contengono tutte. Tra virgolette: la frase esatta. Maiuscole e accenti non contano.</span></div><div class="hx-row"><b>Enunciati</b><span>Definizioni, teoremi, proposizioni, lemmi e corollari, per materia e tipo. Ognuno si apre nella dispensa alla pagina giusta.</span></div><div class="hx-row"><b>Barra dei comandi</b><span><kbd>Ctrl</kbd> <kbd>K</kbd>: scrivi <i>analisi 120</i> per andare a pagina 120, il nome di un teorema per aprirlo, o una sezione.</span></div>
+                </article>
+                <article class="pane">
+                    <div class="pane-head"><span>Grafo</span></div>
+                    <p>Un arco va da A a B quando B, o la sua dimostrazione, cita A. I nodi più collegati sono più chiari. Scelto un nodo restano accesi lui e i suoi vicini, e il riquadro elenca cosa usa e da cosa è usato.</p>
+                    <div class="hx-row"><b>Dalla dispensa</b><span>Menu ⋯, Grafo da questa pagina: porta all'enunciato che stai leggendo.</span></div><div class="hx-row"><b>Isolati</b><span>Gli enunciati che non citano e non sono citati restano nascosti finché non li chiedi.</span></div>
+                </article>
+                <article class="pane">
+                    <div class="pane-head"><span>Com'è fatta, la decidi tu</span></div>
 
-                <h2>offline e installazione</h2>
-                <p>Al primo avvio l'app scarica tutte le dispense: in alto <code>pronto offline ✓</code> vuol dire che puoi studiare senza rete.
-                   Quando la CI pubblica una versione nuova di un PDF, al collegamento successivo viene riscaricata e un avviso ti dice quale.
-                   Per installarla: [ installa ] in alto (Chrome, Edge), su Android menu ⋮ → <i>Installa app</i>,
-                   su iPhone e iPad Safari → condividi → <i>Aggiungi alla schermata Home</i>.</p>
-                <p><b>Windows:</b> c'è anche un programma vero, con icona e finestra propria: si scarica dalla <a href="../">presentazione</a>.
-                   Contiene già tutte le dispense e, quando c'è rete, scarica da solo quelle aggiornate. Le note del programma e quelle del browser
-                   sono separate: per portarle da una parte all'altra usa esporta e importa nella pagina <a href="#/note">note</a>.</p>
+                    <div class="hx-row"><b>Dock</b><span>Tiene le sezioni che usi di più. In Impostazioni, Aspetto, scegli tu quali; le altre sono sotto Altro.</span></div><div class="hx-row"><b>Home</b><span>Trascina una scheda per il titolo, o premi <kbd>E</kbd>: si spostano, si allargano, si tolgono e si aggiungono.</span></div><div class="hx-row"><b>Aspetto</b><span>Vetro liquido, satinato o pieno, quanto è limpido, angoli, colori delle materie, carattere, spaziatura.</span></div><div class="hx-row"><b>Sfondo</b><span>Un campo vettoriale, diverso per ogni materia, o una funzione sul reticolo degli interi. Il cursore lo smuove; puoi regolarlo in ogni parte o spegnerlo.</span></div>
+                </article>
+                <article class="pane">
+                    <div class="pane-head"><span>Senza rete</span></div>
+                    <p>Al primo avvio l'app salva tutte le dispense: la nuvola con la spunta in alto vuol dire che puoi studiare senza connessione. Quando esce una versione nuova di un PDF la riscarica e te lo dice.</p>
+                    <div class="hx-row"><b>Computer</b><span>In Chrome ed Edge: Impostazioni, Offline e dati, Installa.</span></div><div class="hx-row"><b>Telefono</b><span>Su Android dal menu del browser, Installa app. Su iPhone e iPad in Safari: Condividi, poi Aggiungi alla schermata Home.</span></div><div class="hx-row"><b>Windows</b><span>C'è anche un programma vero, dalla <a href="../">presentazione</a>. Contiene già le dispense e scarica quelle nuove. Le sue note sono separate da quelle del browser: passale con Copia e Importa.</span></div>
+                </article>
+                <article class="pane">
+                    <div class="pane-head"><span>Da dove arrivano le dispense</span></div>
+                    <p>Dai sorgenti LaTeX di math-tex. A ogni modifica vengono compilati i PDF completi, con tutti i capitoli e le dimostrazioni, e ne vengono estratti definizioni, teoremi e testo per la ricerca.</p>
 
-                <h2>grafo</h2>
-                <p>Disegna in 3D chi usa chi: un arco va da A a B quando l'enunciato B o la sua dimostrazione citano A con <code>\ref</code>; i nodi più collegati
-                   sono più chiari. Gli enunciati che non citano e non sono citati restano nascosti finché non li chiedi. Scelto un nodo restano accesi lui e il suo vicinato, e il pannello elenca cosa <b>usa</b> e da cosa è <b>usato</b> (cliccabili).
-                   [ tieni a lato ] apre la dispensa con quell'enunciato fissato nella colonna dei riferimenti. Dalla dispensa, ⋯ → <i>grafo da questa pagina</i>
-                   porta al nodo della pagina che stai leggendo; da una scheda, l'icona del grafo porta al suo vicinato.</p>
-
-                <h2>modalità studio</h2>
-                <p>L'icona a due colonne nella barra (o <code>s</code>) mette accanto alla dispensa la colonna dei riferimenti. Un clic su un riferimento interno
-                   (il numero di un teorema, di una definizione, di una sezione) non salta più alla pagina: il pezzo citato viene ritagliato dal PDF,
-                   fino al blocco successivo o all'inizio della dimostrazione, e compare come scheda. La scheda più recente è un'anteprima e viene sostituita
-                   dalla prossima; la puntina la tiene, anche dopo un riavvio. <b>+</b> mostra di più (per esempio la dimostrazione), <b>p.N</b> apre quella pagina,
-                   il titolo riduce la scheda. <code>ctrl</code>+clic su un riferimento salta alla pagina come prima. Sul telefono le schede salgono dal basso.</p>
-
-                <h2>evidenziazioni e note</h2>
-                <p>Nel lettore seleziona del testo: compaiono <b>[ evidenzia ]</b> e <b>[ + nota ]</b> (oppure premi <code>h</code>). Clic su
-                   un'evidenziazione: si apre la sua nota, che si salva mentre scrivi; da lì la puoi anche eliminare. L'elenco della dispensa è nel pannello
-                   dell'indice (≡ nella barra), quello di tutte le dispense nella pagina <a href="#/note">note</a>, con la ricerca. Restano in questo browser:
-                   <b>[ esporta .json ]</b> e poi <b>[ importa ]</b> le portano su un altro dispositivo (si uniscono, senza doppioni);
-                   <b>[ esporta .md ]</b> le dà come testo. Se una dispensa viene ricompilata e le pagine cambiano, ogni evidenziazione si sposta
-                   da sola sul suo testo.</p>
-
-                <h2>cerca</h2>
-                <p>Cerca nel testo di tutte le dispense insieme. Più parole: pagine che le contengono tutte; tra virgolette: la frase esatta;
-                   maiuscole e accenti non contano. Il testo di ogni pagina lo estrae la CI di math-tex (<code>library/search.json</code>, circa 700 KB
-                   compressi) e resta in cache con i PDF, quindi la ricerca funziona offline. Un risultato apre la pagina con le parole evidenziate:
-                   <code>Invio</code> nella casella di ricerca del lettore passa alla pagina successiva che le contiene.</p>
-
-                <h2>enunciati</h2>
-                <p>Cerca tra definizioni, teoremi, proposizioni, lemmi e corollari di tutti i corsi, filtrando per materia e tipo;
-                   ogni voce mostra l'enunciato e apre il PDF alla pagina giusta.</p>
-
-                <h2>sfondo</h2>
-                <p>Ai lati di ogni scheda scorre un campo vettoriale, scelto in base alla scheda o alla materia aperta; la riga in fondo alla pagina
-                   ne riporta l'equazione. Il cursore lo perturba. Su telefono e finestre strette il campo passa dietro al testo, più tenue.</p>
+                </article>
+                <p class="foot-note"><a href="../">Presentazione</a> · <a href="https://donatomartinelli.github.io/">donatomartinelli.github.io</a> · <a href="https://github.com/DonatoMartinelli/math-hub">Codice su GitHub</a></p>
             </div>
         </section>
     </main>
 
-    <footer class="footer dim small">
-        <span class="footer-links"><a href="../">presentazione</a> · <a href="https://donatomartinelli.github.io/">donatomartinelli.github.io</a> · sorgenti in math-tex · <a href="https://github.com/DonatoMartinelli/math-hub">codice</a></span>
-    </footer>
+    <!-- IL DOCK e il suo menu Altro (dock.js) -->
+    <nav id="dock" class="dock" aria-label="Sezioni"></nav>
+    <div id="more-sheet" class="more-sheet" hidden></div>
 
     <script type="module" src="app.js"></script>
 </body>

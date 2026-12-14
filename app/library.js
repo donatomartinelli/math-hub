@@ -8,20 +8,13 @@ import { loadIndex, parseQuery, searchIndex, snippet, norm } from './search.js';
 import { notes } from './notes.js';
 import { icon } from './icons.js';
 import { desktop, downloadedContent } from './desktop.js';
+import { el, num, plural } from './ui.js';
+import { exportNotes, importNotes } from './settings.js';
 
 const STUDY_KEY = 'mhStudy';
-
-const el = (tag, attrs = {}, ...children) => {
-    const n = document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs)) {
-        if (k === 'class') n.className = v;
-        else if (k === 'text') n.textContent = v;
-        else if (k.startsWith('on') && typeof v === 'function') n.addEventListener(k.slice(2), v);
-        else n.setAttribute(k, v);
-    }
-    n.append(...children.filter(c => c !== null && c !== undefined));
-    return n;
-};
+// il colore di ogni materia: un segno accanto al nome, o il fondo della riga (Impostazioni -> Aspetto)
+const COLORS = { algebra: '#6f97c9', analisi: '#cf8a5c', 'calcolo-scientifico': '#5fa8a3', fisica: '#c9a64f', geometria: '#7fa872', 'meccanica-razionale': '#a587c4' };
+const SPARE = ['#b8788a', '#7c8fbf', '#8fa35a', '#b59468'];
 
 const PAGE_SIZE = 60;
 
@@ -73,56 +66,17 @@ export class Library {
     }
     entries() { return this.catalog?.entries || []; }
 
-    // --- HOME -------------------------------------------------------------------
-    renderHome() {
-        const root = document.getElementById('home-body');
-        root.replaceChildren();
-        const line = (cmd) => el('div', { class: 'term-cmd', text: `$ ${cmd}` });
-
-        root.append(line('whoami'),
-            el('p', { class: 'term-out', text: 'math-hub: appunti dei corsi universitari, dispense PDF e indice degli enunciati. Tutto generato dai sorgenti LaTeX di math-tex.' }));
-
-        const recent = progress.recent().filter(r => this.hasPdf(r.slug)).slice(0, 3);
-        if (recent.length) {
-            root.append(line('continua'));
-            const cl = el('ul', { class: 'term-list' });
-            for (const r of recent) {
-                const p = this.pdf(r.slug);
-                cl.append(el('li', {},
-                    el('a', { href: `#/dispense/${r.slug}/${r.page}`, text: `${p.title.toLowerCase().replace(/\s+/g, '-')}.pdf : pag ${r.page}` }),
-                    el('span', { class: 'dim', text: r.at.slice(0, 10) })));
-            }
-            root.append(cl);
-        }
-
-        root.append(line('ls dispense/'));
-        const ul = el('ul', { class: 'term-list' });
-        const pdfs = this.manifest?.pdfs || [];
-        if (!pdfs.length) ul.append(el('li', { class: 'dim', text: 'nessun pdf pubblicato ancora (in attesa della CI di math-tex)' }));
-        for (const p of pdfs) {
-            ul.append(el('li', {},
-                el('a', { href: `#/dispense/${p.slug}`, text: `${p.title.toLowerCase().replace(/\s+/g, '-')}.pdf` }),
-                el('span', { class: 'dim', text: [p.pages && `${p.pages} pag`, (p.builtAt || '').slice(0, 10)].filter(Boolean).join('  ') })));
-        }
-        root.append(ul);
-
-        const entries = this.entries();
-        const commit = (this.manifest?.sourceCommit || this.catalog?.sourceCommit || '').slice(0, 7) || '?';
-        root.append(line('stat'),
-            el('p', { class: 'term-out', text: `${pdfs.length} dispense · ${entries.length} enunciati · build math-tex@${commit}` }));
-
-        root.append(line('help'));
-        const help = [
-            ['dispense', 'leggi i PDF completi'],
-            ['cerca', 'cerca parole in tutte le dispense'],
-            ['enunciati', 'cerca definizioni e teoremi'],
-            ['note', 'evidenziazioni e note, da esportare'],
-            ['grafo', 'mappa 3D delle dipendenze tra enunciati'],
-            ['docs', 'come funziona il sito'],
-        ];
-        const hl = el('ul', { class: 'term-list' });
-        for (const [r, d] of help) hl.append(el('li', {}, el('a', { href: `#/${r}`, text: r }), el('span', { class: 'dim', text: d })));
-        root.append(hl, el('div', { class: 'term-cmd cursor', text: '$ ' }));
+    color(slug) { return COLORS[slug] || SPARE[[...String(slug)].reduce((n, c) => n + c.charCodeAt(0), 0) % SPARE.length]; }
+    // l'ultimo enunciato prima (o sulla) pagina n: dice a che punto sei
+    statementNear(slug, n) {
+        let best = null;
+        for (const e of this.entries()) if (e.course === slug && e.page && e.page <= n && (!best || e.page >= best.page)) best = e;
+        return best;
+    }
+    // la dispensa aperta su un enunciato, che resta fissato accanto
+    linkTo(e) {
+        if (!this.hasPdf(e.course)) return `#/enunciati?${new URLSearchParams({ q: stmtName(e), corso: e.course })}`;
+        return `#/dispense/${e.course}${e.page ? `/${e.page}` : ''}${e.env && e.number ? `?ref=${encodeURIComponent(`${e.env}.${e.number}`)}` : ''}`;
     }
 
     // --- DISPENSE ---------------------------------------------------------------
@@ -132,24 +86,25 @@ export class Library {
         if (!slug) {
             viewer.classList.add('hidden');
             list.classList.remove('hidden');
-            list.replaceChildren();
             const pdfs = this.manifest?.pdfs || [];
             if (!pdfs.length) {
-                list.append(el('p', { class: 'dim', text: `Nessun PDF disponibile: ${PDF_BASE_URL}manifest.json non raggiungibile.` }));
+                list.replaceChildren(el('div', { class: 'pane' }, this.loaded ? this.missing('Le dispense non si caricano. ') : el('p', { class: 'empty', text: 'Carico le dispense…' })));
                 return;
             }
-            const ul = el('ul', { class: 'term-list big' });
-            for (const p of pdfs) {
-                const n = this.entries().filter(e => e.course === p.slug).length;
-                const last = progress.last(p.slug), bms = progress.bookmarks(p.slug).length;
-                ul.append(el('li', {},
-                    el('a', { href: `#/dispense/${p.slug}`, text: p.title }),
-                    el('span', { class: 'dim', text: [p.pages && `${p.pages} pag`, n && `${n} enunciati`, `${(p.bytes / 1e6).toLocaleString('it-IT', { maximumFractionDigits: 1 })} MB`, (p.builtAt || '').slice(0, 10)].filter(Boolean).join(' · ') }),
-                    last || bms ? el('span', { class: 'dim small dispense-progress', text: [last && `ultima lettura: pag ${last.page}`, bms && `${bms} segnalibri`].filter(Boolean).join(' · ') }) : null));
-            }
-            list.append(ul);
-            const commit = (this.manifest.sourceCommit || '').slice(0, 7);
-            list.append(el('p', { class: 'dim small', text: `// build ${String(this.manifest.generatedAt || '').slice(0, 16).replace('T', ' ')} · math-tex@${commit}` }));
+            const day = (iso) => new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+            list.replaceChildren(
+                el('div', { class: 'courses' }, ...pdfs.map(p => {
+                    const n = this.entries().filter(e => e.course === p.slug).length;
+                    const last = progress.last(p.slug), bms = progress.bookmarks(p.slug).length;
+                    return el('a', { class: 'course pane', href: `#/dispense/${p.slug}`, style: `--c:${this.color(p.slug)}` },
+                        el('div', { class: 'course-head' }, el('i', { class: 'mark' }), el('span', { text: p.title }), icon('right')),
+                        el('div', { class: 'course-pages' }, el('strong', { text: num(p.pages) }), el('span', { text: 'pagine' })),
+                        el('div', { class: 'course-foot' },
+                            el('span', { class: 'bar' }, el('i', { style: `width:${last ? Math.max(1, last.page / p.pages * 100) : 0}%` })),
+                            el('div', {}, el('span', { text: last ? `Sei a pagina ${num(last.page)}` : 'Non ancora aperta' }),
+                                el('span', { text: [n && plural(n, 'enunciato', 'enunciati'), bms && plural(bms, 'segnalibro', 'segnalibri')].filter(Boolean).join(' · ') }))));
+                })),
+                el('p', { class: 'foot-note', text: `Compilate da LaTeX il ${day(this.manifest.generatedAt)} · math-tex ${(this.manifest.sourceCommit || '').slice(0, 7)}` }));
             return;
         }
 
@@ -160,7 +115,7 @@ export class Library {
         const box = document.getElementById('pdf-viewer');
         bar.replaceChildren();
         if (!p) {
-            bar.append(el('span', { class: 'dim', text: `dispensa "${slug}" non trovata` }), el('a', { href: '#/dispense', text: '[ indietro ]' }));
+            bar.append(el('span', { text: this.loaded ? 'Questa dispensa non c’è.' : 'Apro la dispensa…' }), this.loaded ? el('a', { class: 'btn', href: '#/dispense', text: 'Tutte le dispense' }) : '');
             this.viewer?.close();
             return;
         }
@@ -171,14 +126,14 @@ export class Library {
         this.viewer.setHost({
             left: [
                 el('a', { class: 'pdf-ib', href: '#/dispense', title: 'Tutte le dispense', 'aria-label': 'Tutte le dispense' }, icon('back')),
-                el('span', { class: 'pdf-title', text: p.title.toLowerCase() }),
+                el('span', { class: 'pdf-title', text: p.title }),
             ],
             right: [this.studyBtn],
             menu: [
-                { icon: 'sigma', label: 'enunciati di questa dispensa', href: `#/enunciati?corso=${slug}` },
-                { icon: 'graph', label: 'grafo da questa pagina', href: `#/grafo?corso=${slug}`, onclick: (e) => { e.preventDefault(); this.graphHere(slug); } },
-                ...(desktop ? [] : [{ icon: 'external', label: 'apri il pdf', href: raw, target: '_blank' }]),
-                { icon: 'download', label: 'scarica il pdf', href: raw, download: p.file },
+                { icon: 'sigma', label: 'Enunciati di questa dispensa', href: `#/enunciati?corso=${slug}` },
+                { icon: 'graph', label: 'Grafo da questa pagina', href: `#/grafo?corso=${slug}`, onclick: (e) => { e.preventDefault(); this.graphHere(slug); } },
+                ...(desktop ? [] : [{ icon: 'external', label: 'Apri il PDF', href: raw, target: '_blank' }]),
+                { icon: 'download', label: 'Scarica il PDF', href: raw, download: p.file },
             ],
         });
         this.viewer.bookmarks = {
@@ -311,23 +266,24 @@ export class Library {
 
         root.replaceChildren();
         if (!this.catalog) { root.append(this.missing()); return; }
-        root.append(el('p', { class: 'dim small', text: `${results.length} ${results.length === 1 ? 'risultato' : 'risultati'}` }));
+        root.append(el('p', { class: 'count', role: 'status', text: results.length ? plural(results.length, 'enunciato', 'enunciati') : 'Nessun enunciato con queste parole.' }));
+        if (!results.length) return;
 
         const pageItems = results.slice((pag - 1) * PAGE_SIZE, pag * PAGE_SIZE);
         const ul = el('ul', { class: 'stmt-list' });
         for (const e of pageItems) ul.append(this.stmtItem(e, results.length <= 5));
-        root.append(ul);
+        root.append(el('div', { class: 'pane' }, ul));
 
         const pages = Math.ceil(results.length / PAGE_SIZE);
         if (pages > 1) {
             const nav = el('div', { class: 'pager' });
             const link = (n, txt) => {
                 const qs = new URLSearchParams(query); qs.set('p', n);
-                return el('a', { href: `#/enunciati?${qs}`, text: txt });
+                return el('a', { class: 'btn is-icon', href: `#/enunciati?${qs}`, title: txt, 'aria-label': txt }, icon(n < pag ? 'back' : 'right'));
             };
-            if (pag > 1) nav.append(link(pag - 1, '[ < ]'));
-            nav.append(el('span', { class: 'dim', text: ` ${pag}/${pages} ` }));
-            if (pag < pages) nav.append(link(pag + 1, '[ > ]'));
+            if (pag > 1) nav.append(link(pag - 1, 'Pagina precedente'));
+            nav.append(el('span', { text: `${pag} di ${pages}` }));
+            if (pag < pages) nav.append(link(pag + 1, 'Pagina successiva'));
             root.append(nav);
         }
     }
@@ -344,22 +300,22 @@ export class Library {
         const token = this.cercaToken = {};
 
         const pdfs = (this.manifest?.pdfs || []).filter(p => !corso || p.slug === corso);
-        if (!this.manifest) { root.replaceChildren(el('p', { class: 'dim', text: 'manifest dei PDF non disponibile.' })); return; }
+        if (!this.manifest) { root.replaceChildren(el('div', { class: 'pane' }, this.missing('Le dispense non si caricano. '))); return; }
         const terms = parseQuery(q).filter(t => t.length >= 2);
         if (!terms.length) {
             const pages = pdfs.reduce((s, p) => s + (p.pages || 0), 0);
-            root.replaceChildren(
-                el('p', { class: 'dim', text: `Cerca nel testo di ${pdfs.length} dispense (${pages} pagine), anche offline.` }),
-                el('p', { class: 'dim small', text: 'Più parole: pagine che le contengono tutte. Tra virgolette: la frase esatta. Maiuscole e accenti non contano.' }),
-                el('ul', { class: 'term-list' }, ...['"spazio vettoriale"', 'weierstrass', 'serie convergente', 'autovalori'].map(x =>
-                    el('li', {}, el('a', { href: `#/cerca?${new URLSearchParams({ q: x })}`, text: x })))));
+            root.replaceChildren(el('div', { class: 'pane' },
+                el('div', { class: 'pane-head' }, el('span', { text: corso ? `${num(pages)} pagine di ${this.courseTitle(corso)}` : `${num(pages)} pagine, ${pdfs.length} dispense` })),
+                el('p', { class: 'empty', text: 'Più parole: le pagine che le contengono tutte. Tra virgolette: la frase esatta. Maiuscole e accenti non contano.' }),
+                el('div', { class: 'picks' }, ...['"spazio vettoriale"', 'weierstrass', 'serie convergente', 'autovalori'].map(x =>
+                    el('a', { class: 'btn', href: `#/cerca?${new URLSearchParams({ q: x, ...(corso ? { corso } : {}) })}`, text: x })))));
             return;
         }
-        if (!root.querySelector('.search-group')) root.replaceChildren(el('p', { class: 'dim cursor', text: 'carico l\'indice ' }));
+        if (!root.querySelector('.group')) root.replaceChildren(el('p', { class: 'count', text: 'Carico l’indice…' }));
         const idx = await loadIndex(this);
         if (token !== this.cercaToken) return;
         if (!idx) {
-            root.replaceChildren(el('p', { class: 'dim', text: 'Indice di ricerca non disponibile: viene generato dalla CI di math-tex alla prossima build (library/search.json). Nel lettore resta la ricerca nel singolo pdf con /.' }));
+            root.replaceChildren(el('div', { class: 'pane' }, el('p', { class: 'empty', text: 'L’indice per cercare in tutte le dispense non è disponibile adesso. Dentro una dispensa puoi cercare con /.' })));
             return;
         }
         const groups = searchIndex(idx, terms, pdfs.map(p => p.slug)).sort((a, b) => b.hits.length - a.hits.length);
@@ -367,34 +323,32 @@ export class Library {
         const needle = norm(q.replace(/"/g, ''));
         const stmts = this.entries().filter(e => (!corso || e.course === corso) && [e.title, e.body].some(v => v && norm(v).includes(needle))).length;
 
-        const head = el('p', { class: 'dim small' }, `${totalPages} pagine in ${groups.length} dispense`);
-        if (stmts) head.append(' · ', el('a', { href: `#/enunciati?${new URLSearchParams({ q: q.replace(/"/g, ''), ...(corso ? { corso } : {}) })}`, text: `${stmts} enunciati` }));
+        const head = el('p', { class: 'count', role: 'status' }, totalPages ? `${plural(totalPages, 'pagina', 'pagine')} in ${plural(groups.length, 'dispensa', 'dispense')}` : 'Nessuna pagina contiene tutte le parole.');
+        if (stmts) head.append(' · ', el('a', { href: `#/enunciati?${new URLSearchParams({ q: q.replace(/"/g, ''), ...(corso ? { corso } : {}) })}`, text: plural(stmts, 'enunciato', 'enunciati') }));
         const out = [head];
         const LIMIT = corso ? 300 : 12;
         const qs = encodeURIComponent(q);
         for (const g of groups) {
             const p = this.pdf(g.slug);
             const stale = idx[g.slug].sha256 !== p.sha256;
-            const ul = el('ul', { class: 'search-hits' });
+            const ul = el('ul', { class: 'hits' });
             for (const h of g.hits.slice(0, LIMIT)) {
                 ul.append(el('li', {},
-                    el('a', { href: `#/dispense/${g.slug}/${h.page}?cerca=${qs}`, class: 'search-page', text: `pag ${h.page}` }),
+                    el('a', { href: `#/dispense/${g.slug}/${h.page}?cerca=${qs}`, class: 'search-page', text: `p. ${h.page}` }),
                     el('span', { class: 'search-snippet' }, ...snippet(h.text, terms))));
             }
-            out.push(el('div', { class: 'search-group' },
-                el('div', { class: 'search-group-head' },
-                    el('a', { href: `#/dispense/${g.slug}`, class: 'search-course', text: p.title }),
-                    el('span', { class: 'dim small', text: `${g.hits.length} pagine${stale ? ' · indice di una versione precedente' : ''}` })),
+            out.push(el('div', { class: 'group pane' },
+                el('div', { class: 'pane-head' },
+                    el('a', { href: `#/dispense/${g.slug}`, style: `--c:${this.color(g.slug)}` }, el('i', { class: 'mark' }), p.title),
+                    el('small', { text: `${plural(g.hits.length, 'pagina', 'pagine')}${stale ? ' · indice di una versione precedente' : ''}` })),
                 ul,
-                g.hits.length > LIMIT ? el('a', { class: 'small', href: `#/cerca?${new URLSearchParams({ q, corso: g.slug })}`, text: `[ tutte le ${g.hits.length} pagine ]` }) : null));
+                g.hits.length > LIMIT ? el('a', { class: 'btn more-hits', href: `#/cerca?${new URLSearchParams({ q, corso: g.slug })}`, text: `Tutte le ${num(g.hits.length)} pagine` }) : null));
         }
-        if (!groups.length) out.push(el('p', { class: 'dim', text: 'nessuna pagina contiene tutte le parole.' }));
         root.replaceChildren(...out);
     }
 
     setupCercaForm(form) {
         form.dataset.ready = '1';
-        for (const p of this.manifest.pdfs) form.corso.append(el('option', { value: p.slug, text: p.title }));
         const go = (replace) => {
             const qs = new URLSearchParams();
             if (form.q.value.trim()) qs.set('q', form.q.value.trim());
@@ -406,7 +360,6 @@ export class Library {
         let t;
         form.q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => go(true), 250); });
         form.addEventListener('submit', (ev) => { ev.preventDefault(); clearTimeout(t); go(false); });
-        form.corso.addEventListener('change', () => go(false));
     }
 
     // --- NOTE (evidenziazioni di tutte le dispense) -----------------------------------
@@ -417,35 +370,37 @@ export class Library {
         const q = (query.get('q') || '').trim();
         if (document.activeElement !== form.q) form.q.value = q;
         const needle = norm(q);
-        const all = notes.all();
+        const corso = query.get('corso') || '';
+        const all = notes.all().filter(x => !corso || x.slug === corso);
+        form.corso.value = corso;
         const list = all.filter(x => !needle || norm(`${x.text} ${x.note || ''}`).includes(needle));
         const title = (slug) => this.pdf(slug)?.title || slug;
         root.replaceChildren();
         if (!all.length) {
-            root.append(el('p', { class: 'dim', text: 'Nessuna evidenziazione. Nel lettore seleziona del testo e scegli [ evidenzia ] o [ + nota ] (tasto h).' }),
-                el('p', { class: 'dim small', text: 'Le note restano in questo browser: per passarle a un altro dispositivo usa [ esporta .json ] e poi [ importa ] di là.' }));
+            root.append(el('div', { class: 'pane' }, el('p', { class: 'empty', text: 'Ancora niente qui. Nel lettore seleziona una frase e scegli Evidenzia o Nota.' }),
+                el('p', { class: 'empty', text: 'Le note restano su questo dispositivo: per portarle su un altro usa Copia, e di là Importa.' })));
             return;
         }
         const withNote = all.filter(x => x.note).length;
-        root.append(el('p', { class: 'dim small', text: `${all.length} evidenziazioni · ${withNote} con nota${needle ? ` · ${list.length} trovate` : ''} · salvate in questo browser` }));
+        root.append(el('p', { class: 'count', role: 'status', text: `${plural(all.length, 'evidenziazione', 'evidenziazioni')}, ${withNote} con una nota${needle ? ` · ${plural(list.length, 'trovata', 'trovate')}` : ''}` }));
         let slug = null, ul = null;
         for (const it of list) {
             if (it.slug !== slug) {
                 slug = it.slug;
-                ul = el('ul', { class: 'search-hits note-list' });
-                root.append(el('div', { class: 'search-group' },
-                    el('div', { class: 'search-group-head' },
-                        el('a', { href: `#/dispense/${slug}`, text: `[ ${title(slug).toUpperCase()} ]` }),
-                        el('span', { class: 'dim small', text: `${list.filter(x => x.slug === slug).length}` })),
+                ul = el('ul', { class: 'hits note-list' });
+                root.append(el('div', { class: 'group pane' },
+                    el('div', { class: 'pane-head' },
+                        el('a', { href: `#/dispense/${slug}`, style: `--c:${this.color(slug)}` }, el('i', { class: 'mark' }), title(slug)),
+                        el('small', { text: `${list.filter(x => x.slug === slug).length}` })),
                     ul));
             }
             const stale = this.pdf(it.slug) && it.sha !== this.pdf(it.slug).sha256 && !it.rects;
             ul.append(el('li', {},
-                el('a', { href: `#/dispense/${it.slug}/${it.page}`, class: 'search-page', text: `pag ${it.page}` }),
+                el('a', { href: `#/dispense/${it.slug}/${it.page}`, class: 'search-page', text: `p. ${it.page}` }),
                 el('div', {},
                     el('div', { class: 'search-snippet', text: `«${it.text}»` }),
                     it.note ? el('div', { class: 'note-text', text: it.note }) : null,
-                    stale ? el('div', { class: 'dim small', text: 'dispensa ricompilata: si riposiziona quando apri la pagina' }) : null)));
+                    stale ? el('div', { class: 'dim small', text: 'Dispensa ricompilata: si rimette a posto quando apri la pagina.' }) : null)));
         }
     }
 
@@ -454,47 +409,28 @@ export class Library {
         let t;
         form.q.addEventListener('input', () => {
             clearTimeout(t);
-            t = setTimeout(() => location.replace(`#/note${form.q.value.trim() ? '?' + new URLSearchParams({ q: form.q.value.trim() }) : ''}`), 200);
+            t = setTimeout(() => {
+                const qs = new URLSearchParams({ ...(form.q.value.trim() ? { q: form.q.value.trim() } : {}), ...(form.corso.value ? { corso: form.corso.value } : {}) });
+                location.replace(`#/note${qs.toString() ? '?' + qs : ''}`);
+            }, 200);
         });
         form.addEventListener('submit', (e) => e.preventDefault());
-        const download = (name, type, text) => {
-            const a = el('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name });
-            document.body.append(a); a.click(); a.remove();
-            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-        };
-        const day = () => new Date().toISOString().slice(0, 10);
-        form.querySelector('[data-act=md]').addEventListener('click', () =>
-            download(`math-hub-note-${day()}.md`, 'text/markdown', notes.exportMarkdown(s => this.pdf(s)?.title || s)));
-        form.querySelector('[data-act=json]').addEventListener('click', () =>
-            download(`math-hub-note-${day()}.json`, 'application/json', notes.exportJson()));
-        const file = form.querySelector('input[type=file]');
-        form.querySelector('[data-act=import]').addEventListener('click', () => file.click());
-        file.addEventListener('change', async () => {
-            const f = file.files[0];
-            file.value = '';
-            if (!f) return;
-            const info = document.getElementById('note-info');
-            try {
-                const { added, changed } = notes.importJson(await f.text());
-                info.textContent = `importate: ${added} nuove, ${changed} aggiornate`;
-            } catch (err) { info.textContent = `importazione non riuscita: ${err.message}`; }
-            this.renderNote(new URLSearchParams(location.hash.split('?')[1] || ''));
-        });
+        form.querySelector('[data-act=md]').addEventListener('click', exportNotes.md);
+        form.querySelector('[data-act=json]').addEventListener('click', exportNotes.json);
+        form.querySelector('[data-act=import]').addEventListener('click', () => importNotes(() => this.renderNote(new URLSearchParams(location.hash.split('?')[1] || ''))));
     }
 
     // catalogo assente: ancora in caricamento oppure richiesta fallita
-    missing() {
-        if (!this.loaded) return el('p', { class: 'dim cursor', text: 'caricamento catalogo ' });
-        const p = el('p', { class: 'dim', text: 'catalog.json non disponibile. ' });
-        p.append(el('a', { href: '#', text: '[ riprova ]', onclick: (e) => { e.preventDefault(); location.reload(); } }));
-        return p;
+    missing(text = 'Il catalogo degli enunciati non si carica. ') {
+        if (!this.loaded) return el('p', { class: 'empty', text: 'Carico…' });
+        return el('p', { class: 'empty' }, text, el('button', { class: 'btn', type: 'button', text: 'Riprova', onclick: () => location.reload() }));
     }
 
     stmtItem(e, open = false) {
-        const head = el('summary', {},
-            el('span', { class: 'stmt-type', text: `${e.type.toUpperCase()}${e.number ? ' ' + e.number : ''}` }),
+        const head = el('summary', {}, icon('right', 14),
+            el('span', { class: 'stmt-type', text: `${e.type}${e.number ? ' ' + e.number : ''}` }),
             el('span', { class: 'stmt-title', text: stmtName(e) }),
-            el('span', { class: 'dim', text: this.courseTitle(e.course) + (e.page ? ` · p.${e.page}` : '') }));
+            el('span', { class: 'stmt-where', style: `--c:${this.color(e.course)}` }, el('i', { class: 'mark' }), this.courseTitle(e.course) + (e.page ? `, p. ${e.page}` : '')));
         const body = el('div', { class: 'stmt-body' });
         const det = el('details', {}, head, body);
         const fill = () => {
@@ -503,11 +439,11 @@ export class Library {
             body.innerHTML = texToHtml(e.body || '');
             renderMath(body);
             const links = el('div', { class: 'stmt-links' });
-            if (this.hasPdf(e.course)) links.append(el('a', { href: `#/dispense/${e.course}${e.page ? '/' + e.page : ''}`, text: `[ apri nel pdf${e.page ? ' a pag. ' + e.page : ''} ]` }));
-            if (this.hasPdf(e.course) && e.env && e.number) links.append(el('a', { href: `#/dispense/${e.course}?ref=${encodeURIComponent(`${e.env}.${e.number}`)}`, text: '[ tieni a lato ]' }));
-            if (e.label) links.append(el('a', { href: `#/grafo?corso=${e.course}&nodo=${encodeURIComponent(e.label)}`, text: '[ nel grafo ]' }));
+            if (this.hasPdf(e.course)) links.append(el('a', { class: 'btn', href: `#/dispense/${e.course}${e.page ? '/' + e.page : ''}` }, icon('dispense', 16), `Apri${e.page ? ' a pagina ' + e.page : ''}`));
+            if (this.hasPdf(e.course) && e.env && e.number) links.append(el('a', { class: 'btn', href: `#/dispense/${e.course}?ref=${encodeURIComponent(`${e.env}.${e.number}`)}` }, icon('study', 16), 'Tieni a lato'));
+            if (e.label) links.append(el('a', { class: 'btn', href: `#/grafo?corso=${e.course}&nodo=${encodeURIComponent(e.label)}` }, icon('grafo', 16), 'Nel grafo'));
             const deps = (e.refs || []).filter(r => this.byLabel.has(r));
-            if (deps.length) links.append(el('span', { class: 'dim', text: `usa: ${deps.length}` }));
+            if (deps.length) links.append(el('span', { class: 'dim', text: `Usa ${plural(deps.length, 'altro enunciato', 'altri enunciati')}` }));
             body.append(links);
         };
         det.addEventListener('toggle', () => det.open && fill());
@@ -517,7 +453,6 @@ export class Library {
 
     setupEnunciatiForm(form) {
         form.dataset.ready = '1';
-        for (const c of this.courses()) form.corso.append(el('option', { value: c.slug, text: c.title }));
         const types = [...new Set(this.entries().map(e => e.type))].sort();
         for (const t of types) form.tipo.append(el('option', { value: t, text: t }));
         const go = () => {
@@ -529,7 +464,6 @@ export class Library {
             if (location.hash !== target) location.hash = target;
         };
         form.addEventListener('submit', (ev) => { ev.preventDefault(); go(); });
-        form.corso.addEventListener('change', go);
         form.tipo.addEventListener('change', go);
     }
 }

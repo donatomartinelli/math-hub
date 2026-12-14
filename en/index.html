@@ -1,140 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>math-hub: university maths and physics lecture notes</title>
-    <meta name="description" content="Donato Martinelli's university notes in maths and physics, as a study app: click a cited theorem and it opens beside the page. In the browser, on your phone and on Windows, offline too. Notes in Italian.">
-    <link rel="canonical" href="https://donatomartinelli.github.io/math-hub/en/">
-    <link rel="alternate" hreflang="it" href="https://donatomartinelli.github.io/math-hub/">
-    <link rel="alternate" hreflang="en" href="https://donatomartinelli.github.io/math-hub/en/">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="math-hub">
-    <meta property="og:locale" content="en_GB">
-    <meta property="og:url" content="https://donatomartinelli.github.io/math-hub/en/">
-    <meta property="og:title" content="math-hub: the cited theorem opens beside the page">
-    <meta property="og:description" content="Donato Martinelli's university notes in maths and physics, as a study app: click a cited theorem and it opens beside the page. In the browser, on your phone and on Windows, offline too. Notes in Italian.">
-    <meta property="og:image" content="https://donatomartinelli.github.io/math-hub/media/og-en.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="The proof of Rolle's theorem with the theorems it cites open beside it">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#000000">
-    <link rel="icon" href="../app/icons/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../fonts/fonts.css">
-    <link rel="stylesheet" href="../app/style.css">
-    <link rel="stylesheet" href="../site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>math-hub: university notes in maths and physics</title>
+<meta name="description" content="Donato Martinelli’s university notes in maths and physics, in a study app: tap a cited theorem and it opens beside the page. In the browser, on the phone and on Windows, offline too. The notes are in Italian.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://donatomartinelli.github.io/math-hub/en/">
+<link rel="alternate" hreflang="it" href="https://donatomartinelli.github.io/math-hub/">
+<link rel="alternate" hreflang="en" href="https://donatomartinelli.github.io/math-hub/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="math-hub">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://donatomartinelli.github.io/math-hub/en/">
+<meta property="og:title" content="math-hub: the cited theorem opens beside the page">
+<meta property="og:description" content="Donato Martinelli’s university notes in maths and physics, in a study app: tap a cited theorem and it opens beside the page. In the browser, on the phone and on Windows, offline too. The notes are in Italian.">
+<meta property="og:image" content="https://donatomartinelli.github.io/math-hub/media/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The math-hub home above a moving vector field">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../app/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../app/icons/icon-180.png">
+<link rel="preload" href="../fonts/vt323-latin-bf1924.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../site.css">
 </head>
-<body class="site">
-    <a class="skip" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-    <div class="hero">
-        <canvas class="hero-field" aria-hidden="true"></canvas>
-        <header class="site-top wrap">
-            <a class="brand-name" href="./">MATH-HUB</a>
-            <nav aria-label="Page">
-                <a href="#notes">Notes</a>
-                <a href="#install">Install</a>
-                <a href="https://github.com/DonatoMartinelli/math-hub">Code</a>
-            </nav>
-            <div class="lang"><a href="../" hreflang="it" lang="it" aria-label="Italiano">IT</a><span aria-current="true">EN</span></div>
-        </header>
-
-        <div class="wrap" id="main">
-            <div class="hero-text">
-                <div>
-                    <h1>The cited theorem opens beside the page</h1>
-                    <p class="lead">My university notes in maths and physics, in an app that works offline. The notes are in Italian.</p>
-                    <div class="cta">
-                        <a class="btn btn-primary" href="../app/">Open the notes</a>
-                        <a class="btn" href="https://github.com/DonatoMartinelli/math-hub/releases/latest/download/math-hub-setup.exe">Download for Windows</a>
-                    </div>
-                </div>
-                <button class="field-eq" type="button" title="Change the vector field in the background"></button>
-            </div>
-            <div class="film">
-                <video width="1600" height="1000" muted loop playsinline preload="metadata" poster="../media/studio.webp" aria-label="Video: in the proof of Rolle's theorem, clicking each cited result opens it in a column on the right">
-                    <source src="../media/studio.mp4" type="video/mp4">
-                </video>
-                <button class="film-toggle" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="pause" d="M4 3h3.5v12H4zM10.500 3H14v12h-3.500z"/><path class="play" d="M5 3l10 6-10 6z"/></svg></button>
-            </div>
-            <p class="caption">The proof of Rolle’s theorem cites Weierstrass and Fermat. One click and the statement appears on the right, cut from the PDF, while you keep your place.</p>
-        </div>
+<header class="hero">
+  <canvas class="field" aria-hidden="true"></canvas>
+  <nav class="w" aria-label="Page">
+    <a class="name" href="./">math-hub</a>
+    <a class="far" href="#dispense">Notes</a>
+    <a class="far" href="#installa">Install</a>
+    <a href="../" hreflang="it" lang="it">Italiano</a>
+  </nav>
+  <div class="w hero-body">
+    <h1>The cited theorem opens beside the page</h1>
+    <div class="try">
+      <form class="bar" id="bar" role="search">
+        <label for="line"><span aria-hidden="true">›</span><input id="line" value="rolle" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Look for a theorem or a page" aria-describedby="answer"></label>
+        <output id="answer" for="line"><span>Teorema 4.25, Teorema di Rolle</span><span>Analysis, p. 107</span></output>
+      </form>
+      <p class="examples" id="examples" aria-label="Examples"></p>
     </div>
+    <p class="go">
+      <a class="btn is-first" href="../app/">Open the notes</a>
+      <a class="btn" href="https://github.com/DonatoMartinelli/math-hub/releases/latest/download/math-hub-setup.exe">Download for Windows</a>
+    </p>
+  </div>
+</header>
 
-    <main class="wrap">
-        <section class="part" id="notes">
-            <h2>Complete courses, proofs included</h2>
-            <p>Each set of notes reopens at the last page you read, with your bookmarks.</p>
-            <table class="courses">
-                <thead><tr><th scope="col">Course</th><th scope="col">Pages</th><th scope="col">Statements</th></tr></thead>
-                <tbody>
-                    <tr><td><a href="../app/#/dispense/algebra">Algebra</a></td><td>307</td><td>326</td></tr>
-                    <tr><td><a href="../app/#/dispense/analisi">Analysis</a></td><td>465</td><td>727</td></tr>
-                    <tr><td><a href="../app/#/dispense/calcolo-scientifico">Scientific Computing</a></td><td>152</td><td>46</td></tr>
-                    <tr><td><a href="../app/#/dispense/fisica">Physics 1</a></td><td>240</td><td>105</td></tr>
-                    <tr><td><a href="../app/#/dispense/geometria">Geometry</a></td><td>103</td><td>294</td></tr>
-                    <tr><td><a href="../app/#/dispense/meccanica-razionale">Classical Mechanics</a></td><td>75</td><td>-</td></tr>
-                </tbody>
-                <tfoot><tr><td>Total</td><td data-n="pages">1342</td><td data-n="entries">1498</td></tr></tfoot>
-            </table>
-        </section>
+<main id="main">
+  <section class="w now">
+    <div class="lead"><h2>The proof stays where it is</h2><p>My university notes in maths and physics, in an app made for studying them. Tap the number of a theorem and its statement appears on the right, cut from the PDF. The notes and the app are in Italian.</p></div>
+    <div class="film">
+      <video width="1440" height="900" muted loop playsinline preload="metadata" poster="../media/studio.webp" aria-label="Video: in the proof of Rolle’s theorem the cited results are tapped and appear in a column on the right"><source src="../media/studio.mp4" type="video/mp4"></video>
+      <button class="film-toggle" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="pause" d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/><path class="play" d="M5 3l10 6-10 6z"/></svg></button>
+    </div>
+    <p class="caption">The proof of Rolle’s theorem cites Weierstrass and Fermat. Pin a card and it is still there tomorrow.</p>
+  </section>
 
-        <section class="part search">
-            <div class="part-text">
-                <h2>Search every page at once</h2>
-                <p>A word, or a phrase in quotes. Each result shows the passage and opens the PDF at that point.</p>
-                <form class="try" role="search">
-                    <input type="search" name="q" placeholder="spazio vettoriale" aria-label="Search the notes">
-                    <button class="btn" type="submit">Search</button>
-                </form>
-                <p class="try-words"><a href="../app/#/cerca?q=weierstrass">weierstrass</a><a href="../app/#/cerca?q=autovalori">autovalori</a><a href="../app/#/cerca?q=%22spazio%20vettoriale%22">"spazio vettoriale"</a></p>
-            </div>
-            <img src="../media/cerca.webp" width="1440" height="1100" loading="lazy" alt="Search results for “compatto”: page number and passage with the word highlighted">
-        </section>
+  <section class="w notes" id="dispense">
+    <div class="lead"><h2>Complete courses, proofs included</h2><p>Each set of notes reopens at the last page you read, with your bookmarks.</p></div>
+    <ul class="courses">
+      <li><a href="../app/#/dispense/algebra" style="--c:#6f97c9"><b>Algebra</b><span><span><strong>307</strong>pages</span><span class="st">326 statements</span></span></a></li>
+      <li><a href="../app/#/dispense/analisi" style="--c:#cf8a5c"><b>Analysis</b><span><span><strong>465</strong>pages</span><span class="st">727 statements</span></span></a></li>
+      <li><a href="../app/#/dispense/calcolo-scientifico" style="--c:#5fa8a3"><b>Scientific Computing</b><span><span><strong>152</strong>pages</span><span class="st">46 statements</span></span></a></li>
+      <li><a href="../app/#/dispense/fisica" style="--c:#c9a64f"><b>Physics 1</b><span><span><strong>240</strong>pages</span><span class="st">105 statements</span></span></a></li>
+      <li><a href="../app/#/dispense/geometria" style="--c:#7fa872"><b>Geometry</b><span><span><strong>103</strong>pages</span><span class="st">294 statements</span></span></a></li>
+      <li><a href="../app/#/dispense/meccanica-razionale" style="--c:#a587c4"><b>Classical Mechanics</b><span><span><strong>75</strong>pages</span></span></a></li>
+    </ul>
+    <p class="total"><b data-n="pages">1342</b> pages in all, with <b data-n="entries">1498</b> definitions and theorems.</p>
+  </section>
 
-        <section class="part">
-            <h2>What a theorem depends on</h2>
-            <p>Each point is a statement, each line a citation. Pick one to see what it uses and where it is needed. <a href="../app/#/grafo">Open the graph</a></p>
-            <img class="graph-shot" src="../media/grafo.webp" width="2240" height="1102" loading="lazy" alt="3D graph of the theorems and definitions in Analysis, linked by citations">
-        </section>
+  <section class="looks" aria-labelledby="looks-h">
+    <div class="w">
+      <div class="lead"><h2 id="looks-h">Change the look whenever you want</h2><p>Glass or solid panels, corners, font, course colours. Behind them moves a vector field, a different one for each course, or a function on the integer lattice. The dock holds the sections you use most, and you arrange the home page yourself.</p></div>
+      <div class="picks" role="group" aria-label="Look">
+        <button type="button" aria-pressed="true" data-look="look-1">Terminal</button>
+        <button type="button" aria-pressed="false" data-look="look-2">Glass</button>
+        <button type="button" aria-pressed="false" data-look="look-3">Lattice</button>
+        <button type="button" aria-pressed="false" data-look="look-4">Plain</button>
+      </div>
+      <div class="look-shots" id="look-shots">
+        <img src="../media/look-1.webp" id="look-1" width="1800" height="1125" alt="The home page on black, with glass panels above a vector field" loading="lazy">
+        <img src="../media/look-2.webp" id="look-2" width="1800" height="1125" alt="The home page in the Glass theme, dark blue, with courses as coloured blocks" loading="lazy" hidden>
+        <img src="../media/look-3.webp" id="look-3" width="1800" height="1125" alt="The notes in Space Mono above a mesh surface" loading="lazy" hidden>
+        <img src="../media/look-4.webp" id="look-4" width="1800" height="1125" alt="The statements of Analysis with solid panels, square corners and no colour" loading="lazy" hidden>
+      </div>
+    </div>
+  </section>
 
-        <section class="part phone">
-            <div class="part-text">
-                <h2>On your phone, edge to edge</h2>
-                <p>Pages scroll as one continuous strip, with no margins or headers. References slide up from the bottom.</p>
-                <h2>With your notes in the margin</h2>
-                <p>Highlight a passage and write next to it. Notes stay on your device and export to Markdown.</p>
-            </div>
-            <img src="../media/telefono-scheda.webp" width="780" height="1688" loading="lazy" alt="On a phone, Fermat’s theorem open in a panel that slides up from the bottom">
-            <img src="../media/telefono-nota.webp" width="780" height="1688" loading="lazy" alt="On a phone, a highlighted passage with its note open below">
-        </section>
+  <section class="w two">
+    <div class="lead"><h2>Search every page at once</h2><p>A word, or a phrase in quotes. Each result shows the passage and opens the PDF at that point.</p><p class="go"><a class="btn" href="../app/#/cerca">Search the notes</a></p></div>
+    <img src="../media/cerca.webp" width="1540" height="1204" loading="lazy" alt="Search results for “compatto”: page number and passage, with the word highlighted">
+  </section>
 
-        <section class="part" id="install">
-            <h2>Install it where you study</h2>
-            <dl class="devices">
-                <div><dt>Windows</dt><dd>
-                    <a class="btn" href="https://github.com/DonatoMartinelli/math-hub/releases/latest/download/math-hub-setup.exe">Download for Windows</a>
-                    <p>It already contains all the notes, and downloads new versions by itself.</p>
-                    <p>On first launch Windows may show “Windows protected your PC”, because the program has no paid signature. To continue: <b>More info</b>, then <b>Run anyway</b>.</p></dd></div>
-                <div><dt>Android</dt><dd><a href="../app/">Open the app</a> in Chrome, then choose <b>Install app</b> from the menu.</dd></div>
-                <div><dt>iPhone, iPad</dt><dd><a href="../app/">Open the app</a> in Safari, tap Share, then <b>Add to Home Screen</b>.</dd></div>
-                <div><dt>Mac, Linux</dt><dd><a href="../app/">Open the app</a> in Chrome or Edge and press <b>installa</b> at the top right.</dd></div>
-            </dl>
-        </section>
+  <section class="w two flip">
+    <div class="lead"><h2>What a theorem depends on</h2><p>Each point is a statement, each line a citation. Pick one to see what it uses and where it is needed.</p><p class="go"><a class="btn" href="../app/#/grafo?corso=analisi">Open the graph</a></p></div>
+    <img src="../media/grafo.webp" width="1800" height="1125" loading="lazy" alt="Graph of the theorems and definitions of Analysis, linked by citations">
+  </section>
 
-        <section class="part made">
-            <h2>Written in LaTeX, published by itself</h2>
-            <p>Whenever the sources change, a CI job rebuilds the PDFs, extracts <span data-n="entries">1498</span> definitions and theorems and updates the site. The app is JavaScript with no framework, on top of pdf.js and KaTeX; the Windows program is built with Tauri. <a href="https://github.com/DonatoMartinelli/math-hub">Read the code</a></p>
-        </section>
-    </main>
+  <section class="w phones">
+    <div class="lead"><h2>On your phone, edge to edge</h2><p>Pages scroll as one continuous strip, with no margins or headers. References slide up from the bottom.</p><p>Highlight a passage and write next to it. Notes stay on your device and export to Markdown.</p></div>
+    <img src="../media/telefono-scheda.webp" width="780" height="1688" alt="On the phone, Fermat’s theorem open in a panel that slides up from the bottom" loading="lazy">
+    <img src="../media/telefono-nota.webp" width="780" height="1688" alt="On the phone, a highlighted passage with its note open below" loading="lazy">
+  </section>
 
-    <footer class="site-foot"><div class="wrap">
-        <span>Donato Martinelli</span>
-        <a href="https://donatomartinelli.github.io/">donatomartinelli.github.io</a>
-        <a href="https://github.com/DonatoMartinelli/math-hub">Code</a>
-    </div></footer>
+  <section class="w install" id="installa">
+    <div class="lead"><h2>Install it where you study</h2><p>It is the same app everywhere. Once installed it has its own icon, its own window and all the notes inside, offline too.</p></div>
+    <dl>
+      <div><dt>Windows</dt><dd>
+        <p>It already contains all the notes, and downloads new versions by itself.</p>
+        <p class="go"><a class="btn is-first" href="https://github.com/DonatoMartinelli/math-hub/releases/latest/download/math-hub-setup.exe">Download for Windows</a></p>
+        <p class="note">On first launch Windows may show “Windows protected your PC”, because the program has no paid signature. To continue: <b>More info</b>, then <b>Run anyway</b>.</p></dd></div>
+      <div><dt>iPhone, iPad</dt><dd><p><a href="../app/">Open the app</a> in Safari, tap Share, then <b>Add to Home Screen</b>.</p></dd></div>
+      <div><dt>Android</dt><dd><p><a href="../app/">Open the app</a> in Chrome, then choose <b>Install app</b> from the menu.</p></dd></div>
+      <div><dt>Mac, Linux</dt><dd><p><a href="../app/">Open the app</a> in Chrome or Edge, then <b>Impostazioni</b>, <b>Offline e dati</b>, <b>Installa</b>.</p></dd></div>
+      <div><dt>How it is made</dt><dd><p>The notes are written in LaTeX. Whenever they change, a CI job rebuilds the PDFs, extracts the statements and updates the site. The app is JavaScript with no framework, on top of pdf.js and KaTeX; the Windows program is built with Tauri. <a href="https://github.com/DonatoMartinelli/math-hub">Read the code</a>.</p></dd></div>
+    </dl>
+  </section>
+</main>
 
-    <script type="module" src="../site.js"></script>
+<footer><div class="w">
+  <span>math-hub, <a href="https://donatomartinelli.github.io/">Donato Martinelli</a></span>
+  <span><a href="https://github.com/DonatoMartinelli/math-hub">Code</a></span>
+</div></footer>
+
+<script type="module" src="../site.js"></script>
 </body>
 </html>
